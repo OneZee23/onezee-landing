@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 15,
-    "applied": 713,
+    "applied": 715,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 713
+      "n": 715
     },
     {
       "key": "call1",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 653,
+    "boards": 655,
     "referral": 8
   },
   "outcomes": {
     "rejected": 186,
     "rejectedIsFloor": true,
-    "awaiting": 527
+    "awaiting": 529
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 713
+      "applied": 715
     }
   ],
   "gap": {
@@ -519,7 +519,7 @@
     },
     {
       "date": "2026-12-02",
-      "applied": 1
+      "applied": 3
     }
   ],
   "method": {
@@ -565,7 +565,7 @@
     },
     {
       "key": "hirify",
-      "applied": 18,
+      "applied": 20,
       "call1": 4,
       "rejected": 2
     },
@@ -782,7 +782,7 @@
     },
     {
       "key": "с письмом",
-      "applied": 146,
+      "applied": 148,
       "call1": 3
     }
   ],

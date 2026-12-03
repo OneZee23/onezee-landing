@@ -4,7 +4,7 @@
     "role": "Senior Backend Engineer · NestJS / Node / TS",
     "target": "Germany (EU Blue Card) · remote · CIS product teams",
     "startDate": "2026-06-02",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "thesis": {
       "en": "I am looking for a backend job in Germany and publishing every number as it is. The zeros are real: I have not reached those stages yet.",
       "ru": "Ищу работу бэкенд-инженером в Германии и публикую все цифры как есть. Нули настоящие: до этих стадий я пока не дошёл."
@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 15,
-    "applied": 716,
+    "applied": 717,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 716
+      "n": 717
     },
     {
       "key": "call1",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 656,
+    "boards": 657,
     "referral": 8
   },
   "outcomes": {
     "rejected": 186,
     "rejectedIsFloor": true,
-    "awaiting": 530
+    "awaiting": 531
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 716
+      "applied": 717
     }
   ],
   "gap": {
@@ -520,6 +520,10 @@
     {
       "date": "2026-12-02",
       "applied": 4
+    },
+    {
+      "date": "2026-12-03",
+      "applied": 1
     }
   ],
   "method": {
@@ -565,7 +569,7 @@
     },
     {
       "key": "hirify",
-      "applied": 20,
+      "applied": 21,
       "call1": 4,
       "rejected": 2
     },
@@ -777,7 +781,7 @@
   "letters": [
     {
       "key": "без письма",
-      "applied": 529,
+      "applied": 530,
       "call1": 9
     },
     {

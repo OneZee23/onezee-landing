@@ -11,7 +11,7 @@
     }
   },
   "network": {
-    "conversations": 88,
+    "conversations": 89,
     "referralOffers": 8
   },
   "visa": {
@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 16,
-    "applied": 720,
+    "applied": 721,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 720
+      "n": 721
     },
     {
       "key": "call1",
@@ -96,10 +96,10 @@
   "channels": {
     "hh": 52,
     "boards": 660,
-    "referral": 8
+    "referral": 9
   },
   "outcomes": {
-    "rejected": 186,
+    "rejected": 187,
     "rejectedIsFloor": true,
     "awaiting": 534
   },
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 720
+      "applied": 721
     }
   ],
   "gap": {
@@ -532,7 +532,10 @@
     },
     {
       "date": "2026-12-07",
-      "applied": 1
+      "applied": 2,
+      "msg": 1,
+      "rejected": 1,
+      "reply": 1
     }
   ],
   "method": {
@@ -584,9 +587,9 @@
     },
     {
       "key": "referral",
-      "applied": 8,
+      "applied": 9,
       "call1": 2,
-      "rejected": 6
+      "rejected": 7
     },
     {
       "key": "ashby",
@@ -795,7 +798,7 @@
     },
     {
       "key": "с письмом",
-      "applied": 151,
+      "applied": 152,
       "call1": 4
     }
   ],

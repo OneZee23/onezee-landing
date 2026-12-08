@@ -11,8 +11,8 @@
     }
   },
   "network": {
-    "conversations": 102,
-    "referralOffers": 9
+    "conversations": 110,
+    "referralOffers": 11
   },
   "visa": {
     "title": {
@@ -99,9 +99,9 @@
     "referral": 21
   },
   "outcomes": {
-    "rejected": 189,
+    "rejected": 190,
     "rejectedIsFloor": true,
-    "awaiting": 549
+    "awaiting": 548
   },
   "timeline": [
     {
@@ -541,9 +541,10 @@
     {
       "date": "2026-12-08",
       "applied": 1,
-      "msg": 5,
-      "rejected": 1,
-      "reply": 6
+      "msg": 13,
+      "ref": 2,
+      "rejected": 2,
+      "reply": 14
     }
   ],
   "method": {
@@ -579,7 +580,7 @@
       "key": "telegram",
       "applied": 49,
       "call1": 6,
-      "rejected": 7
+      "rejected": 8
     },
     {
       "key": "hh",

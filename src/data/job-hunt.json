@@ -99,9 +99,9 @@
     "referral": 21
   },
   "outcomes": {
-    "rejected": 190,
+    "rejected": 191,
     "rejectedIsFloor": true,
-    "awaiting": 548
+    "awaiting": 547
   },
   "timeline": [
     {
@@ -543,7 +543,7 @@
       "applied": 1,
       "msg": 13,
       "ref": 2,
-      "rejected": 2,
+      "rejected": 3,
       "reply": 15
     }
   ],
@@ -616,7 +616,7 @@
       "key": "linkedin",
       "applied": 57,
       "call1": 0,
-      "rejected": 4
+      "rejected": 5
     },
     {
       "key": "xing",

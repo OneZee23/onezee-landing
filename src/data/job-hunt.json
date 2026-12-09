@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 16,
-    "applied": 837,
+    "applied": 844,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 837
+      "n": 844
     },
     {
       "key": "call1",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 764,
+    "boards": 771,
     "referral": 21
   },
   "outcomes": {
     "rejected": 212,
     "rejectedIsFloor": true,
-    "awaiting": 625
+    "awaiting": 632
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 837
+      "applied": 844
     }
   ],
   "gap": {
@@ -548,7 +548,7 @@
     },
     {
       "date": "2026-12-09",
-      "applied": 99,
+      "applied": 106,
       "rejected": 21
     }
   ],
@@ -636,16 +636,16 @@
       "rejected": 10
     },
     {
+      "key": "email",
+      "applied": 32,
+      "call1": 0,
+      "rejected": 1
+    },
+    {
       "key": "не записано",
       "applied": 30,
       "call1": 0,
       "rejected": 7
-    },
-    {
-      "key": "email",
-      "applied": 25,
-      "call1": 0,
-      "rejected": 1
     },
     {
       "key": "greenhouse",
@@ -812,7 +812,7 @@
     },
     {
       "key": "с письмом",
-      "applied": 259,
+      "applied": 266,
       "call1": 4
     }
   ],

@@ -99,9 +99,9 @@
     "referral": 22
   },
   "outcomes": {
-    "rejected": 210,
+    "rejected": 215,
     "rejectedIsFloor": true,
-    "awaiting": 636
+    "awaiting": 631
   },
   "timeline": [
     {
@@ -555,6 +555,7 @@
       "date": "2026-12-10",
       "applied": 1,
       "ref": 1,
+      "rejected": 5,
       "reply": 1
     }
   ],
@@ -591,7 +592,7 @@
       "key": "telegram",
       "applied": 138,
       "call1": 6,
-      "rejected": 27
+      "rejected": 32
     },
     {
       "key": "hh",

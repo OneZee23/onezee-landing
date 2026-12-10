@@ -11,7 +11,7 @@
     }
   },
   "network": {
-    "conversations": 114,
+    "conversations": 115,
     "referralOffers": 14
   },
   "visa": {
@@ -549,7 +549,8 @@
     {
       "date": "2026-12-09",
       "applied": 107,
-      "rejected": 20
+      "rejected": 20,
+      "reply": 1
     },
     {
       "date": "2026-12-10",

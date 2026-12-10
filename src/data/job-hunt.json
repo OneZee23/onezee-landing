@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 16,
-    "applied": 846,
+    "applied": 847,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 846
+      "n": 847
     },
     {
       "key": "call1",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 772,
+    "boards": 773,
     "referral": 22
   },
   "outcomes": {
     "rejected": 215,
     "rejectedIsFloor": true,
-    "awaiting": 631
+    "awaiting": 632
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 846
+      "applied": 847
     }
   ],
   "gap": {
@@ -553,7 +553,7 @@
     },
     {
       "date": "2026-12-10",
-      "applied": 1,
+      "applied": 2,
       "ref": 1,
       "rejected": 5,
       "reply": 1
@@ -590,7 +590,7 @@
   "platforms": [
     {
       "key": "telegram",
-      "applied": 138,
+      "applied": 139,
       "call1": 6,
       "rejected": 32
     },
@@ -819,7 +819,7 @@
     },
     {
       "key": "с письмом",
-      "applied": 268,
+      "applied": 269,
       "call1": 4
     }
   ],

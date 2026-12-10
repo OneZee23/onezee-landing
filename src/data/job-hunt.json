@@ -4,15 +4,15 @@
     "role": "Senior Backend Engineer · NestJS / Node / TS",
     "target": "Germany (EU Blue Card) · remote · CIS product teams",
     "startDate": "2026-06-02",
-    "updated": "2026-12-09",
+    "updated": "2026-12-10",
     "thesis": {
       "en": "I am looking for a backend job in Germany and publishing every number as it is. The zeros are real: I have not reached those stages yet.",
       "ru": "Ищу работу бэкенд-инженером в Германии и публикую все цифры как есть. Нули настоящие: до этих стадий я пока не дошёл."
     }
   },
   "network": {
-    "conversations": 112,
-    "referralOffers": 12
+    "conversations": 113,
+    "referralOffers": 13
   },
   "visa": {
     "title": {
@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 16,
-    "applied": 845,
+    "applied": 846,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 845
+      "n": 846
     },
     {
       "key": "call1",
@@ -96,12 +96,12 @@
   "channels": {
     "hh": 52,
     "boards": 772,
-    "referral": 21
+    "referral": 22
   },
   "outcomes": {
-    "rejected": 212,
+    "rejected": 210,
     "rejectedIsFloor": true,
-    "awaiting": 633
+    "awaiting": 636
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 845
+      "applied": 846
     }
   ],
   "gap": {
@@ -541,7 +541,7 @@
     {
       "date": "2026-12-08",
       "applied": 1,
-      "msg": 14,
+      "msg": 15,
       "ref": 3,
       "rejected": 3,
       "reply": 16
@@ -549,7 +549,13 @@
     {
       "date": "2026-12-09",
       "applied": 107,
-      "rejected": 21
+      "rejected": 19
+    },
+    {
+      "date": "2026-12-10",
+      "applied": 1,
+      "ref": 1,
+      "reply": 1
     }
   ],
   "method": {
@@ -585,7 +591,7 @@
       "key": "telegram",
       "applied": 138,
       "call1": 6,
-      "rejected": 29
+      "rejected": 27
     },
     {
       "key": "hh",
@@ -601,7 +607,7 @@
     },
     {
       "key": "referral",
-      "applied": 21,
+      "applied": 22,
       "call1": 2,
       "rejected": 7
     },
@@ -812,7 +818,7 @@
     },
     {
       "key": "с письмом",
-      "applied": 267,
+      "applied": 268,
       "call1": 4
     }
   ],

@@ -82,6 +82,45 @@ export interface Network {
   referralOffers: number;
 }
 
+export type OfferStageKey = 'applied' | 'lead' | 'reply' | 'call1' | 'call2' | 'final' | 'offer';
+
+export interface OfferStagePoint {
+  key: OfferStageKey;
+  /** Calendar days since start (applied or inbound lead). */
+  day: number;
+}
+
+export interface OfferTimeline {
+  id: number;
+  channel: string;
+  startStage: 'applied' | 'lead';
+  toFirstCallDays: number | null;
+  callToOfferDays: number | null;
+  totalDays: number;
+  stages: OfferStagePoint[];
+}
+
+export interface CallTiming {
+  count: number;
+  medianDays: number | null;
+  minDays: number | null;
+  maxDays: number | null;
+}
+
+export type CategoryKey = 'backend' | 'fullstack' | 'swe' | 'lead' | 'ai' | 'frontend' | 'other';
+
+export interface CategorySummary {
+  key: CategoryKey;
+  applied: number;
+  call1: number;
+  rejected: number;
+}
+
+export interface CategoryLogDay {
+  date: string;
+  counts: Partial<Record<CategoryKey, number>>;
+}
+
 export interface VisaBlock {
   title: L10n;
   intro: L10n;
@@ -109,6 +148,10 @@ export interface JobHuntData {
   log: LogDay[];
   network: Network;
   platforms: Platform[];
+  offerTimelines: OfferTimeline[];
+  callTiming: CallTiming;
+  categories: CategorySummary[];
+  categoryLog: CategoryLogDay[];
   visa: VisaBlock;
   method: Method;
 }

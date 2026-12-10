@@ -2,7 +2,7 @@
 // Job hunt: src/data/job-hunt.json (generated from the funnel, never by hand).
 // Products: src/data/product-stats.json (scripts/fetch-product-stats.mjs).
 import type { Locale } from './copy';
-import { jobHunt, type Platform, type StageKey } from '../content/job-hunt';
+import { jobHunt, type CategoryKey, type CategorySummary, type OfferTimeline, type Platform, type StageKey } from '../content/job-hunt';
 import products from '../data/product-stats.json';
 import { COPY, LOCALE, counted } from './copy';
 
@@ -134,6 +134,84 @@ export function noticed(): { named: Platform[]; quiet: { count: number; applied:
     named: jobHunt.platforms.filter((p) => p.call1 > 0),
     quiet: { count: quiet.length, applied: quiet.reduce((sum, p) => sum + p.applied, 0) },
   };
+}
+
+
+export const CATEGORIES: readonly CategoryKey[] = ['backend', 'fullstack', 'swe', 'lead', 'ai', 'frontend', 'other'];
+
+/** Distinct muted palette validated against --plot (#121a24). */
+export const CATEGORY_COLOR: Record<CategoryKey, string> = {
+  backend: '#66c0f4',
+  fullstack: '#74a32b',
+  swe: '#c9a24b',
+  lead: '#9b84e8',
+  ai: '#e07a5f',
+  frontend: '#4ecdc4',
+  other: '#6c7a89',
+};
+
+export const offerTimelines = (): OfferTimeline[] => jobHunt.offerTimelines ?? [];
+export const callTiming = () => jobHunt.callTiming;
+export const categoryTotals = (): CategorySummary[] => jobHunt.categories ?? [];
+
+export interface CategoryDayRow {
+  date: string;
+  /** Counts aligned to orderedKeys. */
+  v: number[];
+}
+
+export interface CategoryWeekRow {
+  from: string;
+  to: string;
+  total: number;
+  v: number[];
+}
+
+/** Ordered active categories (largest first, other last) + full daily series since CHART_FROM. */
+export function categoryChartData(): {
+  keys: CategoryKey[];
+  days: [string, ...number[]][];
+  loggedTotal: number;
+  datedTotal: number;
+} {
+  const keys = categoryTotals().map((c) => c.key);
+  const byDate = new Map((jobHunt.categoryLog ?? []).map((d) => [d.date, d.counts]));
+  const days: [string, ...number[]][] = [];
+  const end = jobHunt.meta.updated;
+  let datedTotal = 0;
+  for (let d = new Date(`${CHART_FROM}T12:00Z`); ; d.setUTCDate(d.getUTCDate() + 1)) {
+    const k = d.toISOString().slice(0, 10);
+    if (k > end) break;
+    const c = byDate.get(k);
+    const counts = keys.map((key) => c?.[key] ?? 0);
+    datedTotal += counts.reduce((s, n) => s + n, 0);
+    days.push([k, ...counts]);
+  }
+  const loggedTotal = categoryTotals().reduce((s, c) => s + c.applied, 0);
+  return { keys, days, loggedTotal, datedTotal };
+}
+
+export function categoryWeeks(): { keys: CategoryKey[]; weeks: CategoryWeekRow[] } {
+  const { keys, days } = categoryChartData();
+  const out: (CategoryWeekRow & { key: string })[] = [];
+  for (const row of days) {
+    const iso = row[0] as string;
+    const day = new Date(`${iso}T12:00Z`);
+    day.setUTCDate(day.getUTCDate() - ((day.getUTCDay() + 6) % 7));
+    const key = day.toISOString().slice(0, 10);
+    let w = out[out.length - 1];
+    if (!w || w.key !== key) {
+      w = { key, from: iso, to: iso, total: 0, v: keys.map(() => 0) };
+      out.push(w);
+    }
+    w.to = iso;
+    for (let i = 0; i < keys.length; i++) {
+      const n = row[i + 1] as number;
+      w.v[i] += n;
+      w.total += n;
+    }
+  }
+  return { keys, weeks: out };
 }
 
 /* ---------- inventory ---------- */

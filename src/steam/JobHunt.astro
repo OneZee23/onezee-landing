@@ -5,7 +5,9 @@
 import type { Locale } from './copy';
 import { jobHunt } from '../content/job-hunt';
 import { COPY, LOCALE } from './copy';
+import CategoryChart from './CategoryChart.astro';
 import Market from './Market.astro';
+import OfferTimelines from './OfferTimelines.astro';
 
 interface Props {
   lang: Locale;
@@ -33,6 +35,8 @@ const { visa, method } = jobHunt;
     <h1 class="sr">{p.title}</h1>
     <p class="thesis">{p.thesis} <span class="small">{p.updated(date(jobHunt.meta.updated))}</span></p>
     <Market lang={lang} />
+    <OfferTimelines lang={lang} />
+    <CategoryChart lang={lang} />
 
     <section>
       <div class="sh"><h2>{p.platforms}</h2><span>{p.platformsSub}</span></div>

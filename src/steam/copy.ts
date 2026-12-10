@@ -2,7 +2,7 @@
 // English is plain on purpose: short sentences, common words.
 
 export type Locale = 'en' | 'ru';
-import type { StageKey } from '../content/job-hunt';
+import type { CategoryKey, OfferStageKey, StageKey } from '../content/job-hunt';
 
 /** Russian numeral agreement: 1 отклик / 2 отклика / 5 откликов. */
 export const ruPlural = (n: number, one: string, few: string, many: string): string => {
@@ -105,6 +105,40 @@ export interface Copy {
       other: string;
       visaChecked: (d: string) => string;
       method: string;
+      offers: {
+        title: string;
+        sub: string;
+        offerNum: (n: number) => string;
+        days: (n: number) => string;
+        daysShort: (n: number) => string;
+        sameDay: string;
+        toFirstCall: string;
+        afterFirstCall: string;
+        legendWait: string;
+        legendLoop: string;
+        medianCalls: (count: number, median: number, min: number, max: number) => string;
+        stageNames: Record<OfferStageKey, string>;
+        note: string;
+      };
+      categories: {
+        title: string;
+        sub: string;
+        grainAria: string;
+        byWeek: string;
+        byDay: string;
+        all: string;
+        filterAria: string;
+        chartAria: string;
+        colCategory: string;
+        colApplied: string;
+        colShare: string;
+        colCalls: string;
+        weeklyTable: string;
+        total: string;
+        names: Record<CategoryKey, string>;
+        shortNames: Record<CategoryKey, string>;
+        note: (logged: number, dated: number, summer: number) => string;
+      };
     };
     note: {
       start: (d: string) => string;
@@ -240,6 +274,66 @@ export const COPY: Record<Locale, Copy> = {
         other: 'Остальные площадки',
         visaChecked: (d) => `сверено с первоисточниками ${d}`,
         method: 'Как собраны эти цифры',
+        offers: {
+          title: 'Путь до оффера',
+          sub: 'от отклика до решения, в днях',
+          offerNum: (n) => `Оффер #${n}`,
+          days: (n) => `${n} ${ruPlural(n, 'день', 'дня', 'дней')}`,
+          daysShort: (n) => `${n} дн.`,
+          sameDay: 'в тот же день',
+          toFirstCall: 'до 1-го созвона',
+          afterFirstCall: 'после 1-го созвона',
+          legendWait: 'до 1-го созвона',
+          legendLoop: 'от 1-го созвона до оффера',
+          medianCalls: (count, median, min, max) =>
+            `По ${count} датированным первым созвонам: медиана от отклика до созвона — ${median} ${ruPlural(median, 'день', 'дня', 'дней')} (от ${min} до ${max}).`,
+          stageNames: {
+            applied: 'Отклик',
+            lead: 'Входящий',
+            reply: 'Ответ',
+            call1: '1-й созвон',
+            call2: '2-й этап',
+            final: 'Финал',
+            offer: 'Оффер',
+          },
+          note: 'Календарные дни от первого касания (отклика или входящего сообщения) до оффера. Все шкалы в одном масштабе. Названия компаний не публикуются.',
+        },
+        categories: {
+          title: 'Отклики по категориям',
+          sub: 'по неделям и дням',
+          grainAria: 'Группировка по времени',
+          byWeek: 'По неделям',
+          byDay: 'По дням',
+          all: 'Все',
+          filterAria: 'Фильтр по категориям',
+          chartAria: 'Отклики по категориям ролей по неделям и дням с 1 сентября 2026',
+          colCategory: 'Категория',
+          colApplied: 'Откликов',
+          colShare: 'Доля',
+          colCalls: 'Первых созвонов',
+          weeklyTable: 'Таблица по неделям',
+          total: 'Всего',
+          names: {
+            backend: 'Backend',
+            fullstack: 'Fullstack',
+            swe: 'Product / SWE',
+            lead: 'Tech Lead / CTO',
+            ai: 'AI / агенты',
+            frontend: 'Frontend / Mobile',
+            other: 'Без категории',
+          },
+          shortNames: {
+            backend: 'Back',
+            fullstack: 'Full',
+            swe: 'SWE',
+            lead: 'Lead',
+            ai: 'AI',
+            frontend: 'Front',
+            other: 'Другое',
+          },
+          note: (logged, dated, summer) =>
+            `Категория определяется скриптом по названию роли с 1 сентября (${logged} откликов, на графике ${dated} с датой). Летние ${summer} откликов без записанной роли сюда не входят.`,
+        },
       },
       note: {
         start: (d) => `График с ${d}.`,
@@ -390,6 +484,66 @@ export const COPY: Record<Locale, Copy> = {
         other: 'Other sources',
         visaChecked: (d) => `checked against primary sources on ${d}`,
         method: 'How these numbers are made',
+        offers: {
+          title: 'Time to offer',
+          sub: 'from application to offer, in days',
+          offerNum: (n) => `Offer #${n}`,
+          days: (n) => `${n} day${n === 1 ? '' : 's'}`,
+          daysShort: (n) => `${n}d`,
+          sameDay: 'same day',
+          toFirstCall: 'to 1st call',
+          afterFirstCall: 'after 1st call',
+          legendWait: 'to 1st call',
+          legendLoop: '1st call to offer',
+          medianCalls: (count, median, min, max) =>
+            `Across ${count} dated first calls: median time to first call is ${median} day${median === 1 ? '' : 's'} (range ${min}–${max}).`,
+          stageNames: {
+            applied: 'Applied',
+            lead: 'Inbound',
+            reply: 'Reply',
+            call1: '1st call',
+            call2: '2nd stage',
+            final: 'Final',
+            offer: 'Offer',
+          },
+          note: 'Calendar days from first touch (application or inbound lead) to offer. Every bar uses the same day scale. Company names are not published.',
+        },
+        categories: {
+          title: 'Applications by category',
+          sub: 'by week and day',
+          grainAria: 'Time grouping',
+          byWeek: 'By week',
+          byDay: 'By day',
+          all: 'All',
+          filterAria: 'Filter by category',
+          chartAria: 'Applications by role category per week and day since 1 September 2026',
+          colCategory: 'Category',
+          colApplied: 'Applied',
+          colShare: 'Share',
+          colCalls: 'First calls',
+          weeklyTable: 'Weekly table',
+          total: 'Total',
+          names: {
+            backend: 'Backend',
+            fullstack: 'Fullstack',
+            swe: 'Product / SWE',
+            lead: 'Tech Lead / CTO',
+            ai: 'AI / Agents',
+            frontend: 'Frontend / Mobile',
+            other: 'Uncategorized',
+          },
+          shortNames: {
+            backend: 'Back',
+            fullstack: 'Full',
+            swe: 'SWE',
+            lead: 'Lead',
+            ai: 'AI',
+            frontend: 'Front',
+            other: 'Other',
+          },
+          note: (logged, dated, summer) =>
+            `Categories are assigned automatically from vacancy titles since 1 September (${logged} applications, ${dated} dated on the chart). The ${summer} summer applications had no recorded role and are excluded.`,
+        },
       },
       note: {
         start: (d) => `The chart starts on ${d}.`,

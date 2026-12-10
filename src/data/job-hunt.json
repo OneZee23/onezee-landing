@@ -832,5 +832,577 @@
     "final": 0,
     "offer": 0,
     "rejected": 15
-  }
+  },
+  "offerTimelines": [
+    {
+      "id": 1,
+      "channel": "telegram",
+      "startStage": "lead",
+      "toFirstCallDays": 1,
+      "callToOfferDays": 0,
+      "totalDays": 1,
+      "stages": [
+        {
+          "key": "lead",
+          "day": 0
+        },
+        {
+          "key": "call1",
+          "day": 1
+        },
+        {
+          "key": "offer",
+          "day": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "channel": "telegram",
+      "startStage": "applied",
+      "toFirstCallDays": 3,
+      "callToOfferDays": 21,
+      "totalDays": 24,
+      "stages": [
+        {
+          "key": "applied",
+          "day": 0
+        },
+        {
+          "key": "call1",
+          "day": 3
+        },
+        {
+          "key": "call2",
+          "day": 5
+        },
+        {
+          "key": "final",
+          "day": 6
+        },
+        {
+          "key": "offer",
+          "day": 24
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "channel": "telegram",
+      "startStage": "applied",
+      "toFirstCallDays": 38,
+      "callToOfferDays": 1,
+      "totalDays": 39,
+      "stages": [
+        {
+          "key": "applied",
+          "day": 0
+        },
+        {
+          "key": "reply",
+          "day": 36
+        },
+        {
+          "key": "call1",
+          "day": 38
+        },
+        {
+          "key": "offer",
+          "day": 39
+        }
+      ]
+    }
+  ],
+  "callTiming": {
+    "count": 12,
+    "medianDays": 5,
+    "minDays": 1,
+    "maxDays": 38
+  },
+  "categories": [
+    {
+      "key": "backend",
+      "applied": 248,
+      "call1": 5,
+      "rejected": 67
+    },
+    {
+      "key": "fullstack",
+      "applied": 224,
+      "call1": 3,
+      "rejected": 54
+    },
+    {
+      "key": "swe",
+      "applied": 124,
+      "call1": 1,
+      "rejected": 31
+    },
+    {
+      "key": "lead",
+      "applied": 91,
+      "call1": 2,
+      "rejected": 20
+    },
+    {
+      "key": "ai",
+      "applied": 82,
+      "call1": 2,
+      "rejected": 23
+    },
+    {
+      "key": "frontend",
+      "applied": 18,
+      "call1": 0,
+      "rejected": 2
+    },
+    {
+      "key": "other",
+      "applied": 22,
+      "call1": 0,
+      "rejected": 4
+    }
+  ],
+  "categoryLog": [
+    {
+      "date": "2026-09-01",
+      "counts": {
+        "backend": 1,
+        "fullstack": 1,
+        "lead": 1,
+        "ai": 2,
+        "other": 1
+      }
+    },
+    {
+      "date": "2026-09-02",
+      "counts": {
+        "backend": 4,
+        "swe": 1,
+        "lead": 1,
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-09-03",
+      "counts": {
+        "backend": 10,
+        "fullstack": 8,
+        "swe": 3,
+        "lead": 2,
+        "ai": 6,
+        "other": 2
+      }
+    },
+    {
+      "date": "2026-09-04",
+      "counts": {
+        "backend": 12,
+        "fullstack": 8,
+        "swe": 6,
+        "lead": 1,
+        "ai": 3
+      }
+    },
+    {
+      "date": "2026-09-05",
+      "counts": {
+        "backend": 15,
+        "fullstack": 11,
+        "swe": 12,
+        "lead": 4,
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-09-07",
+      "counts": {
+        "backend": 17,
+        "fullstack": 6,
+        "lead": 1,
+        "other": 1
+      }
+    },
+    {
+      "date": "2026-09-09",
+      "counts": {
+        "backend": 7,
+        "fullstack": 6,
+        "lead": 2,
+        "ai": 2
+      }
+    },
+    {
+      "date": "2026-09-11",
+      "counts": {
+        "backend": 1
+      }
+    },
+    {
+      "date": "2026-09-12",
+      "counts": {
+        "backend": 1
+      }
+    },
+    {
+      "date": "2026-09-13",
+      "counts": {
+        "backend": 2,
+        "fullstack": 1,
+        "other": 1
+      }
+    },
+    {
+      "date": "2026-09-14",
+      "counts": {
+        "backend": 9,
+        "fullstack": 12,
+        "swe": 8,
+        "lead": 10,
+        "ai": 6,
+        "frontend": 10,
+        "other": 1
+      }
+    },
+    {
+      "date": "2026-09-15",
+      "counts": {
+        "backend": 8,
+        "fullstack": 22,
+        "swe": 11,
+        "lead": 2,
+        "ai": 1,
+        "frontend": 1
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "counts": {
+        "backend": 1,
+        "fullstack": 2,
+        "swe": 2,
+        "lead": 1
+      }
+    },
+    {
+      "date": "2026-09-17",
+      "counts": {
+        "other": 1
+      }
+    },
+    {
+      "date": "2026-09-18",
+      "counts": {
+        "swe": 2
+      }
+    },
+    {
+      "date": "2026-09-24",
+      "counts": {
+        "backend": 1,
+        "fullstack": 1,
+        "swe": 1
+      }
+    },
+    {
+      "date": "2026-09-25",
+      "counts": {
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-09-26",
+      "counts": {
+        "backend": 1
+      }
+    },
+    {
+      "date": "2026-09-29",
+      "counts": {
+        "backend": 1
+      }
+    },
+    {
+      "date": "2026-10-02",
+      "counts": {
+        "backend": 1,
+        "swe": 1,
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-10-05",
+      "counts": {
+        "fullstack": 1
+      }
+    },
+    {
+      "date": "2026-10-06",
+      "counts": {
+        "backend": 1
+      }
+    },
+    {
+      "date": "2026-10-09",
+      "counts": {
+        "backend": 13,
+        "fullstack": 20,
+        "swe": 10,
+        "lead": 7,
+        "ai": 3
+      }
+    },
+    {
+      "date": "2026-10-10",
+      "counts": {
+        "backend": 17,
+        "fullstack": 12,
+        "swe": 11,
+        "lead": 1,
+        "ai": 3
+      }
+    },
+    {
+      "date": "2026-10-11",
+      "counts": {
+        "backend": 38,
+        "fullstack": 41,
+        "swe": 18,
+        "lead": 6,
+        "ai": 21
+      }
+    },
+    {
+      "date": "2026-10-12",
+      "counts": {
+        "backend": 5,
+        "fullstack": 8,
+        "swe": 5,
+        "lead": 2,
+        "ai": 6
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "counts": {
+        "backend": 1,
+        "fullstack": 2,
+        "lead": 1
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "counts": {
+        "backend": 2,
+        "fullstack": 1,
+        "lead": 1,
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "counts": {
+        "backend": 5,
+        "fullstack": 1,
+        "lead": 1
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "counts": {
+        "backend": 1,
+        "swe": 1,
+        "lead": 1,
+        "ai": 2
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "counts": {
+        "backend": 1,
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "counts": {
+        "backend": 1,
+        "other": 2
+      }
+    },
+    {
+      "date": "2026-10-23",
+      "counts": {
+        "backend": 1
+      }
+    },
+    {
+      "date": "2026-10-26",
+      "counts": {
+        "backend": 2
+      }
+    },
+    {
+      "date": "2026-10-28",
+      "counts": {
+        "backend": 1,
+        "fullstack": 1,
+        "swe": 1,
+        "lead": 3
+      }
+    },
+    {
+      "date": "2026-11-02",
+      "counts": {
+        "backend": 1,
+        "fullstack": 1,
+        "lead": 2
+      }
+    },
+    {
+      "date": "2026-11-03",
+      "counts": {
+        "backend": 2,
+        "swe": 1,
+        "ai": 2
+      }
+    },
+    {
+      "date": "2026-11-05",
+      "counts": {
+        "backend": 6,
+        "fullstack": 7,
+        "swe": 3,
+        "lead": 1,
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-11-06",
+      "counts": {
+        "backend": 6,
+        "fullstack": 6,
+        "swe": 1,
+        "lead": 2,
+        "ai": 4
+      }
+    },
+    {
+      "date": "2026-11-12",
+      "counts": {
+        "backend": 1,
+        "fullstack": 3,
+        "swe": 1
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "counts": {
+        "backend": 1,
+        "fullstack": 1,
+        "swe": 2,
+        "lead": 2
+      }
+    },
+    {
+      "date": "2026-11-17",
+      "counts": {
+        "fullstack": 2,
+        "swe": 2
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "counts": {
+        "swe": 1
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "counts": {
+        "backend": 4,
+        "fullstack": 2,
+        "lead": 1,
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-11-24",
+      "counts": {
+        "backend": 4,
+        "fullstack": 5,
+        "lead": 1
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "counts": {
+        "backend": 2,
+        "fullstack": 1,
+        "swe": 2
+      }
+    },
+    {
+      "date": "2026-12-01",
+      "counts": {
+        "lead": 1
+      }
+    },
+    {
+      "date": "2026-12-02",
+      "counts": {
+        "backend": 1,
+        "fullstack": 1,
+        "swe": 1,
+        "ai": 1
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "counts": {
+        "fullstack": 1
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "counts": {
+        "swe": 2
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "counts": {
+        "backend": 3,
+        "fullstack": 3,
+        "swe": 8,
+        "lead": 3,
+        "other": 1
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "counts": {
+        "fullstack": 1
+      }
+    },
+    {
+      "date": "2026-12-09",
+      "counts": {
+        "backend": 32,
+        "fullstack": 19,
+        "swe": 7,
+        "lead": 25,
+        "ai": 8,
+        "frontend": 7,
+        "other": 9
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "counts": {
+        "lead": 1,
+        "ai": 1
+      }
+    }
+  ]
 }

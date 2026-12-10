@@ -1,0 +1,103 @@
+---
+// Anonymized time-to-offer timelines on /ru/job-hunt and /en/job-hunt.
+// All durations are calendar days from first touch (application or inbound lead).
+import type { Locale } from './copy';
+import type { OfferStageKey } from '../content/job-hunt';
+import { COPY } from './copy';
+import { STAGE_COLOR, callTiming, offerTimelines } from './data';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const p = COPY[lang].market.page;
+const t = p.offers;
+const offers = offerTimelines();
+const calls = callTiming();
+const maxDays = Math.max(1, ...offers.map((o) => o.totalDays));
+const pct = (d: number) => +((d / maxDays) * 100).toFixed(2);
+const dotColor = (k: OfferStageKey): string =>
+  k === 'call1' ? STAGE_COLOR.call1
+  : k === 'call2' ? STAGE_COLOR.call2
+  : k === 'final' ? STAGE_COLOR.final
+  : k === 'offer' ? '#beee11'
+  : k === 'reply' ? '#c6d4df'
+  : '#74a32b';
+---
+
+{offers.length > 0 && (
+  <section id="offers">
+    <div class="sh"><h2>{t.title}</h2><span>{t.sub}</span></div>
+    <div class="panel">
+      <div class="offer-top">
+        <div class="offer-legend">
+          <span class="lab"><i class="k oseg oseg--wait"></i>{t.legendWait}</span>
+          <span class="lab"><i class="k oseg oseg--loop"></i>{t.legendLoop}</span>
+        </div>
+        {calls && calls.count > 0 && calls.medianDays != null && calls.minDays != null && calls.maxDays != null && (
+          <p class="small">{t.medianCalls(calls.count, calls.medianDays, calls.minDays, calls.maxDays)}</p>
+        )}
+      </div>
+      <div class="offers">
+        {offers.map((o) => {
+          const waitDays = o.toFirstCallDays ?? 0;
+          const loopDays = o.callToOfferDays ?? 0;
+          const waitW = pct(waitDays);
+          const totalW = pct(o.totalDays);
+          const loopW = Math.max(0, +(totalW - waitW).toFixed(2));
+          return (
+            <div class="offer-row">
+              <div class="offer-head">
+                <div class="offer-id">
+                  <b>{t.offerNum(o.id)}</b>
+                  <span class="offer-ch">{p.platformNames[o.channel] ?? o.channel}</span>
+                </div>
+                <div class="offer-total">
+                  <b>{t.days(o.totalDays)}</b>
+                  {o.toFirstCallDays != null && o.callToOfferDays != null && (
+                    <span class="small">
+                      {t.daysShort(o.toFirstCallDays)} {t.toFirstCall} · {o.callToOfferDays === 0 ? t.sameDay : `+${t.daysShort(o.callToOfferDays)} ${t.afterFirstCall}`}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div class="offer-track" aria-hidden="true">
+                {waitDays > 0 && (
+                  <span class="offer-seg offer-seg--wait" style={`left:0%;width:${waitW}%`} />
+                )}
+                {loopDays > 0 && (
+                  <span class="offer-seg offer-seg--loop" style={`left:${waitW}%;width:${loopW}%`} />
+                )}
+                {o.stages.map((st) => (
+                  <i
+                    class={`offer-dot${st.key === 'offer' ? ' offer-dot--end' : ''}`}
+                    style={`left:${pct(st.day)}%;--k:${dotColor(st.key)}`}
+                    title={`${t.stageNames[st.key]}: ${t.days(st.day)}`}
+                  />
+                ))}
+              </div>
+              <ol class="offer-steps">
+                {o.stages.map((st, i) => {
+                  const prev = i > 0 ? o.stages[i - 1].day : 0;
+                  const delta = st.day - prev;
+                  const deltaLabel =
+                    i === 0 ? t.daysShort(0)
+                    : delta === 0 ? t.sameDay
+                    : `+${t.daysShort(delta)}`;
+                  return (
+                    <li>
+                      <i class="k dot" style={`--k:${dotColor(st.key)}`}></i>
+                      <span>{t.stageNames[st.key]}</span>
+                      <span class="small">{deltaLabel}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          );
+        })}
+      </div>
+      <p class="mk-note">{t.note}</p>
+    </div>
+  </section>
+)}

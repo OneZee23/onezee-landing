@@ -1,0 +1,413 @@
+---
+// Applications by role category over time (interactive day/week stacked chart + breakdown).
+// Used on /ru/job-hunt and /en/job-hunt.
+import type { Locale } from './copy';
+import type { CategoryKey } from '../content/job-hunt';
+import { jobHunt } from '../content/job-hunt';
+import { COPY, LOCALE } from './copy';
+import { CATEGORY_COLOR, categoryChartData, categoryTotals, categoryWeeks, dayRange, months } from './data';
+
+interface Props {
+  lang: Locale;
+}
+const { lang } = Astro.props;
+const tm = COPY[lang].market;
+const t = tm.page.categories;
+const nf = new Intl.NumberFormat(LOCALE[lang]);
+const summary = categoryTotals();
+const { keys, days, loggedTotal, datedTotal } = categoryChartData();
+const { weeks } = categoryWeeks();
+const summerApplied = jobHunt.summer.applied;
+
+const payload = {
+  lang,
+  keys,
+  days,
+  months: months(lang),
+  colors: Object.fromEntries(keys.map((k) => [k, CATEGORY_COLOR[k]])),
+  names: Object.fromEntries(keys.map((k) => [k, t.names[k]])),
+  totalLabel: t.total,
+};
+---
+
+{summary.length > 0 && (
+  <section id="categories">
+    <div class="sh"><h2>{t.title}</h2><span>{t.sub}</span></div>
+    <div class="panel cat-panel">
+      <div class="chart-h cat-h">
+        <div class="zoom" role="group" aria-label={t.grainAria}>
+          <button type="button" data-grain="week" aria-pressed="true"><span>{t.byWeek}</span></button>
+          <button type="button" data-grain="day" aria-pressed="false"><span>{t.byDay}</span></button>
+        </div>
+        <div class="zoom" role="group" aria-label={tm.zoomAria}>
+          <span>{tm.zoom}</span>
+          <button type="button" data-z="7" aria-pressed="false"><span>{tm.zWeek}</span></button>
+          <button type="button" data-z="30" aria-pressed="false"><span>{tm.zMonth}</span></button>
+          <button type="button" data-z="0" aria-pressed="true"><span>{tm.zAll}</span></button>
+        </div>
+      </div>
+
+      <div class="cat-chips" role="group" aria-label={t.filterAria}>
+        <button type="button" class="cat-chip" data-cat="" aria-pressed="true">
+          <span>{t.all}</span>
+          <span class="cat-n">{nf.format(loggedTotal)}</span>
+        </button>
+        {summary.map((c) => (
+          <button type="button" class="cat-chip" data-cat={c.key} aria-pressed="false">
+            <i class="k dot" style={`--k:${CATEGORY_COLOR[c.key]}`}></i>
+            <span>{t.names[c.key]}</span>
+            <span class="cat-n">{nf.format(c.applied)}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="plot cat-plot">
+        <svg role="img" aria-label={t.chartAria}></svg>
+        <div class="tip" aria-hidden="true"></div>
+        <script is:inline type="application/json" set:html={JSON.stringify(payload).replace(/</g, '\\u003c')} />
+      </div>
+
+      <div class="book book--wide">
+        <table>
+          <thead>
+            <tr>
+              <th>{t.colCategory}</th>
+              <th>{t.colApplied}</th>
+              <th>{t.colShare}</th>
+              <th>{t.colCalls}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {summary.map((c) => {
+              const share = loggedTotal ? Math.round((100 * c.applied) / loggedTotal) : 0;
+              return (
+                <tr>
+                  <td>
+                    <span class="lab">
+                      <i class="k dot" style={`--k:${CATEGORY_COLOR[c.key]}`}></i>
+                      {t.names[c.key]}
+                    </span>
+                  </td>
+                  <td><b>{nf.format(c.applied)}</b></td>
+                  <td class="z">{share}%</td>
+                  <td class={c.call1 ? undefined : 'z'}><b>{c.call1}</b></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <details>
+        <summary><span>{t.weeklyTable}</span></summary>
+        <div class="tscroll">
+          <table class="wtable">
+            <thead>
+              <tr>
+                <th>{tm.week}</th>
+                <th>{t.total}</th>
+                {keys.map((k: CategoryKey) => <th>{t.shortNames[k]}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {weeks.map((w) => (
+                <tr>
+                  <td>{dayRange(lang, w.from, w.to)}</td>
+                  <td class={w.total ? undefined : 'z'}><b>{w.total}</b></td>
+                  {w.v.map((n) => <td class={n ? undefined : 'z'}>{n}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <p class="mk-note">{t.note(loggedTotal, datedTotal, summerApplied)}</p>
+    </div>
+  </section>
+)}
+
+<script>
+  interface CatPayload {
+    lang: 'ru' | 'en';
+    keys: string[];
+    days: [string, ...number[]][];
+    months: string[];
+    colors: Record<string, string>;
+    names: Record<string, string>;
+    totalLabel: string;
+  }
+
+  interface CatBucket {
+    from: string;
+    to: string;
+    v: number[];
+    total: number;
+  }
+
+  const C = { ink2: '#c6d4df', ink3: '#9aa6b0', grid: 'rgba(255,255,255,.07)', hi: 'rgba(255,255,255,.06)' };
+  const CH = 7.8;
+
+  const niceCeil = (v: number) => {
+    if (v <= 5) return 5;
+    const p = 10 ** Math.floor(Math.log10(v));
+    const n = v / p;
+    return (n <= 1 ? 1 : n <= 1.5 ? 1.5 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  };
+
+  const mondayOf = (iso: string): string => {
+    const d = new Date(`${iso}T12:00Z`);
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    return d.toISOString().slice(0, 10);
+  };
+
+  const T = (x: number, y: number, s: string | number, a = 'end', c = C.ink3) =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" text-anchor="${a}">${s}</text>`;
+
+  document.querySelectorAll<HTMLElement>('.cat-panel').forEach((root) => {
+    const plot = root.querySelector<HTMLElement>('.cat-plot')!;
+    const svg = plot.querySelector('svg')!;
+    const tip = plot.querySelector<HTMLElement>('.tip')!;
+    const data: CatPayload = JSON.parse(plot.querySelector('script')!.textContent!);
+    const K = data.keys.length;
+
+    const shortD = (k: string) => `${+k.slice(8)} ${data.months[+k.slice(5, 7) - 1]}`;
+    const rangeD = (a: string, b: string) =>
+      a === b ? shortD(a) : a.slice(5, 7) === b.slice(5, 7) ? `${+a.slice(8)}–${shortD(b)}` : `${shortD(a)} – ${shortD(b)}`;
+    const longD = (k: string) =>
+      new Intl.DateTimeFormat(data.lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(
+        new Date(`${k}T12:00Z`),
+      );
+
+    let grain: 'week' | 'day' = 'week';
+    let spanDays = 0; // 0 = all, 30 = month, 7 = week
+    let activeCat = ''; // empty = all stacked
+    let hover = -1;
+    let buckets: CatBucket[] = [];
+    let geo = { W: 0, H: 0, PL: 40, PR: 10, PLOT: 100, TOP: 16, BAR_H: 170, BOTTOM: 186, AXIS_Y: 208 };
+
+    function computeBuckets(): CatBucket[] {
+      const slice = spanDays > 0 ? data.days.slice(-spanDays) : data.days;
+      const catIdx = activeCat ? data.keys.indexOf(activeCat) : -1;
+      if (grain === 'day') {
+        return slice.map((row) => {
+          const iso = row[0] as string;
+          const v = data.keys.map((_, i) => (catIdx >= 0 && i !== catIdx ? 0 : (row[i + 1] as number)));
+          return { from: iso, to: iso, v, total: v.reduce((s, n) => s + n, 0) };
+        });
+      }
+      const out: (CatBucket & { key: string })[] = [];
+      for (const row of slice) {
+        const iso = row[0] as string;
+        const key = mondayOf(iso);
+        let b = out[out.length - 1];
+        if (!b || b.key !== key) {
+          b = { key, from: iso, to: iso, v: new Array(K).fill(0), total: 0 };
+          out.push(b);
+        }
+        b.to = iso;
+        for (let i = 0; i < K; i++) {
+          if (catIdx >= 0 && i !== catIdx) continue;
+          const n = row[i + 1] as number;
+          b.v[i] += n;
+          b.total += n;
+        }
+      }
+      return out;
+    }
+
+    function render() {
+      const cs = getComputedStyle(plot);
+      const W = Math.round(plot.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      if (W <= 0) return;
+      const narrow = W < 520;
+      buckets = computeBuckets();
+      const maxV = niceCeil(Math.max(1, ...buckets.map((b) => b.total)));
+      const PL = Math.max(32, String(maxV).length * CH + 14);
+      const PR = narrow ? 6 : 10;
+      const TOP = 14;
+      const BAR_H = narrow ? 156 : 184;
+      const BOTTOM = TOP + BAR_H;
+      const AXIS_Y = BOTTOM + 22;
+      geo = { W, H: AXIS_Y + 6, PL, PR, PLOT: W - PL - PR, TOP, BAR_H, BOTTOM, AXIS_Y };
+
+      const N = buckets.length;
+      const slotW = geo.PLOT / Math.max(1, N);
+      const barW = Math.max(2, Math.min(34, slotW * (grain === 'week' ? 0.68 : 0.76)));
+      const yOf = (v: number) => TOP + BAR_H - (BAR_H * v) / maxV;
+      const hOf = (v: number) => (BAR_H * v) / maxV;
+
+      let s = '';
+      // Grid lines: 0, 50%, 100%
+      [0, 0.5, 1].forEach((f) => {
+        const y = yOf(maxV * f);
+        s += `<line x1="${PL}" x2="${W - PR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${C.grid}"/>`;
+        if (f !== 0.5) s += T(PL - 10, y + 4, Math.round(maxV * f));
+      });
+
+      // Hover band
+      if (hover >= 0 && hover < N) {
+        const hx = PL + hover * slotW;
+        s += `<rect x="${hx.toFixed(1)}" y="${TOP}" width="${slotW.toFixed(1)}" height="${BAR_H}" fill="${C.hi}" rx="2"/>`;
+      }
+
+      // Stacked bars
+      for (let i = 0; i < N; i++) {
+        const b = buckets[i];
+        if (b.total <= 0) continue;
+        const cx = PL + (i + 0.5) * slotW;
+        const x = cx - barW / 2;
+        let acc = 0;
+        for (let k = 0; k < K; k++) {
+          const val = b.v[k];
+          if (!val) continue;
+          const h = hOf(val);
+          const y = yOf(acc + val);
+          const isTop = acc + val === b.total;
+          const color = data.colors[data.keys[k]];
+          const op = hover >= 0 && hover !== i ? 0.55 : 1;
+          if (isTop && h >= 3 && barW >= 4) {
+            const r = Math.min(2.5, h, barW / 2);
+            s += `<path d="M${x.toFixed(1)},${(y + h).toFixed(1)}V${(y + r).toFixed(1)}Q${x.toFixed(1)},${y.toFixed(1)} ${(x + r).toFixed(1)},${y.toFixed(1)}H${(x + barW - r).toFixed(1)}Q${(x + barW).toFixed(1)},${y.toFixed(1)} ${(x + barW).toFixed(1)},${(y + r).toFixed(1)}V${(y + h).toFixed(1)}Z" fill="${color}" fill-opacity="${op}"/>`;
+          } else {
+            s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" fill="${color}" fill-opacity="${op}"/>`;
+          }
+          acc += val;
+        }
+      }
+
+      // X-axis ticks (spaced to avoid overlap, anchored so newest bucket fits cleanly)
+      const minGap = grain === 'week' ? (narrow ? 68 : 78) : (narrow ? 56 : 64);
+      const stride = Math.max(1, Math.ceil(minGap / Math.max(1, slotW)));
+      let lastEnd = -Infinity;
+      for (let i = 0; i < N; i++) {
+        if ((N - 1 - i) % stride !== 0 && i !== 0) continue;
+        const b = buckets[i];
+        const lbl = grain === 'week' ? rangeD(b.from, b.to) : shortD(b.from);
+        const w = lbl.length * CH;
+        const cx = PL + (i + 0.5) * slotW;
+        let x = cx;
+        let anchor = 'middle';
+        if (cx - w / 2 < PL) { x = PL; anchor = 'start'; }
+        else if (cx + w / 2 > W - PR) { x = W - PR; anchor = 'end'; }
+        const left = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+        if (left < lastEnd + 8) continue;
+        lastEnd = left + w;
+        s += T(x, AXIS_Y, lbl, anchor);
+      }
+
+      svg.setAttribute('viewBox', `0 0 ${W} ${geo.H}`);
+      svg.setAttribute('width', String(W));
+      svg.setAttribute('height', String(geo.H));
+      svg.innerHTML = s;
+    }
+
+    function showTip(i: number) {
+      if (i < 0 || i >= buckets.length) {
+        tip.style.opacity = '0';
+        return;
+      }
+      const b = buckets[i];
+      const title = grain === 'week' ? rangeD(b.from, b.to) : longD(b.from);
+      const rows = data.keys
+        .map((k, idx) => ({ k, n: b.v[idx] }))
+        .filter((r) => r.n > 0)
+        .sort((a, b) => b.n - a.n);
+      let html = `<div class="d">${title}</div>`;
+      html += `<div class="row"><span>${data.totalLabel}</span><b>${b.total}</b></div>`;
+      if (rows.length > 0 && !activeCat) {
+        html += '<div class="cat-tip-sep"></div>';
+        for (const r of rows) {
+          html += `<div class="row"><span class="lab"><i class="k dot" style="--k:${data.colors[r.k]}"></i>${data.names[r.k]}</span><b>${r.n}</b></div>`;
+        }
+      } else if (rows.length > 0 && activeCat) {
+        const r = rows[0];
+        html += `<div class="row"><span class="lab"><i class="k dot" style="--k:${data.colors[r.k]}"></i>${data.names[r.k]}</span><b>${r.n}</b></div>`;
+      }
+      tip.innerHTML = html;
+      tip.style.opacity = '1';
+      const slotW = geo.PLOT / Math.max(1, buckets.length);
+      const cx = geo.PL + (i + 0.5) * slotW + parseFloat(getComputedStyle(plot).paddingLeft);
+      const tw = tip.offsetWidth || 210;
+      const pw = plot.clientWidth;
+      const left = cx + 14 + tw <= pw - 8 ? cx + 14 : Math.max(8, cx - tw - 14);
+      tip.style.transform = `translate(${Math.round(left)}px, 12px)`;
+    }
+
+    const hitIndex = (e: PointerEvent) => {
+      const rect = svg.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      if (x < geo.PL || x > geo.W - geo.PR || !buckets.length) return -1;
+      const i = Math.floor(((x - geo.PL) / geo.PLOT) * buckets.length);
+      return Math.max(0, Math.min(buckets.length - 1, i));
+    };
+
+    svg.addEventListener('pointermove', (e) => {
+      const i = hitIndex(e);
+      if (i !== hover) {
+        hover = i;
+        render();
+      }
+      showTip(i);
+    });
+    svg.addEventListener('pointerdown', (e) => {
+      const i = hitIndex(e);
+      hover = i;
+      render();
+      showTip(i);
+    });
+    svg.addEventListener('pointerleave', () => {
+      hover = -1;
+      tip.style.opacity = '0';
+      render();
+    });
+
+    const syncButtons = () => {
+      root.querySelectorAll<HTMLButtonElement>('[data-grain]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.grain === grain)),
+      );
+      root.querySelectorAll<HTMLButtonElement>('[data-z]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(Number(b.dataset.z) === spanDays)),
+      );
+      root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) =>
+        b.setAttribute('aria-pressed', String((b.dataset.cat || '') === activeCat)),
+      );
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-grain]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        grain = btn.dataset.grain as 'week' | 'day';
+        if (grain === 'week' && spanDays === 7) spanDays = 0;
+        hover = -1;
+        tip.style.opacity = '0';
+        syncButtons();
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-z]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        spanDays = Number(btn.dataset.z);
+        if (spanDays === 7 && grain === 'week') grain = 'day';
+        hover = -1;
+        tip.style.opacity = '0';
+        syncButtons();
+        render();
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.cat || '';
+        activeCat = activeCat === next ? '' : next;
+        hover = -1;
+        tip.style.opacity = '0';
+        syncButtons();
+        render();
+      });
+    });
+
+    new ResizeObserver(() => render()).observe(plot);
+    render();
+  });
+</script>

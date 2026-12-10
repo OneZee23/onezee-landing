@@ -56,7 +56,7 @@ const dotColor = (k: OfferStageKey): string =>
                   <b>{t.days(o.totalDays)}</b>
                   {o.toFirstCallDays != null && o.callToOfferDays != null && (
                     <span class="small">
-                      {t.daysShort(o.toFirstCallDays)} {t.toFirstCall} · {o.callToOfferDays === 0 ? t.sameDay : `+${t.daysShort(o.callToOfferDays)} ${t.afterFirstCall}`}
+                      {`${t.daysShort(o.toFirstCallDays)} ${t.toFirstCall} · ${o.callToOfferDays === 0 ? t.sameDay : `+${t.daysShort(o.callToOfferDays)} ${t.afterFirstCall}`}`}
                     </span>
                   )}
                 </div>

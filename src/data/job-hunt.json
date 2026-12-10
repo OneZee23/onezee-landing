@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 16,
-    "applied": 847,
+    "applied": 848,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 847
+      "n": 848
     },
     {
       "key": "call1",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 773,
+    "boards": 774,
     "referral": 22
   },
   "outcomes": {
     "rejected": 216,
     "rejectedIsFloor": true,
-    "awaiting": 631
+    "awaiting": 632
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 847
+      "applied": 848
     }
   ],
   "gap": {
@@ -227,7 +227,7 @@
     },
     {
       "date": "2026-09-13",
-      "applied": 4,
+      "applied": 5,
       "dead": 3,
       "rejected": 1
     },
@@ -592,7 +592,7 @@
   "platforms": [
     {
       "key": "telegram",
-      "applied": 139,
+      "applied": 140,
       "call1": 6,
       "rejected": 32
     },
@@ -816,7 +816,7 @@
   "letters": [
     {
       "key": "без письма",
-      "applied": 540,
+      "applied": 541,
       "call1": 9
     },
     {
@@ -837,22 +837,26 @@
     {
       "id": 1,
       "channel": "telegram",
-      "startStage": "lead",
-      "toFirstCallDays": 1,
+      "startStage": "applied",
+      "toFirstCallDays": 10,
       "callToOfferDays": 0,
-      "totalDays": 1,
+      "totalDays": 10,
       "stages": [
         {
-          "key": "lead",
+          "key": "applied",
           "day": 0
         },
         {
+          "key": "reply",
+          "day": 9
+        },
+        {
           "key": "call1",
-          "day": 1
+          "day": 10
         },
         {
           "key": "offer",
-          "day": 1
+          "day": 10
         }
       ]
     },
@@ -915,7 +919,7 @@
   ],
   "callTiming": {
     "count": 12,
-    "medianDays": 5,
+    "medianDays": 6,
     "minDays": 1,
     "maxDays": 38
   },
@@ -928,7 +932,7 @@
     },
     {
       "key": "fullstack",
-      "applied": 224,
+      "applied": 225,
       "call1": 3,
       "rejected": 54
     },
@@ -1048,7 +1052,7 @@
       "date": "2026-09-13",
       "counts": {
         "backend": 2,
-        "fullstack": 1,
+        "fullstack": 2,
         "other": 1
       }
     },

@@ -4,7 +4,7 @@
     "role": "Senior Backend Engineer · NestJS / Node / TS",
     "target": "Germany (EU Blue Card) · remote · CIS product teams",
     "startDate": "2026-06-02",
-    "updated": "2026-12-10",
+    "updated": "2026-12-11",
     "thesis": {
       "en": "I am looking for a backend job in Germany and publishing every number as it is. The zeros are real: I have not reached those stages yet.",
       "ru": "Ищу работу бэкенд-инженером в Германии и публикую все цифры как есть. Нули настоящие: до этих стадий я пока не дошёл."
@@ -99,9 +99,9 @@
     "referral": 22
   },
   "outcomes": {
-    "rejected": 216,
+    "rejected": 217,
     "rejectedIsFloor": true,
-    "awaiting": 632
+    "awaiting": 631
   },
   "timeline": [
     {
@@ -559,6 +559,10 @@
       "ref": 2,
       "rejected": 5,
       "reply": 2
+    },
+    {
+      "date": "2026-12-11",
+      "rejected": 1
     }
   ],
   "method": {
@@ -612,7 +616,7 @@
       "key": "referral",
       "applied": 22,
       "call1": 2,
-      "rejected": 8
+      "rejected": 9
     },
     {
       "key": "ashby",
@@ -928,7 +932,7 @@
       "key": "backend",
       "applied": 248,
       "call1": 5,
-      "rejected": 67
+      "rejected": 68
     },
     {
       "key": "fullstack",

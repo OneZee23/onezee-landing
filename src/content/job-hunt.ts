@@ -135,6 +135,11 @@ export interface Method {
   points: L10n[];
 }
 
+export interface Pause {
+  from: string;
+  until: string;
+}
+
 export interface JobHuntData {
   meta: Meta;
   headline: Headline;
@@ -154,6 +159,7 @@ export interface JobHuntData {
   categoryLog: CategoryLogDay[];
   visa: VisaBlock;
   method: Method;
+  pause?: Pause | null;
 }
 
 export const jobHunt = raw as unknown as JobHuntData;

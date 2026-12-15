@@ -4,7 +4,7 @@
     "role": "Senior Backend Engineer · NestJS / Node / TS",
     "target": "Germany (EU Blue Card) · remote · CIS product teams",
     "startDate": "2026-06-02",
-    "updated": "2026-12-11",
+    "updated": "2026-12-15",
     "thesis": {
       "en": "I am looking for a backend job in Germany and publishing every number as it is. The zeros are real: I have not reached those stages yet.",
       "ru": "Ищу работу бэкенд-инженером в Германии и публикую все цифры как есть. Нули настоящие: до этих стадий я пока не дошёл."
@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 16,
-    "applied": 848,
+    "applied": 858,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 848
+      "n": 858
     },
     {
       "key": "call1",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 774,
+    "boards": 784,
     "referral": 22
   },
   "outcomes": {
     "rejected": 217,
     "rejectedIsFloor": true,
-    "awaiting": 631
+    "awaiting": 641
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 848
+      "applied": 858
     }
   ],
   "gap": {
@@ -562,7 +562,12 @@
     },
     {
       "date": "2026-12-11",
+      "msg": 1,
       "rejected": 1
+    },
+    {
+      "date": "2026-12-14",
+      "applied": 10
     }
   ],
   "method": {
@@ -596,7 +601,7 @@
   "platforms": [
     {
       "key": "telegram",
-      "applied": 140,
+      "applied": 147,
       "call1": 6,
       "rejected": 32
     },
@@ -662,7 +667,7 @@
     },
     {
       "key": "greenhouse",
-      "applied": 23,
+      "applied": 24,
       "call1": 0,
       "rejected": 8
     },
@@ -685,6 +690,12 @@
       "rejected": 3
     },
     {
+      "key": "lever",
+      "applied": 6,
+      "call1": 0,
+      "rejected": 2
+    },
+    {
       "key": "stepstone",
       "applied": 6,
       "call1": 0,
@@ -695,12 +706,6 @@
       "applied": 5,
       "call1": 0,
       "rejected": 0
-    },
-    {
-      "key": "lever",
-      "applied": 5,
-      "call1": 0,
-      "rejected": 2
     },
     {
       "key": "smartrecruiters",
@@ -731,6 +736,12 @@
       "applied": 3,
       "call1": 0,
       "rejected": 2
+    },
+    {
+      "key": "bamboohr",
+      "applied": 2,
+      "call1": 0,
+      "rejected": 0
     },
     {
       "key": "eightfold",
@@ -764,12 +775,6 @@
     },
     {
       "key": "huntflow",
-      "applied": 1,
-      "call1": 0,
-      "rejected": 0
-    },
-    {
-      "key": "bamboohr",
       "applied": 1,
       "call1": 0,
       "rejected": 0
@@ -820,12 +825,12 @@
   "letters": [
     {
       "key": "без письма",
-      "applied": 541,
+      "applied": 545,
       "call1": 9
     },
     {
       "key": "с письмом",
-      "applied": 269,
+      "applied": 275,
       "call1": 4
     }
   ],
@@ -930,25 +935,25 @@
   "categories": [
     {
       "key": "backend",
-      "applied": 248,
+      "applied": 252,
       "call1": 5,
       "rejected": 68
     },
     {
       "key": "fullstack",
-      "applied": 225,
+      "applied": 229,
       "call1": 3,
       "rejected": 54
     },
     {
       "key": "swe",
-      "applied": 124,
+      "applied": 125,
       "call1": 1,
       "rejected": 31
     },
     {
       "key": "lead",
-      "applied": 91,
+      "applied": 92,
       "call1": 2,
       "rejected": 20
     },
@@ -1411,6 +1416,19 @@
         "lead": 1,
         "ai": 1
       }
+    },
+    {
+      "date": "2026-12-14",
+      "counts": {
+        "backend": 4,
+        "fullstack": 4,
+        "swe": 1,
+        "lead": 1
+      }
     }
-  ]
+  ],
+  "pause": {
+    "from": "2026-12-15",
+    "until": "2027-01-18"
+  }
 }

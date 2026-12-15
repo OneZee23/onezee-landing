@@ -3,6 +3,7 @@
 // style chart with one lane per stage, funnel, channels and the weekly table.
 // Used on the homepage and on /ru/job-hunt, /en/job-hunt.
 import type { Locale } from './copy';
+import { jobHunt } from '../content/job-hunt';
 import { COPY, LOCALE } from './copy';
 import { STAGES, STAGE_COLOR, chartData, chartNote, dayRange, ladder, months, noticed, totals, weeks } from './data';
 
@@ -14,6 +15,12 @@ interface Props {
 const { lang, more } = Astro.props;
 const t = COPY[lang].market;
 const nf = new Intl.NumberFormat(LOCALE[lang]);
+const pause = jobHunt.pause ?? null;
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${iso}T12:00Z`))
+    .replace(/\s?г\.$/, '');
+const pauseUntil = pause ? formatDate(pause.until) : '';
 const stageName = (k: (typeof STAGES)[number]) => t.stages[k][0];
 const sources = noticed();
 const glyph = (k: string) =>
@@ -37,7 +44,10 @@ const chart = {
   <div class="mk-head">
     <div class="mk-ico"><img src="/me.jpg" alt="" width="56" height="56" /></div>
     <div class="mk-title">
-      <h3>Senior Backend / Product Engineer</h3>
+      <div class="mk-title-row">
+        <h3>Senior Backend / Product Engineer</h3>
+        {pause && <span class="mk-pill">{t.pause.badge(pauseUntil)}</span>}
+      </div>
       <p>{t.since}</p>
       <p>{t.where}</p>
     </div>
@@ -46,6 +56,12 @@ const chart = {
       <div class="s small">{t.cap(totals.calls, totals.applied, nf.format(totals.applied))}</div>
     </div>
   </div>
+  {pause && (
+    <div class="mk-pause" role="status">
+      <p class="mk-pause-h">{t.pause.title(pauseUntil)}</p>
+      <p class="mk-pause-p">{t.pause.body} <span class="mk-pause-in">{t.pause.inbound}</span></p>
+    </div>
+  )}
   <div class="chart-h">
     <h4>{t.chart}</h4>
     <div class="zoom" role="group" aria-label={t.zoomAria}>

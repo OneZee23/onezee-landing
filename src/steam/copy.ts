@@ -65,6 +65,12 @@ export interface Copy {
     crumbs: [string, string];
     since: string;
     where: string;
+    pause: {
+      badge: (until: string) => string;
+      title: (until: string) => string;
+      body: string;
+      inbound: string;
+    };
     cap: (calls: number, applied: number, appliedText: string) => string;
     chart: string;
     zoomAria: string;
@@ -223,6 +229,12 @@ export const COPY: Record<Locale, Copy> = {
       crumbs: ['Торговая площадка', 'Поиск работы'],
       since: 'Поиск работы 2026, с 1 сентября',
       where: 'Германия, Европа, удалённо',
+      pause: {
+        badge: (u) => `На паузе до ${u}`,
+        title: (u) => `Активный поиск на паузе до ${u} (понедельник)`,
+        body: 'Взял осознанную паузу: текущая работа уже есть (вопрос дохода закрыт), на рынке предпраздничное затишье и отпуска, поэтому активные отклики сейчас просто лишняя трата энергии.',
+        inbound: 'На входящие предложения, рефералы и интересные знакомства по-прежнему открыт.',
+      },
       cap: (c, a, at) =>
         `${ruPlural(c, 'первый созвон', 'первых созвона', 'первых созвонов')} из ${at} ${ruPlural(a, 'отклика', 'откликов', 'откликов')}`,
       chart: 'История откликов',
@@ -434,6 +446,12 @@ export const COPY: Record<Locale, Copy> = {
       crumbs: ['Community Market', 'Job search'],
       since: 'Job search 2026, since 1 September',
       where: 'Germany, EU, remote',
+      pause: {
+        badge: (u) => `Paused until ${u}`,
+        title: (u) => `Active search paused until ${u} (Monday)`,
+        body: 'Taking an intentional break: I already have current work covering income, and the market is in a holiday slowdown with teams on leave, so active applications right now are wasted energy.',
+        inbound: 'Still open to inbound offers, referrals and interesting conversations.',
+      },
       cap: (c, a, at) => `first call${c === 1 ? '' : 's'} from ${at} application${a === 1 ? '' : 's'}`,
       chart: 'Application history',
       zoomAria: 'Chart range',

@@ -11,7 +11,7 @@
     }
   },
   "network": {
-    "conversations": 115,
+    "conversations": 116,
     "referralOffers": 14
   },
   "visa": {
@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 16,
-    "applied": 858,
+    "applied": 859,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 858
+      "n": 859
     },
     {
       "key": "call1",
@@ -96,10 +96,10 @@
   "channels": {
     "hh": 52,
     "boards": 784,
-    "referral": 22
+    "referral": 23
   },
   "outcomes": {
-    "rejected": 217,
+    "rejected": 218,
     "rejectedIsFloor": true,
     "awaiting": 641
   },
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 858
+      "applied": 859
     }
   ],
   "gap": {
@@ -549,16 +549,17 @@
     {
       "date": "2026-12-09",
       "applied": 107,
+      "msg": 1,
       "rejected": 20,
       "reply": 1
     },
     {
       "date": "2026-12-10",
-      "applied": 2,
+      "applied": 3,
       "msg": 1,
       "ref": 2,
       "rejected": 5,
-      "reply": 2
+      "reply": 3
     },
     {
       "date": "2026-12-11",
@@ -568,6 +569,10 @@
     {
       "date": "2026-12-14",
       "applied": 10
+    },
+    {
+      "date": "2026-12-15",
+      "rejected": 1
     }
   ],
   "method": {
@@ -619,9 +624,9 @@
     },
     {
       "key": "referral",
-      "applied": 22,
+      "applied": 23,
       "call1": 2,
-      "rejected": 9
+      "rejected": 10
     },
     {
       "key": "ashby",
@@ -830,7 +835,7 @@
     },
     {
       "key": "с письмом",
-      "applied": 275,
+      "applied": 276,
       "call1": 4
     }
   ],
@@ -935,9 +940,9 @@
   "categories": [
     {
       "key": "backend",
-      "applied": 252,
+      "applied": 253,
       "call1": 5,
-      "rejected": 68
+      "rejected": 69
     },
     {
       "key": "fullstack",
@@ -1413,6 +1418,7 @@
     {
       "date": "2026-12-10",
       "counts": {
+        "backend": 1,
         "lead": 1,
         "ai": 1
       }

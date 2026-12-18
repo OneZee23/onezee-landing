@@ -4,7 +4,7 @@
     "role": "Senior Backend Engineer · NestJS / Node / TS",
     "target": "Germany (EU Blue Card) · remote · CIS product teams",
     "startDate": "2026-06-02",
-    "updated": "2026-12-15",
+    "updated": "2026-12-18",
     "thesis": {
       "en": "I am looking for a backend job in Germany and publishing every number as it is. The zeros are real: I have not reached those stages yet.",
       "ru": "Ищу работу бэкенд-инженером в Германии и публикую все цифры как есть. Нули настоящие: до этих стадий я пока не дошёл."
@@ -67,18 +67,18 @@
     }
   },
   "headline": {
-    "calls": 16,
-    "applied": 860,
+    "calls": 18,
+    "applied": 862,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 860
+      "n": 862
     },
     {
       "key": "call1",
-      "n": 16
+      "n": 18
     },
     {
       "key": "call2",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 785,
+    "boards": 787,
     "referral": 23
   },
   "outcomes": {
     "rejected": 218,
     "rejectedIsFloor": true,
-    "awaiting": 642
+    "awaiting": 644
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 860
+      "applied": 862
     }
   ],
   "gap": {
@@ -574,6 +574,15 @@
       "date": "2026-12-15",
       "applied": 1,
       "rejected": 1
+    },
+    {
+      "date": "2026-12-17",
+      "applied": 1,
+      "call1": 2
+    },
+    {
+      "date": "2026-12-18",
+      "applied": 1
     }
   ],
   "method": {
@@ -608,12 +617,12 @@
     {
       "key": "telegram",
       "applied": 148,
-      "call1": 6,
+      "call1": 7,
       "rejected": 32
     },
     {
       "key": "hh",
-      "applied": 191,
+      "applied": 192,
       "call1": 4,
       "rejected": 53
     },
@@ -628,6 +637,12 @@
       "applied": 23,
       "call1": 2,
       "rejected": 10
+    },
+    {
+      "key": "bamboohr",
+      "applied": 2,
+      "call1": 1,
+      "rejected": 0
     },
     {
       "key": "ashby",
@@ -661,7 +676,7 @@
     },
     {
       "key": "email",
-      "applied": 32,
+      "applied": 33,
       "call1": 0,
       "rejected": 1
     },
@@ -742,12 +757,6 @@
       "applied": 3,
       "call1": 0,
       "rejected": 2
-    },
-    {
-      "key": "bamboohr",
-      "applied": 2,
-      "call1": 0,
-      "rejected": 0
     },
     {
       "key": "eightfold",
@@ -831,13 +840,13 @@
   "letters": [
     {
       "key": "без письма",
-      "applied": 545,
-      "call1": 9
+      "applied": 546,
+      "call1": 10
     },
     {
       "key": "с письмом",
-      "applied": 277,
-      "call1": 4
+      "applied": 278,
+      "call1": 5
     }
   ],
   "summer": {
@@ -933,16 +942,16 @@
     }
   ],
   "callTiming": {
-    "count": 12,
-    "medianDays": 6,
+    "count": 14,
+    "medianDays": 5,
     "minDays": 1,
     "maxDays": 38
   },
   "categories": [
     {
       "key": "backend",
-      "applied": 254,
-      "call1": 5,
+      "applied": 256,
+      "call1": 6,
       "rejected": 69
     },
     {
@@ -960,7 +969,7 @@
     {
       "key": "lead",
       "applied": 92,
-      "call1": 2,
+      "call1": 3,
       "rejected": 20
     },
     {
@@ -1435,6 +1444,18 @@
     },
     {
       "date": "2026-12-15",
+      "counts": {
+        "backend": 1
+      }
+    },
+    {
+      "date": "2026-12-17",
+      "counts": {
+        "backend": 1
+      }
+    },
+    {
+      "date": "2026-12-18",
       "counts": {
         "backend": 1
       }

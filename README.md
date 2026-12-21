@@ -1,36 +1,28 @@
-## Landing Page for OneZee
+[![onezee.dev | Seven projects in my inventory and a drive to the Black Sea on the monitor](docs/inventory.svg)](https://onezee.dev/#inventory)
 
-Just a landing page with general information about Nikita Shevelev developed with ReactJS + TypeScript.
+I keep my projects in a Steam-style inventory on [onezee.dev](https://onezee.dev/), sorted by rarity. You can download RoadTrack, my driving game, from the App Store. To try WortTrack, my German vocabulary app, you’d have to borrow my phone.
 
-### How to use
+The site has its own slot. [Open the inventory](https://onezee.dev/#inventory), search for `Astro` and click **Source code**. You’ll end up right back here.
 
-#### `npm start`
+[Русская версия](https://onezee.dev/ru/) · [Blog](https://onezee.dev/blog) · [Job search stats](https://onezee.dev/en/job-hunt)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## How it works
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Astro builds the [inventory](src/steam/Inventory.astro) from a [list of projects](src/steam/data.ts) in English and Russian. All the cards are already in the HTML, so you can filter by tech stack without another request.
 
-#### `npm run build`
+I write my posts in [Telegram](https://t.me/onezee_co). When I add `#site`, a [scheduled workflow](.github/workflows/ingest-telegram.yml) saves the post as [Markdown](src/content/posts) and downloads the images. Astro builds the blog from those files.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Run locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Use Node.js 22 and Yarn Classic (1.x).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```sh
+yarn install --frozen-lockfile
+yarn dev
+```
 
-### TODO:
+Open [localhost:4321](http://localhost:4321/). The blog comes with the repo. Likes and views stay in memory unless you set `REDIS_URL`.
 
-- [x] Add base ReactJS application
-- [x] Add TypeScript support
-- [x] Add header links
-- [x] Add some more body sections with text information
-    - [x] Greetings
-    - [x] Skills and Interests
-    - [x] Work Experience
-    - [x] Public activity
-- [ ] Add Cover Letter to the header with hyperlink
-- [ ] Deploy
+- `yarn test:parser` runs the Telegram parser tests offline.
+- `yarn run check` checks the Astro and TypeScript files.
+- `yarn build && yarn start` builds and serves the production site.

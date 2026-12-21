@@ -4,7 +4,7 @@
     "role": "Senior Backend Engineer · NestJS / Node / TS",
     "target": "Germany (EU Blue Card) · remote · CIS product teams",
     "startDate": "2026-06-02",
-    "updated": "2026-12-18",
+    "updated": "2026-12-21",
     "thesis": {
       "en": "I am looking for a backend job in Germany and publishing every number as it is. The zeros are real: I have not reached those stages yet.",
       "ru": "Ищу работу бэкенд-инженером в Германии и публикую все цифры как есть. Нули настоящие: до этих стадий я пока не дошёл."
@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 18,
-    "applied": 862,
+    "applied": 868,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 862
+      "n": 868
     },
     {
       "key": "call1",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 787,
+    "boards": 793,
     "referral": 23
   },
   "outcomes": {
     "rejected": 218,
     "rejectedIsFloor": true,
-    "awaiting": 644
+    "awaiting": 650
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 862
+      "applied": 868
     }
   ],
   "gap": {
@@ -583,6 +583,10 @@
     {
       "date": "2026-12-18",
       "applied": 1
+    },
+    {
+      "date": "2026-12-21",
+      "applied": 6
     }
   ],
   "method": {
@@ -616,7 +620,7 @@
   "platforms": [
     {
       "key": "telegram",
-      "applied": 148,
+      "applied": 150,
       "call1": 7,
       "rejected": 32
     },
@@ -646,7 +650,7 @@
     },
     {
       "key": "ashby",
-      "applied": 85,
+      "applied": 87,
       "call1": 0,
       "rejected": 32
     },
@@ -676,7 +680,7 @@
     },
     {
       "key": "email",
-      "applied": 33,
+      "applied": 34,
       "call1": 0,
       "rejected": 1
     },
@@ -759,6 +763,12 @@
       "rejected": 2
     },
     {
+      "key": "workable",
+      "applied": 2,
+      "call1": 0,
+      "rejected": 1
+    },
+    {
       "key": "eightfold",
       "applied": 1,
       "call1": 0,
@@ -807,12 +817,6 @@
       "rejected": 0
     },
     {
-      "key": "workable",
-      "applied": 1,
-      "call1": 0,
-      "rejected": 1
-    },
-    {
       "key": "jazzhr",
       "applied": 1,
       "call1": 0,
@@ -840,12 +844,12 @@
   "letters": [
     {
       "key": "без письма",
-      "applied": 546,
+      "applied": 549,
       "call1": 10
     },
     {
       "key": "с письмом",
-      "applied": 278,
+      "applied": 281,
       "call1": 5
     }
   ],
@@ -950,13 +954,13 @@
   "categories": [
     {
       "key": "backend",
-      "applied": 256,
+      "applied": 257,
       "call1": 6,
       "rejected": 69
     },
     {
       "key": "fullstack",
-      "applied": 229,
+      "applied": 231,
       "call1": 3,
       "rejected": 54
     },
@@ -968,13 +972,13 @@
     },
     {
       "key": "lead",
-      "applied": 92,
+      "applied": 93,
       "call1": 3,
       "rejected": 20
     },
     {
       "key": "ai",
-      "applied": 82,
+      "applied": 84,
       "call1": 2,
       "rejected": 23
     },
@@ -1458,6 +1462,15 @@
       "date": "2026-12-18",
       "counts": {
         "backend": 1
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "counts": {
+        "backend": 1,
+        "fullstack": 2,
+        "lead": 1,
+        "ai": 2
       }
     }
   ],

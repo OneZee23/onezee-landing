@@ -275,6 +275,11 @@ const ITEM_COPY = {
       desc: 'Спокойная бесконечная поездка по настоящим дорогам 36 стран, километр в игре равен километру в жизни. Машина едет сама, а если сесть за руль, заносы и обгоны приносят монеты.',
       links: ['App Store'],
     },
+    track: {
+      kind: 'macOS-приложение, open source',
+      desc: 'Локальный канбан для работы и личных дел на Rust и SQLite, без Electron и облака. Встроенный MCP-сервер позволяет AI-агентам самим вести задачи и обновлять статусы.',
+      links: ['Скачать', 'Исходники'],
+    },
     onezee: { kind: 'сайт, open source', desc: 'Этот сайт. Блог из Telegram и открытая статистика поиска работы.', links: ['Исходники'] },
     fraggram: {
       kind: 'закрыт до запуска',
@@ -311,6 +316,11 @@ const ITEM_COPY = {
       kind: 'iOS and Android game',
       desc: 'A calm, endless drive on real roads through 36 countries, where a kilometre in the game is a kilometre in real life. The car drives itself, and if you take the wheel, slides and overtakes earn coins.',
       links: ['App Store'],
+    },
+    track: {
+      kind: 'macOS app, open source',
+      desc: 'A local Kanban board for work and personal tasks in Rust and SQLite, with no Electron and no cloud. A built-in MCP server lets AI agents keep tasks and statuses up to date.',
+      links: ['Download', 'Source code'],
     },
     onezee: { kind: 'website, open source', desc: 'This website. A blog from Telegram and open job search stats.', links: ['Source code'] },
     fraggram: {
@@ -359,6 +369,11 @@ export function items(lang: Locale): Item[] {
       name: 'RoadTrack', rarity: 'restricted', img: '/icons/roadtrack.png', ...c.roadtrack,
       tags: ['three.js', 'TypeScript', 'Capacitor', 'OpenStreetMap'], live: null,
       links: rows(c.roadtrack.links, ['https://apps.apple.com/app/id6826273392']),
+    },
+    {
+      name: 'Track', rarity: 'restricted', img: '/icons/track.png', ...c.track,
+      tags: ['Rust', 'SQLite', 'MCP', 'macOS'], live: null,
+      links: rows(c.track.links, ['https://github.com/OneZee23/track/releases/latest', 'https://github.com/OneZee23/track']),
     },
     {
       name: 'onezee.dev', rarity: 'milspec', img: '/icons/onezee.png', ...c.onezee,

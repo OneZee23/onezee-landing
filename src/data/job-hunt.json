@@ -4,14 +4,14 @@
     "role": "Senior Backend Engineer · NestJS / Node / TS",
     "target": "Germany (EU Blue Card) · remote · CIS product teams",
     "startDate": "2026-06-02",
-    "updated": "2026-12-21",
+    "updated": "2026-12-22",
     "thesis": {
       "en": "I am looking for a backend job in Germany and publishing every number as it is. The zeros are real: I have not reached those stages yet.",
       "ru": "Ищу работу бэкенд-инженером в Германии и публикую все цифры как есть. Нули настоящие: до этих стадий я пока не дошёл."
     }
   },
   "network": {
-    "conversations": 116,
+    "conversations": 117,
     "referralOffers": 14
   },
   "visa": {
@@ -68,13 +68,13 @@
   },
   "headline": {
     "calls": 18,
-    "applied": 868,
+    "applied": 870,
     "callRatePct": 2
   },
   "ladder": [
     {
       "key": "applied",
-      "n": 868
+      "n": 870
     },
     {
       "key": "call1",
@@ -82,7 +82,7 @@
     },
     {
       "key": "call2",
-      "n": 4
+      "n": 5
     },
     {
       "key": "final",
@@ -95,13 +95,13 @@
   ],
   "channels": {
     "hh": 52,
-    "boards": 793,
+    "boards": 795,
     "referral": 23
   },
   "outcomes": {
     "rejected": 219,
     "rejectedIsFloor": true,
-    "awaiting": 649
+    "awaiting": 651
   },
   "timeline": [
     {
@@ -114,7 +114,7 @@
     },
     {
       "date": "2026-09-02",
-      "applied": 868
+      "applied": 870
     }
   ],
   "gap": {
@@ -588,6 +588,13 @@
       "date": "2026-12-21",
       "applied": 6,
       "rejected": 1
+    },
+    {
+      "date": "2026-12-22",
+      "applied": 2,
+      "call2": 1,
+      "msg": 2,
+      "reply": 1
     }
   ],
   "method": {
@@ -621,7 +628,7 @@
   "platforms": [
     {
       "key": "telegram",
-      "applied": 150,
+      "applied": 152,
       "call1": 7,
       "rejected": 32
     },
@@ -850,7 +857,7 @@
     },
     {
       "key": "с письмом",
-      "applied": 281,
+      "applied": 283,
       "call1": 5
     }
   ],
@@ -961,7 +968,7 @@
     },
     {
       "key": "fullstack",
-      "applied": 231,
+      "applied": 232,
       "call1": 3,
       "rejected": 55
     },
@@ -979,7 +986,7 @@
     },
     {
       "key": "ai",
-      "applied": 84,
+      "applied": 85,
       "call1": 2,
       "rejected": 23
     },
@@ -1472,6 +1479,13 @@
         "fullstack": 2,
         "lead": 1,
         "ai": 2
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "counts": {
+        "fullstack": 1,
+        "ai": 1
       }
     }
   ],

@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../steam/copy';
 import Chapters from './Chapters.astro';
+import ScreenshotGallery from './ScreenshotGallery.astro';
 import MetalFrames from './MetalFrames.astro';
 import '../styles/field-notes.css';
 
@@ -37,10 +38,10 @@ const metal = map + 'FogMetal/';
 </section>
 <figure class="atlas-views">
   <div>
-    <div class="phones">
-      <img src="/portfolio/route.jpg" alt={ru ? 'Поездка из Павлодара в Омск' : 'A drive from Pavlodar to Omsk'} width="458" height="996" loading="lazy" />
-      <img src="/portfolio/atlas.jpg" alt={ru ? 'Атлас с открытыми дорогами' : 'The Atlas showing uncovered roads'} width="458" height="996" loading="lazy" />
-    </div>
+    <ScreenshotGallery {lang} shots={[
+      { src: '/portfolio/route.jpg', width: 458, height: 996, alt: ru ? 'Поездка из Павлодара в Омск' : 'A drive from Pavlodar to Omsk' },
+      { src: '/portfolio/atlas.jpg', width: 458, height: 996, alt: ru ? 'Атлас с открытыми дорогами' : 'The Atlas showing uncovered roads' },
+    ]} />
     <div class="comparison">
       <p>{ru ? 'Одна поездка' : 'One drive'}</p>
       <b>{ru ? 'Где я ехал в тот день?' : 'Where did I drive that day?'}</b>

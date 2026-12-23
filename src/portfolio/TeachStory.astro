@@ -2,6 +2,7 @@
 import type { Locale } from '../steam/copy';
 import BalanceHistory from './BalanceHistory.astro';
 import Chapters from './Chapters.astro';
+import ScreenshotGallery from './ScreenshotGallery.astro';
 import '../styles/field-notes.css';
 
 interface Props { lang: Locale }
@@ -36,11 +37,11 @@ const cases = [
   </div>
 </section>
 <figure class="screens">
-  <div>
-    <a href="/posts/252/0.jpg"><img src="/posts/252/0.jpg" loading="lazy" width="800" height="481" alt={ru ? 'Первый макет расписания на неделю' : 'The first weekly timetable design'} /></a>
-    <a href="/posts/252/1.jpg"><img src="/posts/252/1.jpg" loading="lazy" width="800" height="481" alt={ru ? 'Мои ученики. Колонка оплаты между предметом и ближайшим занятием' : 'Payment status between the subject and the next lesson'} /></a>
-  </div>
-  <figcaption><a href={prototype}>{ru ? '16 апреля 2026. Первый день разработки TeachTrack. Оба макета можно увеличить.' : 'April 16, 2026. Day one of TeachTrack. Open either design to zoom in.'}</a></figcaption>
+  <ScreenshotGallery {lang} shots={[
+    { src: '/posts/252/0.jpg', width: 800, height: 481, alt: ru ? 'Первый макет расписания на неделю' : 'The first weekly timetable design' },
+    { src: '/posts/252/1.jpg', width: 800, height: 494, alt: ru ? 'Мои ученики. Колонка оплаты между предметом и ближайшим занятием' : 'Payment status between the subject and the next lesson' },
+  ]} />
+  <figcaption><a href={prototype}>{ru ? '16 апреля 2026. Первый день разработки TeachTrack.' : 'April 16, 2026. Day one of TeachTrack.'}</a> {ru ? 'Оба макета можно увеличить.' : 'Open either design to zoom in.'}</figcaption>
 </figure>
 
 <section class="chapter">

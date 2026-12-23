@@ -1,0 +1,160 @@
+---
+import type { Locale } from '../steam/copy';
+
+interface Props {
+  lang: Locale;
+  shots: { src: string; width: number; height: number; alt: string }[];
+}
+const { lang, shots } = Astro.props;
+const ru = lang === 'ru';
+---
+<div class="gallery">
+  {shots.map(shot => (
+    <a href={shot.src} aria-haspopup="dialog">
+      <img {...shot} loading="lazy" />
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6m-3-3v6" /></svg>
+    </a>
+  ))}
+  <dialog class="shot-viewer" aria-label={ru ? 'Просмотр изображений' : 'Image viewer'}>
+    <div class="bar">
+      <button class="previous" type="button" aria-label={ru ? 'Предыдущее изображение' : 'Previous image'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+      </button>
+      <span class="count" aria-live="polite"></span>
+      <button class="next" type="button" aria-label={ru ? 'Следующее изображение' : 'Next image'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+      </button>
+      <button class="magnify" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6" /><path class="plus" d="M10 7v6" /></svg>
+        <span class="enlarge">{ru ? 'Увеличить' : 'Zoom in'}</span>
+        <span class="fit">{ru ? 'Уместить' : 'Fit to screen'}</span>
+      </button>
+      <button class="close" type="button" aria-label={ru ? 'Закрыть' : 'Close'} autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" /></svg>
+      </button>
+    </div>
+    <div class="stage">
+      <img {...shots[0]} loading="lazy" draggable="false" />
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLDialogElement>('.shot-viewer').forEach((viewer) => {
+    if (!viewer.showModal) return;
+    const gallery = viewer.parentElement!;
+    const links = [...gallery.querySelectorAll('a')];
+    const stage = viewer.querySelector<HTMLElement>('.stage')!;
+    const image = stage.querySelector('img')!;
+    const bar = viewer.querySelector('.bar')!;
+    const count = viewer.querySelector<HTMLElement>('.count')!;
+    const directions: Record<string, [number, number]> = {
+      ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
+    };
+    let current = 0;
+
+    function show(index: number) {
+      current = (index + links.length) % links.length;
+      const thumb = links[current].querySelector('img')!;
+      viewer.classList.remove('zoomed');
+      const width = Number(thumb.getAttribute('width'));
+      const height = Number(thumb.getAttribute('height'));
+      image.width = width;
+      image.height = height;
+      image.style.setProperty('--ratio', String(width / height));
+      image.src = links[current].href;
+      image.alt = thumb.alt;
+      count.textContent = `${current + 1} / ${links.length}`;
+      stage.scrollTo(0, 0);
+    }
+
+    links.forEach((link, index) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        const articleY = window.scrollY;
+        show(index);
+        viewer.showModal();
+        viewer.addEventListener('close', () => {
+          link.focus({ preventScroll: true });
+          if (window.scrollY !== articleY) window.scrollTo({ top: articleY, behavior: 'instant' });
+        }, { once: true });
+      });
+    });
+    viewer.querySelector('.close')!.addEventListener('click', () => viewer.close());
+    viewer.querySelector('.previous')!.addEventListener('click', () => show(current - 1));
+    viewer.querySelector('.next')!.addEventListener('click', () => show(current + 1));
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer || event.target === stage || event.target === bar) viewer.close();
+    });
+    // WebKit can send the first wheel event to the thumbnail before the dialog locks the page.
+    gallery.addEventListener('wheel', (event) => {
+      if (viewer.open && !event.ctrlKey && !viewer.classList.contains('zoomed')) event.preventDefault();
+    }, { passive: false });
+    viewer.addEventListener('keydown', (event) => {
+      const direction = directions[event.key];
+      if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
+      const [dx, dy] = direction;
+      event.preventDefault();
+      if (viewer.classList.contains('zoomed')) stage.scrollBy(dx * 80, dy * 80);
+      else if (dx) show(current + dx);
+    });
+
+    function zoom(x = 0.5, y = 0.5) {
+      if (!viewer.classList.toggle('zoomed')) return;
+      stage.scrollTo(image.clientWidth * x - stage.clientWidth / 2, image.clientHeight * y - stage.clientHeight / 2);
+    }
+    viewer.querySelector('.magnify')!.addEventListener('click', () => zoom());
+    let moved = false;
+    image.addEventListener('pointerdown', (event) => {
+      moved = false;
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !viewer.classList.contains('zoomed')) return;
+      image.setPointerCapture(event.pointerId);
+      const { clientX, clientY } = event;
+      const { scrollLeft, scrollTop } = stage;
+      const pan = (move: PointerEvent) => {
+        const dx = clientX - move.clientX;
+        const dy = clientY - move.clientY;
+        if (!moved && Math.hypot(dx, dy) < 4) return;
+        moved = true;
+        stage.scrollTo(scrollLeft + dx, scrollTop + dy);
+      };
+      image.addEventListener('pointermove', pan);
+      image.addEventListener('lostpointercapture', () => image.removeEventListener('pointermove', pan), { once: true });
+    });
+    image.addEventListener('click', (event) => {
+      if (!moved) zoom(event.offsetX / image.clientWidth, event.offsetY / image.clientHeight);
+    });
+  });
+</script>
+
+<style>
+  .gallery a{display:block;position:relative;flex:1;min-width:0;cursor:zoom-in}
+  .gallery a img{width:100%;border-radius:4px;box-shadow:0 4px 24px #1d356319}
+  svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gallery a svg{position:absolute;right:8px;bottom:8px;border-radius:5px;padding:6px;width:31px;height:31px;color:white;background:#101d2cd9;pointer-events:none}
+  .gallery a:is(:hover,:focus-visible) svg{background:#284d68;color:#a6defe}
+  :global(html:has(.shot-viewer[open])){overflow:hidden}
+  dialog{position:fixed;inset:0;margin:0;padding:0 16px 16px;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;background:transparent;color:var(--ink);overflow:hidden}
+  dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+  dialog::backdrop{background:#070e17fa}
+  .bar{display:flex;align-items:center;gap:4px;padding-block:8px}
+  button{display:flex;align-items:center;justify-content:center;gap:9px;height:44px;min-width:44px;padding:0;border:0;border-radius:6px;background:transparent;color:inherit}
+  .close{background:#2a3c50;margin-left:10px}
+  button:hover{background:#355775}
+  .count{font:500 15px var(--mono);text-align:center;min-width:5ch}
+  .magnify{margin-left:auto;padding-inline:12px;font-size:15px;min-width:144px}
+  .fit,.zoomed .plus,.zoomed .enlarge{display:none}
+  .zoomed .fit{display:inline}
+  .stage{display:flex;container-type:size;overflow:auto;overscroll-behavior:contain}
+  .stage img{--fit:min(100cqw,100cqh * var(--ratio));width:var(--fit);max-width:none;height:auto;flex:none;margin:auto;cursor:zoom-in;user-select:none}
+  .zoomed img{width:calc(2 * var(--fit));cursor:grab}
+  .zoomed img:active{cursor:grabbing}
+  @media(max-width:600px){
+    dialog{padding:env(safe-area-inset-top) 8px max(8px,env(safe-area-inset-bottom))}
+    .bar{padding-block:6px}
+    .magnify{padding:0;min-width:44px}
+    .magnify span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    .zoomed img{width:calc(3 * var(--fit))}
+  }
+</style>

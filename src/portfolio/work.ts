@@ -32,21 +32,21 @@ export const work = {
   ru: {
     teachtrack: {
       title: 'Куда пропали четыре оплаченных урока?',
-      intro: 'Ученик купил семь занятий, сходил на три и оплатил ещё восемь. Сколько у него осталось? Мой бэкенд считал, что восемь.',
+      intro: '1 октября мне написали, что при продлении абонемента пропали оплаченные уроки. Открываю тесты, а там я сам проверяю, что остаток должен сгореть.',
       product: 'Как бот, которого я написал для учеников своей девушки, вырос в сервис для репетиторов.',
-      engineering: 'Почему при продлении абонемента пропадали четыре занятия и как я поправил расчёт на бэкенде.',
+      engineering: 'Как я нашёл в тестах TeachTrack проверку, что оплаченные уроки должны пропадать.',
       role: 'Сделал кабинет репетитора, бэкенд и бота.',
     },
     triptrack: {
-      title: 'Где я уже успел побывать к апрелю?',
-      intro: 'Я открываю апрельскую поездку к морю. На карте уже видны дороги, по которым я впервые проехал в августе. Откуда они там взялись?',
+      title: 'Как я стираю туман с карты',
+      intro: 'В апреле я написал в канале, что в технические подробности тумана вдаваться не буду. В ноябре один кадр таймлапса на айфоне занимал до 75 мс. Ладно, давайте в подробности.',
       product: 'Хотел посмотреть, сколько дорог я уже объездил. Получилась карта с туманом войны, как в играх.',
-      engineering: 'Как я научил карту помнить прошлое и нашёл, куда в конце таймлапса уходило до 75 мс на кадр.',
+      engineering: 'Почему кадр таймлапса занимал до 75 мс и что я потерял, когда убрал часть точек.',
       role: 'Сделал мобильные приложения, бэкенд и сайт. Здесь про iOS.',
     },
     roadtrack: {
       title: 'От Краснодара до моря за километр?',
-      intro: 'У меня в игре до Джубги 115 км. При старом масштабе на всю дорогу хватило бы 1 150 метров. Ну и какой это выезд на море?)',
+      intro: 'У меня в игре до Джубги 115 км. При старом масштабе на всю дорогу хватило бы 1 150 метров. Ну и какой это выезд на море?',
       product: 'Еду из Краснодара в Джубгу в своей игре',
       engineering: 'Как я растянул трассу в сто раз и расставил посёлки на М-4',
       role: 'Пишу игру и собираю для неё дорожную сеть.',
@@ -67,7 +67,7 @@ export const work = {
     },
     worttrack: {
       title: 'Buero засчитываем, а Buro?',
-      intro: 'Пишу себе тренажёр немецкого. Дошёл до проверки ответов. Теперь сижу и думаю, ругать себя за пропущенный умлаут или нет)',
+      intro: 'Пишу себе тренажёр немецкого. Сел делать проверку ответов и завис. Если я написал Buro, я слово знаю или нет?',
       product: 'Учу немецкий в приложении, которое стоит только у меня',
       engineering: 'Как я отличаю опечатку от ошибки в немецком и когда возвращаю слово',
       role: 'Собрал тренажёр на iPhone и импорт слов на Mac.',
@@ -90,16 +90,16 @@ export const work = {
   en: {
     teachtrack: {
       title: 'Where did four prepaid lessons go?',
-      intro: 'A student bought seven lessons, used three and paid for eight more. How many were left? My backend said eight.',
+      intro: 'On October 1 a tutor told me that renewing a lesson pack had wiped out a student’s credit. I checked my tests. One of them explicitly required the credit to disappear.',
       product: 'How a bot I wrote for my girlfriend’s students turned into a service for tutors.',
-      engineering: 'Why renewing a lesson pack made four paid lessons disappear and how I fixed the calculation.',
+      engineering: 'One of my tests made sure students lost their prepaid lessons. Here’s how that happened.',
       role: 'I built the web app, backend and Telegram bot.',
     },
     triptrack: {
-      title: 'Which roads had I explored by April?',
-      intro: 'I open a drive to the coast from April and see roads I first drove in August. How did those get onto the map?',
+      title: 'How I clear the fog in TripTrack',
+      intro: 'In April I wrote that I’d skip the technical details of the fog. By November a single frame of my time-lapse took up to 75 ms on an iPhone. Time for those details.',
       product: 'I wanted to see how far I’d explored. I ended up building a map with fog of war, like in a game.',
-      engineering: 'How I gave my map a memory and found out why a single frame took up to 75 ms.',
+      engineering: 'Why one frame took up to 75 ms and what changed when I dropped points from the route.',
       role: 'I built the apps, backend and website. This is about the iOS app.',
     },
     roadtrack: {

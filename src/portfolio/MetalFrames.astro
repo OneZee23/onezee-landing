@@ -1,0 +1,162 @@
+---
+import type { Locale } from '../steam/copy';
+
+interface Props { lang: Locale; mode: 'alignment' | 'detail' }
+const { lang, mode } = Astro.props;
+const ru = lang === 'ru';
+const layouts = [
+  {
+    label: ru ? 'С отступом' : 'With padding', gain: 0, file: 'turn-0-500-full', cutoff: '0.5',
+    cells: ['pad', 'pad', 'cutoff', 'window'], values: ['0', '0', '0.5', '0'],
+    description: ru ? 'Открыта половина дороги' : 'Half the road is visible',
+  },
+  {
+    label: ru ? 'Без отступа' : 'No padding', gain: 0, file: 'compact-0', cutoff: '0',
+    cells: ['cutoff', 'window', 'gain', 'floor'], values: ['0.5', '0', '0', '0'],
+    description: ru ? 'Дорога целиком в тумане' : 'The entire road is under fog',
+  },
+  {
+    label: ru ? 'Без отступа' : 'No padding', gain: 1, file: 'compact-1', cutoff: '1',
+    cells: ['cutoff', 'window', 'gain', 'floor'], values: ['0.5', '0', '1', '0'],
+    description: ru ? 'Открыта вся дорога' : 'The whole road is visible',
+  },
+];
+const turns = [
+  { offset: 0, label: ru ? 'Поворот на шаге 128' : 'Turn at step 128', count: 64, different: 139, max: 1 },
+  { offset: 8, label: ru ? 'На 8 шагов дальше' : 'Eight steps later', count: 63, different: 6094, max: 171 },
+];
+const frames = [
+  { id: 'full', label: ru ? 'Исходная' : 'Original' },
+  { id: 'lod', label: ru ? 'Упрощённая' : 'Simplified' },
+  { id: 'diff', label: ru ? 'Разница' : 'Difference' },
+];
+const folder = '/portfolio/atlas/';
+---
+{mode === 'alignment' ? (
+  <figure class="metal alignment">
+    <div class="bench">
+      <div class="tabs" role="group" aria-label={ru ? 'Раскладка данных Swift' : 'Swift memory layout'}>
+        {layouts.map(({label, gain}, i) => <label><input type="radio" name="bytes" class="sr" value={i} checked={i===0} /><span>{label}<small>glowGain = {gain}</small></span></label>)}
+      </div>
+      {layouts.map((state, i) => (
+        <div class="inspect" data-layout={i}>
+          <div class="memory">
+            <h3>{ru ? 'Что записал Swift' : 'What Swift wrote'}</h3>
+            <div class="bytes">
+              {state.cells.map((cell, j) => (
+                <div class:list={{read:j===2}}>
+                  <small>+{40 + j*4}</small>
+                  <code>{cell}</code>
+                  <b>{state.values[j]}</b>
+                </div>
+              ))}
+            </div>
+            <p>{ru ? 'Metal читает с байта 48' : 'Metal reads from byte 48'} <code>cutoff = {state.cutoff}</code></p>
+          </div>
+          <div class="mask">
+            <img src={folder + state.file + '.png'} width="960" height="344" alt={state.description} loading="lazy" />
+            <span>{state.description}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+    <figcaption>{ru ? 'Снимки маски Metal на Mac. Белым отмечено, где уходит туман. Во всех трёх запусках я передал 0,5. Для проверки менял отступ и значение glowGain.' : 'Metal coverage masks from my Mac. White is where the fog clears. I passed 0.5 in all three runs. Only the padding and glowGain change.'}</figcaption>
+  </figure>
+) : (
+  <figure class="metal detail">
+    <div class="bench">
+      <div class="tabs" role="group" aria-label={ru ? 'Где повернуть' : 'Position of the turn'}>
+        {turns.map(({label, offset}) => <label><input class="sr" type="radio" name="turn" value={offset} checked={offset===8} /><span>{label}</span></label>)}
+      </div>
+      <div class="experiment">
+        <div class="render">
+          <div class="tabs" role="group" aria-label={ru ? 'Что показать' : 'Mask view'}>
+            {frames.map(({id,label}) => <label><input class="sr" type="radio" name="frame" value={id} checked={id==='diff'} /><span>{label}</span></label>)}
+          </div>
+          {turns.map(({offset,label}) => (
+            <div class="layers" data-offset={offset}>
+              {frames.map(({id,label:view}) =>
+                <img class={id} src={`${folder}turn-${offset}-1000-${id}.png`} width="960" height="344" loading="lazy" alt={label + '. ' + view} />
+              )}
+            </div>
+          ))}
+        </div>
+        {turns.map(({offset, count, different, max}) => (
+          <dl data-offset={offset}>
+            <div><dt>{ru ? 'Отрезков' : 'Segments'}</dt><dd>1 024 → {count}</dd></div>
+            <div><dt>{ru ? 'Изменилось пикселей' : 'Pixels changed'}</dt><dd>{different.toLocaleString(ru ? 'ru-RU' : 'en-US')}</dd></div>
+            <div><dt>{ru ? 'Максимальная разница' : 'Largest change'}</dt><dd>{max} / 255</dd></div>
+          </dl>
+        ))}
+      </div>
+    </div>
+    <figcaption>{ru ? 'Apple M2 Pro, 960 × 344 пикселя. В режиме «Разница» я приглушил исходную маску и белым отметил каждый пиксель, где изменился хотя бы один бит. Это тестовый маршрут.' : 'Apple M2 Pro, 960 × 344 pixels. Difference mode shows every changed pixel in white over a dim copy of the original mask. The route is synthetic.'}</figcaption>
+  </figure>
+)}
+<style>
+  .bench{background:#111d29;padding:clamp(20px,3.1vw,42px);border-radius:5px;--accent:#ffb581}
+  .tabs{display:flex;align-items:stretch;gap:3px}
+  .tabs label{display:flex;flex:0 1 auto;cursor:pointer}
+  .tabs span{display:flex;align-items:center;justify-content:center;min-height:45px;text-align:center;width:100%;padding:8px 20px;color:var(--text);font-size:16px;font-weight:540;line-height:1.25;background:#1c3042}
+  .alignment .tabs span{flex-direction:column;gap:3px}
+  .tabs small{font:500 12px var(--mono);opacity:.9;white-space:nowrap}
+  .tabs label:hover span{color:var(--ink)}
+  .tabs input:checked+span{color:white;background:#325675;box-shadow:inset 0 -2px var(--blue)}
+  .tabs input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+  .inspect,.experiment{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:5%;align-items:center}
+  .inspect,.layers,dl{display:none}
+  .alignment:has([value="0"]:checked) [data-layout="0"],
+  .alignment:has([value="1"]:checked) [data-layout="1"],
+  .alignment:has([value="2"]:checked) [data-layout="2"]{display:grid}
+  h3{font-size:19px;font-weight:550;letter-spacing:-.02em}
+  .bytes{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:15px 0}
+  .bytes>div{display:grid;place-items:center;padding:10px 0 14px;gap:9px;background:#1e3244}
+  .bytes .read{background:#473229;box-shadow:inset 0 0 0 1px #faaf78;color:var(--accent)}
+  .bytes small{color:var(--text);font:500 13px var(--mono)}
+  .bytes code{font-size:15px}
+  .bytes b{font:600 23px var(--mono)}
+  .memory p{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;font-size:15px;color:var(--text)}
+  .memory p code,.read code{font-size:15px;color:var(--accent)}
+  .mask,.layers{background:black;border-radius:4px;overflow:hidden}
+  .mask span{display:block;color:#c2d0df;font-size:15px;padding:4px 15px 16px;text-align:center}
+  .mask img,.layers img{width:100%}
+  .experiment{grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:6%}
+  .render{display:flex;flex-direction:column-reverse;gap:10px;min-width:0}
+  .render .tabs label{flex:1}
+  .render .tabs span{font-size:15px;padding:7px}
+  .layers{position:relative}
+  .layers img{display:none}
+  .detail:has([value="0"]:checked) [data-offset="0"],.detail:has([value="8"]:checked) [data-offset="8"]{display:block}
+  .render:has([value="full"]:checked) .full,.render:has([value="lod"]:checked) .lod,
+  .render:has([value="diff"]:checked) :is(.diff,.full){display:block}
+  .render:has([value="diff"]:checked) .full{opacity:.22}
+  .diff{position:absolute;inset:0;mix-blend-mode:screen}
+  dl,dd{margin:0}
+  dl>div+div{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}
+  dt{font-size:15px;color:var(--text)}
+  dd{font:500 clamp(22px,2.1vw,30px)/1.28 var(--mono);letter-spacing:-.045em;margin-top:3px}
+  dl>div:nth-child(2) dd{color:var(--accent)}
+  @media(max-width:900px){
+    .inspect,.experiment{grid-template-columns:minmax(0,1fr);gap:22px}
+    .tabs label{flex:1}
+    .tabs span{padding:6px 10px;font-size:15px}
+    .bytes>div{gap:4px}
+    .bytes code{font-size:14px}
+    dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    dl>div+div{margin-top:10px;padding-top:10px}
+    dd{font-size:19px;margin:0;white-space:nowrap}
+    .experiment{gap:18px}
+  }
+  @media(max-width:530px){
+    .bench{padding:14px}
+    .tabs span,.render .tabs span{font-size:14px;padding:7px 4px}
+    .tabs small{font-size:11px;letter-spacing:-.03em}
+    .bytes code,.bytes small{font-size:12px}
+    .memory p,.memory p code,.mask span,dt{font-size:14px}
+    .bytes b{font-size:19px}
+    .inspect,.experiment{margin-top:20px}
+    .mask span{padding:0 8px 12px}
+    dd{font-size:17px}
+  }
+  @media(max-width:385px){.tabs span,.render .tabs span{font-size:13px}.render .tabs label:nth-child(2){flex:1.3}}
+</style>

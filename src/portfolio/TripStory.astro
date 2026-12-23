@@ -1,92 +1,235 @@
 ---
 import type { Locale } from '../steam/copy';
+import Chapters from './Chapters.astro';
+import MetalFrames from './MetalFrames.astro';
+import '../styles/field-notes.css';
+
 interface Props { lang: Locale }
-const ru = Astro.props.lang === 'ru';
+const { lang } = Astro.props;
+const ru = lang === 'ru';
 const diary = '/blog/den-2930-nakonets-to-den-kogda-ya-mogu-skazat-tuman-na-karte';
 const testDrive = '/blog/vchera-vyhodnoy-ushel-v-dorogu-i-vpervye-po-nastoyaschemu-pr';
-const source = 'https://github.com/OneZee23/trip-track-ios/blob/master/';
-const folder = source + 'TripTrack/Views/MyMap/';
+const source = 'https://github.com/OneZee23/trip-track-ios/blob/73caf2b6535a19f4329efb4b38c1199aaee2ce53/';
+const map = source + 'TripTrack/Views/MyMap/';
+const metal = map + 'FogMetal/';
 ---
-<section class="chapter">
-  <h2>{ru ? 'Первая проверка на трассе' : 'The road to the sea'}</h2>
+<Chapters {lang} sections={[
+  ['atlas', ru ? 'Атлас' : 'Atlas'],
+  ['time', ru ? 'Таймлапс' : 'Playback'],
+  ['bytes', ru ? 'Swift и Metal' : 'Swift & Metal'],
+  ['detail', ru ? '75 мс на кадр' : '75 ms per frame'],
+]} />
+<section class="chapter" id="atlas">
+  <h2>{ru ? 'На обратном пути я включил фильм' : 'I put a movie on for the return drive'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>В марте я впервые проверил TripTrack на трассе. Между Краснодаром и Геленджиком в одну сторону вышло 183,4 км, в другую 192,9. Приложение записало обе поездки. Я мог открыть каждую и посмотреть, где ехал.</p>
-      <p>А потом мне захотелось открыть все поездки разом. Вот куда я заезжал по пути в Геленджик? Сколько побережья я к тому моменту уже объехал?</p>
-      <a href={testDrive}>Что показал первый выезд на трассу ↗</a>
+      <p>В марте я впервые нормально прогнал TripTrack на трассе между Краснодаром и Геленджиком. Туда ехали 2 часа 21 минуту. Я постоянно смотрел, пишет ли приложение трек. Обратно уже включили на этом же телефоне фильм. Мне было интересно, что останется от маршрута через три часа работы в фоне.</p>
+      <p>Обе поездки записались. Туда 183,4 км, обратно 192,9. И вот дома я открыл карту регионов, увидел 372 открытых тайла и захотел ещё куда-нибудь съездить.</p>
+      <p>В играх я люблю открывать карту. А тут я могу сделать себе такую же, только для того, чтобы стереть туман за ближайшим поворотом, мне придётся туда доехать.</p>
+      <a href={testDrive}>Запись в канале после поездки ↗</a>
     </> : <>
-      <p>In March I tried TripTrack on a highway for the first time. Between Krasnodar and Gelendzhik I drove 183.4 km one way and 192.9 km the other. The app recorded both drives. I could open either one and see where I’d been.</p>
-      <p>Then I wanted to see all the drives together. Where else had I stopped on my way to Gelendzhik? How much of the coast had I seen by then?</p>
-      <a href={testDrive}>Notes from that first drive (RU) ↗</a>
+      <p>In March I took TripTrack on its first long drive between Krasnodar and Gelendzhik. On the way out I spent two hours and 21 minutes checking whether it was still recording. On the way back we put a movie on that same phone. I wanted to see how much of the drive I’d have after nearly three hours in the background.</p>
+      <p>Both tracks were there. 183.4 km one way, 192.9 km back. When I got home I opened the regions map, saw 372 tiles unlocked and immediately wanted to drive somewhere else.</p>
+      <p>I love uncovering maps in games. I could make one for myself, except this time I’d have to drive around the next bend to see what was there.</p>
+      <a href={testDrive}>What I wrote after the drive (RU) ↗</a>
     </>}
   </div>
 </section>
 <figure class="atlas-views">
   <div>
     <div class="phones">
-      <img src="/portfolio/route.jpg" alt={ru ? 'Маршрут Павлодар, Омск на экране поездки' : 'The Pavlodar to Omsk trip screen'} width="458" height="996" loading="lazy" />
-      <img src="/portfolio/atlas.jpg" alt={ru ? 'Атлас с открытыми дорогами на карте в тумане' : 'The Atlas with uncovered roads in the fog'} width="458" height="996" loading="lazy" />
+      <img src="/portfolio/route.jpg" alt={ru ? 'Поездка из Павлодара в Омск' : 'A drive from Pavlodar to Omsk'} width="458" height="996" loading="lazy" />
+      <img src="/portfolio/atlas.jpg" alt={ru ? 'Атлас с открытыми дорогами' : 'The Atlas showing uncovered roads'} width="458" height="996" loading="lazy" />
     </div>
     <div class="comparison">
       <p>{ru ? 'Одна поездка' : 'One drive'}</p>
-      <b>{ru ? 'Где я был в тот день?' : 'Where did I go that day?'}</b>
+      <b>{ru ? 'Где я ехал в тот день?' : 'Where did I drive that day?'}</b>
       <p>{ru ? 'Атлас' : 'Atlas'}</p>
       <b>{ru ? 'Где я успел побывать к тому дню?' : 'Where had I been by then?'}</b>
     </div>
   </div>
-  <figcaption>{ru ? 'Экраны из публичного описания TripTrack. Здесь другой маршрут, из Павлодара в Омск.' : 'Screens from the public TripTrack page showing a different drive, from Pavlodar to Omsk.'}</figcaption>
+  <figcaption>{ru ? 'Экраны из публичного описания TripTrack. Здесь другой маршрут, из Павлодара в Омск.' : 'Screens from the public TripTrack listing. This is a different drive, from Pavlodar to Omsk.'}</figcaption>
 </figure>
+
 <section class="chapter">
-  <h2>{ru ? 'Откуда взялся туман' : 'Why the map has fog'}</h2>
+  <h2>{ru ? 'А если я шестьдесят раз проехал по одной улице?' : 'What if I drive down the same street sixty times?'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>Я взял из игр туман войны. Сначала карта закрыта. Когда едешь, вдоль дороги проступают улицы. Если открыть старую поездку и наложить на неё сегодняшний Атлас, получится, что уже в апреле я знал все свои августовские дороги.</p>
-      <p>В апреле я привязал туман к истории поездок. А в ноябре сделал таймлапс. Теперь можно пальцем отмотать карту на полгода назад и посмотреть, где я к тому моменту побывал.</p>
-      <a href={diary}>Как менялась идея тумана ↗</a>
+      <p>Казалось бы, беру все поездки и рисую их поверх карты. Только GPS каждый раз кладёт меня чуть левее или правее. Возле дома вместо одной улицы получится жирная клякса. И при каждом открытии Атласа придётся заново разбирать всю историю.</p>
+      <p>Поэтому в конце поездки я прохожу по маршруту с шагом примерно 25 метров и проверяю, какие ячейки размером около 75 метров мы задели. В каждой части карты храню и набор открытых ячеек, и куски линии. По ячейкам решаю, где я уже был. По линии рисую саму дорогу.</p>
+      <p>Если в шестидесятый раз я свернул во двор, хочется дорисовать именно этот поворот. На стыке захватываю ещё пару шагов старого пути. Иначе между старой улицей и новым поворотом остаётся щель.</p>
     </> : <>
-      <p>I borrowed fog of war from games. You start with a covered map. Streets appear along the road as you drive. If I put today’s Atlas over an old drive, I’d have known all my August roads back in April.</p>
-      <p>In April I tied the fog to the history of my drives. In November I built a time-lapse so I could scrub through that history with my thumb.</p>
-      <a href={diary}>My first notes on the fog (RU) ↗</a>
+      <p>I could just draw every trip over the map. But GPS puts me a little to the left or right each time. The street by my house would turn into a thick smudge. I’d also have to read every trip again whenever I opened the Atlas.</p>
+      <p>When a trip ends I sample the route about every 25 metres and check which cells it touches. Each cell is roughly 75 metres across. For each map tile I store both the set of visited cells and sections of the line. The cells tell me where I’ve been. The line gives me the shape of the road.</p>
+      <p>If I take a new turn on drive sixty, that turn is what I want to add. I include a couple of steps of the old road at the junction so a gap doesn’t open up between the two.</p>
+    </>}
+    <div class="source-links">
+      <a href={source + 'TripTrack/Services/Reveal/RevealGrid.swift'}>RevealGrid.swift ↗</a>
+      <a href={source + 'TripTrack/Services/Reveal/RevealBuilder.swift'}>RevealBuilder.swift ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="time">
+  <h2>{ru ? 'Как я отматываю Атлас назад' : 'I wanted to rewind the map'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>В апреле я уже мог открыть старую поездку и посмотреть, где успел побывать к тому дню. А в ноябре захотел за 12 секунд показать, как я постепенно открывал весь Атлас. И чтобы в любой момент можно было пальцем отмотать назад.</p>
+      <p>Из сегодняшнего набора открытых ячеек я не узнаю, когда первый раз заехал в каждую. Поэтому для таймлапса беру сохранённые линии завершённых поездок. Сортирую по дате старта, разрезаю в местах обрыва записи. Если GPS пропал перед тоннелем и вернулся за ним, прямую через гору я в километраж не запишу и туман там не сотру.</p>
+      <p>Дальше надо решить, сколько места на шкале отдать каждой поездке. Поделить по километрам? Тогда на фоне поездки через всю страну мой выезд за кофе пройдёт за долю кадра.</p>
+    </> : <>
+      <p>By April I could open an old trip and see the roads I’d visited by that date. In November I wanted to watch my entire Atlas unfold in twelve seconds and scrub backwards with my thumb.</p>
+      <p>Today’s set of visited cells can’t tell me when I first drove through each one. For the time-lapse I read the saved lines of completed trips, sort them by start date and split them where recording stopped. If GPS cuts out in a tunnel, I don’t add a straight line through the mountain to the mileage or clear the fog there.</p>
+      <p>How much of the timeline does each drive get? Dividing it by distance alone could give a coffee run less than a frame next to a trip across the country.</p>
+    </>}
+    <details class="snippet">
+      <summary>{ru ? 'Как делю шкалу между 100 и 200 поездками' : 'How I divide the timeline for 100 and 200 trips'}</summary>
+      <pre><code>{`base = min(0.006, 1 / count)
+free = 1 - count * base
+span = base + free * km / totalKm`}</code></pre>
+      <p>{ru ? 'Для ста поездок я заранее занимаю 60% шкалы, по 0,6% на каждую. Остальные 40% делю по расстоянию. При двухстах поездках резерв съел бы 120%, поэтому ограничиваю его долей 1/200. Все получат по 0,5%. Это доли шкалы. При воспроизведении есть ещё разгон и торможение.' : 'For 100 trips I reserve 60% of the timeline, 0.6% each. Distance decides the other 40%. For 200 trips I would need 120%, so I cap the share at 1/200. Each gets 0.5%. These are shares of the timeline. Playback also eases in and out.'}</p>
+    </details>
+    <p>{ru ? 'Внутри каждой поездки размечаю точки по пройденному расстоянию. У отрезка теперь есть начало и конец на карте и ещё начало и конец на шкале времени. Всё это заранее кладу в буфер видеокарты.' : 'Within a trip I assign each point a time based on distance travelled. Every segment now has two endpoints on the map and two on the timeline. I put all four in a GPU buffer up front.'}</p>
+    <div class="source-links">
+      <a href={diary}>{ru ? 'Апрельский пост' : 'April notes (RU)'} ↗</a>
+      <a href={metal + 'FogTimedMesh.swift#L75-L112'}>FogTimedMesh.swift ↗</a>
+      <a href={map + 'TimelapseClock.swift'}>TimelapseClock.swift ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2>{ru ? 'Что происходит, когда я двигаю ползунок' : 'What moves when I drag the slider'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>Если отрезок начинается на 40% шкалы, а заканчивается на 60%, что с ним делать на 45%? Рано показывать его целиком. А если ждать до 60%, дорога выскочит одним куском.</p>
+      <p>Передаю в Metal положение ползунка, у меня оно называется <code>cutoff</code>. Шейдер сам двигает конец отрезка. На 45% он нарисует ровно четверть.</p>
+    </> : <>
+      <p>A segment starts at 40% and ends at 60%. How much should I draw at 45%? Showing it all is too early. Waiting until 60% would make it pop into view.</p>
+      <p>I send the slider position to Metal as <code>cutoff</code>. The vertex shader moves the endpoint. At 45% it draws exactly one quarter.</p>
+    </>}
+    <div class="segment">
+      <div class="ruler"><span>40%</span><b>45%</b><span>60%</span></div>
+      <code>(0.45 − 0.40) / (0.60 − 0.40) = 0.25</code>
+    </div>
+    <p>{ru ? 'На первом проходе рисую чёрно-белую маску. На втором по ней убираю туман с карты. Когда тяну ползунок назад, меняется порог. Искать, какие улицы надо закрасить обратно, мне не приходится.' : 'The first pass draws a grayscale mask. The second uses it to remove fog. When I scrub backwards, the threshold changes. There’s no list of streets to cover up again.'}</p>
+    <a href={metal + 'FogShaders.metal#L261-L300'}>{ru ? 'Где шейдер обрезает отрезок' : 'Where the shader clips the line'} ↗</a>
+  </div>
+</section>
+
+<section class="chapter" id="bytes">
+  <h2>{ru ? 'Зачем я отправляю в Metal восемь пустых байт' : 'Why I send eight empty bytes to Metal'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>В коде между параметрами карты и временем лежит <code>SIMD2&lt;Float&gt;.zero</code>. Два нуля, которые я нигде не читаю. Чтобы показать, зачем они там, я собрал на Маке маленький пример с шейдером из TripTrack и убрал их.</p>
+      <p>В Swift поля первой структуры занимают 40 байт. В Metal эта же структура из-за выравнивания по 16 байт занимает 48. Без отступа я пишу положение ползунка по адресу +40, а шейдер читает по адресу +48. Там у меня как раз лежит яркость свечения.</p>
+      <p>Поставил ползунок на середину и выключил свечение. Пропала вся дорога. Выставил яркость в единицу, открылась вся. Положение ползунка я при этом вообще не менял.</p>
+    </> : <>
+      <p>There’s a <code>SIMD2&lt;Float&gt;.zero</code> between the map parameters and the timeline in my Swift code. Two zeros I never read. To show why they’re there I built a small Mac example with the TripTrack shader and took them out.</p>
+      <p>The fields in the first Swift struct take up 40 bytes. Metal rounds that nested struct up to 48 for 16-byte alignment. Without the padding I write the slider position at offset 40. The shader still reads offset 48. That happens to be the glow strength.</p>
+      <p>I left the slider halfway and set the glow to zero. The road disappeared. I set the glow to one and the whole road appeared. I hadn’t moved the slider.</p>
     </>}
   </div>
 </section>
+<MetalFrames {lang} mode="alignment" />
 <section class="chapter">
-  <h2>{ru ? 'Короткая поездка должна быть видна' : 'Even a short drive needs time'}</h2>
+  <h2>{ru ? 'Как я ловлю такое до релиза' : 'How I catch this before shipping'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>Если отдать каждой поездке время строго по километражу, на фоне пути через всю страну поездку за кофе можно вообще не заметить.</p>
-      <p>Для каждой поездки я резервирую до 0,6% всего ролика. Допустим, поездок сто. На них уже ушло 60% времени, оставшиеся 40% делю пропорционально километражу. А если поездок двести? Тут я бы уже раздал 120% ролика) Поэтому для двухсот поездок ограничиваю резерв долей 1/200. В таком ролике каждая получит по 0,5% времени.</p>
-      <p>Дальше раскладываю по времени точки внутри поездки. Между ними бывают разрывы. Если GPS отвалился в одном квартале, а вернулся в другом, соединять эти точки я не буду. Иначе получится, что я проехал через дома и ещё заодно открыл их на карте.</p>
+      <p>В приложении отступ уже на месте. Перед отправкой в Metal я проверяю в отладочной сборке, что поле времени начинается со смещения 48. Но даже при правильных адресах я могу ошибиться в самом шейдере.</p>
+      <p>Поэтому в тесте рисую дорогу за кадром и читаю два пикселя. На половине пути один уже должен быть прозрачным, второй ещё под туманом. Есть и проверка последнего кадра. На простом маршруте из двух точек я отключаю свечение и линию поверх тумана и побайтно сравниваю результат с обычным Атласом.</p>
     </> : <>
-      <p>If time on screen follows distance alone, a coffee run all but disappears next to a drive across the country.</p>
-      <p>I reserve up to 0.6% of the clip for each drive. With 100 drives that takes 60% of the time, leaving 40% to divide up by distance. With 200 drives I’d be giving away 120% of the video. So I cap the reserved share at one divided by the number of drives.</p>
-      <p>Then I assign times to the points along each route. I keep breaks in the recording. If GPS drops out on one block and comes back on another, joining the points would reveal a road straight through the houses.</p>
+      <p>The app already has that padding. In debug builds I assert that the timeline starts at offset 48. The shader can still be wrong even when the layout is right.</p>
+      <p>So I draw a route offscreen and read two pixels. At halfway one should be clear, the other still fogged. For the final frame I draw a two-point route with glow and the thin overlay line off, then compare the bytes with the regular Atlas renderer.</p>
     </>}
-    <a href={folder + 'FogMetal/FogTimedMesh.swift'}>FogTimedMesh.swift ↗</a>
+    <div class="source-links">
+      <a href={metal + 'FogFrameEncoder.swift#L116-L124'}>{ru ? 'Отступ в Swift' : 'Swift padding'} ↗</a>
+      <a href={source + 'TripTrackTests/FogTimelapsePixelTests.swift#L13-L44'}>{ru ? 'Проверки пикселей' : 'Pixel tests'} ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="chapter" id="detail">
+  <h2>{ru ? 'Почему последний кадр занимал до 75 мс' : 'The last frames cost the most'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>17 ноября замерил время на телефоне. Под конец таймлапса у меня уходило до 75 мс на кадр. К этому моменту почти вся дорога уже видна. То есть я каждый раз заново рисую почти всё, что человек только что видел.</p>
+      <p>Бывает, между двумя точками трека всего десять метров. В масштабе края они могут попадать в один пиксель. А у каждого отрезка вокруг ещё полоса шириной минимум 36 экранных точек с круглыми концами. В одном месте я рисовал десятки таких полос. Цвет у пикселя уже не менялся, а видеокарта всё ещё работала.</p>
+    </> : <>
+      <p>On November 17 I measured up to 75 ms per frame on the phone near the end of playback. By then the frame contains nearly the entire route. I’m redrawing almost everything the viewer just saw.</p>
+      <p>Two points ten metres apart can land on the same pixel at regional zoom. Each segment draws a strip with rounded ends at least 36 screen points wide. Dozens of strips could overlap. The pixel had stopped changing, but the GPU was still working.</p>
+    </>}
   </div>
 </section>
 <figure class="frame-cost">
   <div>
-    <div><span>{ru ? 'На телефоне, до оптимизации' : 'On device, before optimisation'}</span><b>{ru ? 'до 75 мс' : 'up to 75 ms'}</b><i/></div>
-    <div><span>{ru ? 'Бюджет кадра при 60 кадрах/с' : 'Budget per frame at 60 fps'}</span><b>{ru ? '16,7 мс' : '16.7 ms'}</b><i/></div>
+    <div><span>{ru ? 'Замер до оптимизации' : 'Measured before optimisation'}</span><b>{ru ? 'до 75 мс' : 'up to 75 ms'}</b><i /></div>
+    <div><span>{ru ? 'Сколько есть на кадр при 60 кадрах/с' : 'Time available at 60 fps'}</span><b>{ru ? '16,7 мс' : '16.7 ms'}</b><i /></div>
   </div>
-  <figcaption>{ru ? '17 ноября 2026. Замер в конце таймлапса и целевое время кадра.' : '17 November 2026. A measurement near the end of playback and the target frame time.'}</figcaption>
+  <figcaption>{ru ? 'Вторая полоса показывает бюджет кадра. Повторного замера на том же телефоне с той же историей у меня для статьи нет.' : 'The second bar is a target. I don’t have an after measurement on the same phone with the same trip history for this article.'}</figcaption>
 </figure>
 <section class="chapter">
-  <h2>{ru ? 'Сколько раз рисовать один пиксель?' : 'How many times do you draw one pixel?'}</h2>
+  <h2>{ru ? 'Сколько точек можно выкинуть?' : 'How many points can I drop?'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>В конце таймлапса видеочип тратил на кадр до 75 мс. Когда на экране весь край, десять метров между соседними точками трека занимают долю пикселя. А полоса, которая стирает туман, шириной как минимум 36 экранных точек. Я десятки раз закрашивал одно и то же место.</p>
-      <p>Я заранее собираю маршрут с разной детализацией. Какую версию отдать Metal, решаю по ширине открытой полосы на экране. При ширине 36 точек могу взять шаг прореживания до 9. Приближаешь карту, и в эти же 9 точек помещается всё меньше метров. Получается, детали возвращаются сами. Для экспорта видео оставил полную геометрию.</p>
-      <p>Ещё я хотел делиться тем, как открывается конкретный город. Поэтому, если в кадре есть маршрут, таймлапс сохраняет выбранную область. Если увести карту в сторону, камера вернётся к поездкам. Оба случая проверяю тестами.</p>
+      <p>Я заранее собираю несколько версий линии. В самой подробной оставляю все отрезки. В остальных иду по точкам и оставляю следующую, когда она достаточно далеко от предыдущей сохранённой. Последнюю точку каждого непрерывного участка беру всегда. Время оставляю от исходной дороги. Иначе при приближении карты пришлось бы ещё и перематывать поездку.</p>
+      <p>Проверил на ломаной из 1 024 отрезков. Взял масштаб, при котором в одной экранной точке 256 единиц карты MapKit. Половина ширины полосы равна 18 экранным точкам. Под шаг прореживания отвожу половину этого радиуса.</p>
     </> : <>
-      <p>Near the end of playback, the GPU took up to 75 ms to render a frame. Zoom out to a whole region and ten metres between two GPS points can take up a fraction of a pixel. The strip that clears the fog is at least 36 screen points wide. I was painting the same spot dozens of times.</p>
-      <p>I prepare several versions of the route. The width of the cleared strip on screen decides which one goes to Metal. For a 36-point strip I allow a sampling step of up to 9 points. Zoom in and those 9 points cover fewer metres, so the details come back. I keep the full geometry for video export.</p>
-      <p>I also wanted to share how I explored just one city. If the view includes a route, the time-lapse keeps that area in frame. Pan away from the routes and it frames the trips instead. I have tests for both cases.</p>
+      <p>I build several versions of the line ahead of time. One keeps every segment. In the others I keep a point once it’s far enough from the last one I kept. I always keep the end of each continuous run. Points retain their original time so zooming won’t move the playhead.</p>
+      <p>I tested a synthetic route with 1,024 segments at a scale of 256 MapKit map points per screen point. The strip has an 18-point radius. I allow half that radius for the thinning threshold.</p>
     </>}
+    <pre class="equation"><code>18 × 0.5 × 256 = 2 304{ru ? ' точки карты' : ' map points'}</code></pre>
+    <p>{ru ? 'Из готовых уровней в этот предел влезает 2 048, а следующий, 8 192, уже нет. Исходный шаг в примере 129. На прямой остаётся каждая шестнадцатая точка. Теперь посмотрите, что случится, если поворот окажется между ними.' : 'The coarsest available level under that limit is 2,048. The next one is 8,192. My sample points are 129 map points apart, so a straight section keeps every sixteenth point. What happens when a bend falls between them?'}</p>
+  </div>
+</section>
+<MetalFrames {lang} mode="detail" />
+<section class="chapter">
+  <h2>{ru ? 'Первый пример оказался слишком удачным' : 'My first example was too neat'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>В первой версии теста я расставил все повороты на шагах, кратных шестнадцати. Из 1 024 отрезков осталось 64. Сравнил две маски. Отличались 139 пикселей из 330 240, и каждый всего на единицу из 255.</p>
+      <p>Потом продлил первый прямой участок на восемь шагов и на столько же укоротил следующий горизонтальный. Длина дороги та же. Но теперь на первом углу линия срезает поворот. Уже 6 094 пикселя отличаются, местами на 171 из 255. Нажмите «Разница» и попробуйте переключить поворот туда и обратно.</p>
+      <p>Поэтому уровень выбираю каждый раз по масштабу. Когда я приближаю город, в те же девять экранных точек помещается всё меньше метров. Сначала вернутся повороты, а на крупном плане я снова возьму все точки.</p>
+      <p>В декабре я поменял ещё и то, как выбираю границы карты. Мне хотелось показать, как открывал Краснодар. А стоило запустить таймлапс, в кадр попадала и дорога до Геленджика. Теперь, если выбранный кусок карты пересекается с общей рамкой поездок, он таким и остаётся.</p>
+    </> : <>
+      <p>In my first route every turn fell on a multiple of sixteen. I went from 1,024 segments to 64. Only 139 of 330,240 pixels differed, each by one level out of 255.</p>
+      <p>Then I added eight steps to the first straight and took eight off the next horizontal one. Same distance. Now the simplified line cuts the corner. 6,094 pixels changed, some by 171 out of 255. Switch between the two turns in Difference mode.</p>
+      <p>That’s why I choose the level for the current zoom. As I zoom in on a city, the same nine screen points cover fewer metres. Bends return first, and eventually I use every point again.</p>
+      <p>In December I changed the camera too. I wanted to watch Krasnodar fill in, but starting playback brought the entire road to Gelendzhik into view. The time-lapse now keeps my chosen view if it intersects the bounding box of my trips.</p>
+    </>}
+    <details class="snippet">
+      <summary>{ru ? 'Как проверить разницу по исходным кадрам' : 'Check the difference using the original frames'}</summary>
+      <p>{ru ? 'Взял последний кадр, когда вся дорога уже открыта. Считал обе текстуры в массивы байтов. Формат r8Unorm даёт один байт на пиксель. Ниже исходные маски в полном разрешении. Для сравнения берите значения серого из PNG до масштабирования.' : 'I captured the last frame with the whole road visible. I read both r8Unorm textures into byte arrays, one byte per pixel. These are the full-resolution masks. Compare the grayscale values in the PNGs before resizing.'}</p>
+      <pre><code>{`let delta = zip(a, b).map {
+    abs(Int($0) - Int($1))
+}
+let changed = delta.filter { $0 > 0 }.count
+let largest = delta.max()`}</code></pre>
+      {[0, 8].map(offset => <div class="downloads">
+        <strong>{ru ? 'Шаг' : 'Step'} {128 + offset}</strong>
+        <a download href={`/portfolio/atlas/turn-${offset}-1000-full.png`}>{ru ? 'Исходная' : 'Original'}</a>
+        <a download href={`/portfolio/atlas/turn-${offset}-1000-lod.png`}>{ru ? 'Упрощённая' : 'Simplified'}</a>
+      </div>)}
+    </details>
     <div class="source-links">
-      <a href={source + 'TripTrackTests/AtlasTimelapseModelTests.swift'}>{ru ? 'Тесты камеры' : 'Camera tests'} ↗</a>
-      <a href={folder + 'AtlasTimelapseExporter.swift'}>{ru ? 'Экспорт видео' : 'Video export'} ↗</a>
+      <a href={metal + 'FogTimedMesh.swift#L27-L43'}>{ru ? 'Выбор детализации' : 'Choosing a level'} ↗</a>
+      <a href={metal + 'FogTimelineFactory.swift#L32-L42'}>{ru ? 'Камера' : 'Camera'} ↗</a>
+      <a href={source + 'TripTrackTests/AtlasTimelapseModelTests.swift#L157-L178'}>{ru ? 'Тесты камеры' : 'Camera tests'} ↗</a>
     </div>
   </div>
 </section>
+<style>
+  .downloads{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;padding:0 clamp(15px,2vw,22px)}
+  .downloads strong{margin-right:auto}
+  .downloads a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+  .downloads:last-child{padding-bottom:12px}
+  @media(max-width:440px){.downloads strong{width:100%;font-size:15px}}
+  .segment{margin:26px 0;padding:30px 24px 20px;border-radius:4px;background:var(--panel);text-align:center}
+  .ruler{position:relative;display:flex;justify-content:space-between;margin:0 16px 18px;border-bottom:6px solid #364960;padding-bottom:15px;font:500 15px var(--mono)}
+  .ruler span:first-child{transform:translateX(-50%)}
+  .ruler span:last-child{transform:translateX(50%)}
+  .ruler b{position:absolute;left:25%;transform:translateX(-50%);color:#ffb581}
+  .ruler::before,.ruler::after{content:"";position:absolute;left:0;bottom:-6px;width:25%;height:6px;background:#ffb581}
+  .ruler::after{left:25%;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);bottom:-10px;box-shadow:0 0 0 4px var(--panel)}
+  @media(max-width:510px){.segment{padding:22px 12px 13px}.segment code{font-size:clamp(11px,3vw,14px)}.ruler{font-size:13px}}
+</style>

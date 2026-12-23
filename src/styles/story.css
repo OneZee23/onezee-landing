@@ -30,11 +30,6 @@
 .screens>div,.atlas-views>div{display:flex;align-items:center;border-radius:4px;overflow:hidden;gap:3%;padding:4%;background:var(--panel)}
 .screens a{flex:1}
 .screens img{width:100%;box-shadow:0 4px 24px #1d356319;border-radius:4px}
-.ledger-flow{display:flex;flex-direction:column;align-items:center;background-color:#192a47;background-image:radial-gradient(#fff2 1px,transparent 1px);background-size:17px 17px;color:#edf4ff;border-radius:4px;padding:43px 12px;text-align:center;font-weight:530}
-.ledger-flow div{display:flex;gap:15px}
-.ledger-flow div span,.ledger-flow strong{border:1px solid #6780ac;padding:10px 20px;border-radius:6px;background:#273b5b}
-.ledger-flow .shaft{line-height:1.6;color:#a8cbff;font-size:26px}
-.ledger-flow strong{background:#c6defd;color:#102241;border:0;font-size:21px}
 .atlas-views>div{background:#23394c;gap:6%;padding:3% 7%}
 .phones{display:flex;gap:4%;width:54%}
 .phones img{width:48%;border-radius:4px;box-shadow:0 5px 20px #1d253315}
@@ -70,10 +65,6 @@
   .article-text{font-size:17px}
   .article-text>a,.source-links{font-size:16px}
   .screens>div{display:grid;gap:18px;padding:18px}
-  .ledger-flow{padding:28px 7px;font-size:clamp(12px,3.3vw,16px)}
-  .ledger-flow strong{font-size:17px}
-  .ledger-flow div{gap:6px}
-  .ledger-flow div span{padding:8px 6px}
   .atlas-views>div{display:grid;gap:18px;padding:18px}
   .phones{width:100%}
   .comparison{display:none}

@@ -1,0 +1,136 @@
+---
+import type { Locale } from '../steam/copy';
+import records from './payment-history.json';
+
+interface Props { lang: Locale }
+const ru = Astro.props.lang === 'ru';
+const date = new Intl.DateTimeFormat(ru ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const rows = records.map(({ at, change, used, before, after }) => {
+  const label = change === 0 ? (ru ? 'Бесплатная отмена' : 'Free cancellation')
+    : change > 0 ? (ru ? 'Оплата' : 'Purchase') + '\u00a0+' + change
+    : ru ? 'Урок' : 'Lesson';
+  const day = date.format(new Date(at.slice(0, 10)));
+  return { label: `${day}, ${at.slice(11)} · ${label}`, day, used, before, after };
+});
+const last = rows.length - 1;
+const x = (index: number) => index * 650 / last;
+const y = (value: number) => 204 - 16 * value;
+const line = (field: 'before' | 'after') => rows.map((row, i) => `${x(i)},${y(row[field] - row.used)}`).join(' ');
+const csv = ['local_time_utc_plus_10,change,used,total_old,total_fixed', ...records.map(r =>
+  [r.at, r.change, r.used, r.before, r.after].join(','))].join('\n');
+---
+<figure class="history">
+  <div class="book">
+    <div class="journal">
+      <h3>{ru ? 'Сколько уроков осталось' : 'Lessons remaining'}</h3>
+      <div class="plot">
+        <svg viewBox="0 0 650 220" preserveAspectRatio="none" aria-hidden="true">
+          {[0, 4, 8, 12].map(tick => <line x1="0" x2="650" y1={y(tick)} y2={y(tick)} stroke="#3a5268" />)}
+          <polyline points={line('after')} stroke="var(--fixed)" />
+          <polyline points={line('before')} stroke="var(--old)" stroke-dasharray="5 6" />
+        </svg>
+        {[0, 4, 8, 12].map(tick => <span class="tick" style={`top:${y(tick)/2.2}%`}>{tick}</span>)}
+        {rows.map((row, i) => (
+          <div class="stamp" style={`left:${i*100/last}%;--before:${y(row.before-row.used)/2.2}%;--after:${y(row.after-row.used)/2.2}%`} data-active={i===last}>
+            <i></i><i></i>
+            {[0,5,9,last].includes(i) && <span>{row.day}</span>}
+          </div>
+        ))}
+        <input hidden type="range" min="0" max={last} value={last} step="1" aria-label={ru ? 'Событие в журнале' : 'Entry in the ledger'} />
+      </div>
+    </div>
+    <div class="record">
+      <div class="controls">
+        <button hidden type="button" aria-label={ru ? 'Предыдущая запись' : 'Previous entry'}>←</button>
+        <strong data-event>{rows[last].label}</strong>
+        <button hidden type="button" aria-label={ru ? 'Следующая запись' : 'Next entry'}>→</button>
+      </div>
+      <div class="entries" aria-live="polite" aria-atomic="true">
+        {rows.map((row,i) => (
+          <div hidden={i!==last} data-label={row.label}>
+            {(['before','after'] as const).map(key =>
+              <div class={key}>
+                <span>{key==='before' ? (ru ? 'До правки' : 'Before') : (ru ? 'После' : 'After')}</span>
+                <b>{row[key] - row.used}</b>
+                <small>{row[key]} − {row.used}</small>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <p>{ru ? 'Размер пакета минус использованные занятия. Время Владивостока.' : 'Pack size minus lessons used. Vladivostok time.'}</p>
+    </div>
+  </div>
+  <figcaption>
+    {ru ? 'Каждая точка на графике соответствует одной записи из теста. Выберите 3 сентября и сравните два события в тот день.' : 'Each point is one entry from the test. Compare the two entries on September 3.'}
+    <a download="teachtrack.csv" href={'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)}>{ru ? 'Скачать CSV' : 'Download CSV'}</a>
+  </figcaption>
+</figure>
+<script>
+  const history = document.querySelector<HTMLElement>('.history')!;
+  const position = history.querySelector('input')!;
+  const dots = history.querySelectorAll<HTMLElement>('.stamp');
+  const entries = history.querySelectorAll<HTMLElement>('[data-label]');
+  const [previous, next] = history.querySelectorAll('button');
+  const eventName = history.querySelector<HTMLElement>('[data-event]')!;
+
+  function selectEntry() {
+    const active = position.valueAsNumber;
+    entries.forEach((entry, index) => {
+      entry.hidden = index !== active;
+      dots[index].dataset.active = String(index === active);
+    });
+    const title = entries[active].dataset.label!;
+    eventName.textContent = title;
+    position.setAttribute('aria-valuetext', title);
+    previous.disabled = active === 0;
+    next.disabled = active === entries.length - 1;
+  }
+
+  position.hidden = previous.hidden = next.hidden = false;
+  position.addEventListener('input', selectEntry);
+  previous.addEventListener('click', () => { position.stepDown(); selectEntry(); });
+  next.addEventListener('click', () => { position.stepUp(); selectEntry(); });
+  selectEntry();
+</script>
+<style>
+  .book{--fixed:#9aecbf;--old:#ffad7b;background:var(--panel);border-radius:5px;display:grid;grid-template-columns:1.7fr 1fr;font-variant-numeric:tabular-nums}
+  .journal{padding:32px 40px 56px}
+  h3{font-size:21px;font-weight:590}
+  .plot{position:relative;margin:20px 6px 0 26px;height:clamp(160px,17vw,215px)}
+  svg{width:100%;height:100%;overflow:visible;display:block}
+  polyline{fill:none;stroke-width:2.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .tick,.stamp span{position:absolute;font:500 13px var(--mono);color:var(--text);white-space:nowrap}
+  .tick{right:calc(100% + 11px);transform:translateY(-50%)}
+  .stamp{position:absolute;top:0;bottom:0;width:1px}
+  .stamp span{top:calc(100% + 4px);left:0;transform:translateX(-50%)}
+  .stamp:nth-last-child(2) span{transform:translateX(-75%)}
+  .stamp i{position:absolute;top:var(--before);width:7px;height:7px;border-radius:50%;background:var(--old);transform:translate(-50%,-50%)}
+  .stamp i+i{top:var(--after);background:var(--fixed)}
+  .stamp[data-active=true]::before{content:"";position:absolute;inset:0;background:#96bed9}
+  .stamp[data-active=true] i{width:11px;height:11px;box-shadow:0 0 0 3px var(--panel),0 0 0 4px #eee}
+  input{appearance:none;cursor:ew-resize;position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;margin:0;background:transparent}
+  input::-webkit-slider-thumb{appearance:none;width:16px;height:100%;background:transparent}
+  input::-moz-range-thumb{border:0;background:transparent;width:16px}
+  .record{background:#223b50;padding:26px;display:flex;flex-direction:column;justify-content:center;border-radius:0 5px 5px 0}
+  .controls{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:center;min-height:52px;line-height:1.3}
+  .controls strong{font-size:16px;font-weight:590;margin-inline:auto;text-wrap:balance}
+  button{flex:none;width:44px;height:44px;color:white;border:1px solid #547490;border-radius:3px;font-size:22px;background:transparent}
+  button:hover:enabled{background:#345473}
+  button:disabled{opacity:.4;cursor:default}
+  .entries>div{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin:25px 0}
+  .entries span,.entries small{display:block;font-size:15px}
+  .entries small{font:500 15px var(--mono);color:var(--text)}
+  .entries b{display:block;font-weight:620;font-size:clamp(42px,4.6vw,61px);line-height:1.1;margin:5px 0 7px}
+  .before{color:var(--old)}
+  .after{color:var(--fixed);border-left:1px solid #42627d}
+  .record p{font-size:14px;color:var(--text);text-align:center}
+  figcaption a{color:var(--blue);display:flex;width:max-content;align-items:center;min-height:44px}
+  @media(max-width:950px){.book{grid-template-columns:1.2fr 1fr}.journal{padding-inline:22px}.record{padding:20px}}
+  @media(max-width:760px){
+    .book{grid-template-columns:1fr}.journal{padding:22px 22px 44px 17px}.plot{margin:12px 10px 0 20px}
+    .record{border-radius:0 0 5px 5px;padding:15px}.controls{min-height:60px}
+    .entries>div{margin:14px 0}.stamp span,.tick{font-size:11px}
+    .record p{max-width:32ch;margin:auto}h3{font-size:18px}
+  }
+</style>

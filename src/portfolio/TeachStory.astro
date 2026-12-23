@@ -1,85 +1,174 @@
 ---
 import type { Locale } from '../steam/copy';
+import BalanceHistory from './BalanceHistory.astro';
+import Chapters from './Chapters.astro';
+import '../styles/field-notes.css';
+
 interface Props { lang: Locale }
-const ru = Astro.props.lang === 'ru';
+const { lang } = Astro.props;
+const ru = lang === 'ru';
 const diary = '/blog/odin-repetitor-za-polchasa-pokazal-bolshe-dyr-v-teachtrack-c';
 const prototype = '/blog/teachtrack-den-130';
 const help = 'https://teachtrack.ru/docs/abonement-ili-poshtuchno/';
+const cases = [
+  [ru ? 'Остались четыре' : 'Four left', '7 − 3', '0 / 12', 12],
+  [ru ? 'Потратили всё' : 'Paid in full', '5 − 5', '0 / 8', 8],
+  [ru ? 'Должны за урок' : 'One owed', '5 − 6', '1 / 8', 7],
+];
 ---
-<section class="chapter">
-  <h2>{ru ? 'Сначала были напоминания' : 'It started with reminders'}</h2>
+<Chapters {lang} sections={[
+  ['first', ru ? 'Первая версия' : 'First version'],
+  ['history', ru ? '14 записей' : '14 entries'],
+  ['query', ru ? 'Запрос в БД' : 'The query'],
+  ['regression', ru ? 'Проверки' : 'Tests'],
+]} />
+
+<section class="chapter" id="first">
+  <h2>{ru ? 'Весь учёт оплат у меня помещался в одну колонку' : 'Payments used to fit in one column'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>Моя девушка преподаёт. Перед уроками она сама писала ученикам в Telegram. Я сделал бота, который взял это на себя. Чтобы он знал, кому и когда писать, понадобились расписание и список учеников.</p>
-      <p>Через неделю с небольшим я дал первому репетитору попробовать кабинет. В расписании урок стоял на 19:50 по Москве. Бот написал ученику, что ждёт его в 16:50. Я забыл учесть часовой пояс при отправке.</p>
-      <a href={diary}>Что нашёл репетитор за полчаса ↗</a>
+      <p>Моя девушка преподаёт. Перед каждым занятием она сама писала ученикам в Telegram. Я решил, что за неё это вполне может делать бот. Чтобы он понимал, кому и когда писать, я сделал расписание и завёл карточки учеников.</p>
+      <p>В апреле я выложил первые макеты. Посмотрите на третьего ученика в таблице. У него осталось шесть уроков. Ну и что тут считать, думал я. Введу, сколько оплатили, и после каждого занятия буду вычитать единичку.</p>
     </> : <>
-      <p>My girlfriend is a tutor. She used to message each student on Telegram before class. I wrote a bot to do it for her. To know who to message and when, the bot needed a timetable and a list of students.</p>
-      <p>Just over a week in, a tutor tried the web app. The calendar said 19:50 Moscow time. The bot told the student to turn up at 16:50. I’d forgotten to apply the time zone when sending the message.</p>
-      <a href={diary}>My notes after the first half hour of testing (RU) ↗</a>
+      <p>My girlfriend is a tutor. She used to message students on Telegram before every class. I wrote a bot to do that for her. It needed to know who to message and when, so I built a timetable and a student list.</p>
+      <p>These are my first designs from April. Look at the third student in the second screenshot. Six lessons left. I thought I could just enter the number of lessons a student bought and subtract one after each class.</p>
     </>}
   </div>
 </section>
-
 <figure class="screens">
   <div>
-    <a href="/posts/252/0.jpg"><img src="/posts/252/0.jpg" loading="lazy" width="800" height="481" alt={ru ? 'Первый макет недельного расписания' : 'Early weekly timetable design'}/></a>
-    <a href="/posts/252/1.jpg"><img src="/posts/252/1.jpg" loading="lazy" width="800" height="481" alt={ru ? 'Первый макет списка учеников с остатками занятий' : 'Early student list with lesson balances'}/></a>
+    <a href="/posts/252/0.jpg"><img src="/posts/252/0.jpg" loading="lazy" width="800" height="481" alt={ru ? 'Первый макет расписания на неделю' : 'The first weekly timetable design'} /></a>
+    <a href="/posts/252/1.jpg"><img src="/posts/252/1.jpg" loading="lazy" width="800" height="481" alt={ru ? 'Мои ученики. Колонка оплаты между предметом и ближайшим занятием' : 'Payment status between the subject and the next lesson'} /></a>
   </div>
-  <figcaption><a href={prototype}>{ru ? '16 апреля 2026. Первые макеты кабинета из моего дневника разработки.' : '16 April 2026. The first designs from my build diary (RU).'}</a></figcaption>
+  <figcaption><a href={prototype}>{ru ? '16 апреля 2026. Первый день разработки TeachTrack. Оба макета можно увеличить.' : 'April 16, 2026. Day one of TeachTrack. Open either design to zoom in.'}</a></figcaption>
 </figure>
 
 <section class="chapter">
-  <h2>{ru ? 'Почему пропал остаток' : 'Renewing early cost four lessons'}</h2>
+  <h2>{ru ? 'Почему я вообще решил сжигать остаток?' : 'Why did I throw away the credit?'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>В первом макете под оплату я отвёл одну колонку. А 1 октября пришло обращение от преподавателя. Ученик пополнил абонемент заранее, и у него пропали оставшиеся занятия.</p>
-      <p>Я считал занятия с момента последней оплаты. Если к этому моменту ученик уже сходил на один лишний урок, я переносил долг в новый пакет. А что делать с положительным остатком, вообще не учёл. Отсюда и эти четыре урока в примере.</p>
-      <p>В истории оба платежа были на месте. Значит, я могу заново посчитать остаток у всех, кому преподаватель записал следующую оплату раньше времени.</p>
+      <p>Допустим, ученик оплатил три занятия в апреле, на все три сходил. В мае купил ещё восемь. Если сложить всю историю, в карточке получится «Использовано 3 из 11». Математически всё верно. Только преподаватель минуту назад внёс оплату за восемь уроков. Откуда там одиннадцать?</p>
+      <p>Поэтому за основу я взял последний платёж. Старый долг переносил. Если до оплаты провели лишний урок, сразу показывал «1 из 8». А вот перенести остаток тем же способом не получилось бы. Если у ученика осталось четыре урока, пришлось бы написать «Использовано −4 из 8».</p>
+      <p>Нашёл у себя старый тест. В нём ученик купил пять занятий, сходил на два и купил ещё восемь. Я руками вписал в ожидаемый результат восемь. И в названии теста отдельно приписал «без регрессии».</p>
     </> : <>
-      <p>I gave payments a single column in my first design. On 1 October a tutor wrote to me. A student had paid early and lost the lessons left in their previous pack.</p>
-      <p>I counted lessons from the latest payment. If a student had already taken an extra lesson, I carried the debt forward. I’d left out the case where the student still had credit. That explains the four missing lessons in the example.</p>
-      <p>Both payments were still in the history. That gave me enough data to recalculate the balance for everyone who had renewed early.</p>
+      <p>Say a student paid for three lessons in April, took all three and bought eight more in May. Add up the entire history and you get “3 of 11 used”. The arithmetic works. But the tutor just sold a pack of eight. Where did eleven come from?</p>
+      <p>So I used the latest payment as the pack size. If the tutor had taught an extra lesson on credit, I started the new pack at “1 of 8 used”. If the student had four lessons left, I’d have to show “−4 of 8 used”.</p>
+      <p>I found my old test. A student bought five lessons, took two, then bought eight more. I’d explicitly set the expected balance to eight. I even put “no regression” in the test name.</p>
+    </>}
+    <div class="expectation">
+      <span>{ru ? 'Тот самый тест. Купили 5, провели 2, докупили 8.' : 'The original test. Bought 5, used 2, bought 8.'}</span>
+      <code class="removed">−  total: 8,   used: 0,   remaining: 8</code>
+      <code class="added">+  total: 11,  used: 0,   remaining: 11</code>
+    </div>
+  </div>
+</section>
+<section class="chapter" id="history">
+  <h2>{ru ? 'На какой записи потерялись четыре занятия' : 'The entry that lost four lessons'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>1 октября 2026 года преподаватель сообщил о проблеме с продлением. Чтобы показать, куда делись уроки, я поднял пустую базу PostgreSQL и достал из Git расчёт до и после правки. После каждой из 14 записей заново спрашивал у обеих версий, сколько занятий осталось. Даты и количество уроков взял из теста.</p>
+      <p>24 августа купили семь уроков. К 1 сентября провели три. Пока всё сходится. А 3 сентября в журнале две записи. В 19:00 занятие, в 22:11 оплата ещё восьми уроков.</p>
+    </> : <>
+      <p>On October 1, 2026 a tutor reported the renewal problem. For this article I started a clean PostgreSQL instance and checked out the calculation before and after the fix. I ran both against the same 14 entries, one at a time. The dates and lesson counts come from a test fixture.</p>
+      <p>The student bought seven classes on August 24 and took three by September 1. Both versions agree so far. September 3 has two entries. A lesson at 19:00 and a payment for eight more at 22:11.</p>
     </>}
   </div>
 </section>
+<BalanceHistory {lang} />
 
-<figure class="ledger-flow">
-  <div class="sources"><span>{ru ? 'Оплаты' : 'Payments'}</span><span>{ru ? 'Занятия' : 'Lessons'}</span></div>
-  <span class="shaft">↓</span>
-  <strong>{ru ? 'Остаток в занятиях' : 'Balance in lessons'}</strong>
-  <span class="shaft">↓</span>
-  <div class="readers">{(ru ? ['Карточка', 'Статистика', 'Напоминания'] : ['Student record', 'Reports', 'Reminders']).map((name) => <span>{name}</span>)}</div>
+<section class="chapter" id="query">
+  <h2>{ru ? 'Урок был раньше оплаты. Почему он в новом пакете?' : 'Why does the earlier lesson count against the new pack?'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>В 19:00 в карточке написано «Использовано 4 из 7». В 22:11 уже «1 из 12». Откуда двенадцать, если к трём оставшимся урокам прибавили восемь?</p>
+      <p>Я отношу к новому пакету все занятия со дня оплаты. На начало дня у ученика оставалось четыре урока. С пополнением получается <code>7 − 3 + 8 = 12</code>. Один из них он как раз отзанимался в семь вечера. Преподаватель ведь может и вечером занести деньги за сегодняшний урок. Поэтому я считаю от полуночи по его времени. В тесте это Владивосток. Когда там наступает 3 сентября, по UTC ещё 14:00 второго числа.</p>
+      <p>У меня обе даты лежат в PostgreSQL как <code>timestamp without time zone</code> в UTC. Сначала говорю базе, в каком поясе записано время. Дальше перевожу его во время преподавателя, отрезаю часы и минуты и возвращаю границу в UTC.</p>
+    </> : <>
+      <p>At 19:00 the student has used four of seven. At 22:11 the new pack already says one of twelve. If we added eight to the three remaining, where did twelve come from?</p>
+      <p>I include every lesson on the payment date in the new pack. There were four left at the start of the day, so <code>7 − 3 + 8 = 12</code>. The 19:00 lesson uses one of those twelve. A tutor might record the money for today’s class in the evening. So the boundary is midnight in the tutor’s time zone. For this test, midnight on September 3 in Vladivostok is 14:00 on September 2 in UTC.</p>
+      <p>I store both times as UTC in PostgreSQL columns of type <code>timestamp without time zone</code>. I have to tell the database what the stored value means before I can find local midnight and convert it back to UTC.</p>
+    </>}
+    <details class="snippet">
+      <summary>{ru ? 'Граница дня в PostgreSQL' : 'Local midnight in PostgreSQL'}</summary>
+      <pre><code>{`date_trunc('day',
+  (paid_at AT TIME ZONE 'UTC')
+  AT TIME ZONE 'Asia/Vladivostok'
+) AT TIME ZONE 'Asia/Vladivostok'
+  AT TIME ZONE 'UTC'`}</code></pre>
+      <p>{ru ? 'Здесь подставил пояс из теста. В запросе он приходит параметром. Сравниваю с началом урока, включая саму полночь.' : 'I used the fixture’s time zone here. The query takes it as a parameter and includes lessons starting at midnight.'}</p>
+    </details>
+    {ru ? <>
+      <p>Сам запрос возвращает по строке на ученика. Через <code>DISTINCT ON</code> выбираю последнюю оплату абонемента. Сортирую по дате и по ID, иначе при двух пополнениях в одну секунду у меня может меняться «последний» платёж.</p>
+      <p>Вот что вернула база на 1 октября. В ней уже есть всё, что нужно для пересчёта.</p>
+    </> : <>
+      <p>The query returns one row per student. I pick the latest pack payment with <code>DISTINCT ON</code>, ordering by timestamp and then ID. Two payments can have the same timestamp, so I need a stable tie-breaker.</p>
+      <p>This is what PostgreSQL returned on October 1. I already had enough information to recover the credit.</p>
+    </>}
+    <div class="values">
+      {[
+        ['total_paid', ru ? 'Оплачено всего' : 'All purchases', 15],
+        ['lessons', ru ? 'Последняя оплата' : 'Latest purchase', 8],
+        ['consumed_all', ru ? 'Списано всего' : 'All charges', 11],
+        ['used', ru ? 'Со дня оплаты' : 'Since payment day', 8],
+      ].map(([key, label, value]) => <div><code>{key}</code><span>{label}</span><b>{value}</b></div>)}
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2>{ru ? 'Как я переносил долг и терял предоплату' : 'How I kept the debt and lost the credit'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>До пополнения оплатили <code>15 − 8 = 7</code>. Провели <code>11 − 8 = 3</code>. Осталось четыре. Раньше я вычитал семь из трёх, получал −4 и отбрасывал всё, что меньше нуля. Мне же нужен был только долг.</p>
+      <p>В <code>BalanceService</code> я сохранил обе части расчёта. Если есть предоплата, увеличиваю размер пакета. Если есть долг, увеличиваю число использованных уроков. Поэтому в примере наверху, когда ученик сходил на восемь уроков, а оплатил семь, оба расчёта совпадают. Долг я и раньше переносил.</p>
+    </> : <>
+      <p>Before the renewal the student had paid for <code>15 − 8 = 7</code> lessons and used <code>11 − 8 = 3</code>. Four left. I used to subtract seven from three, get −4 and discard everything below zero. I’d only been looking for debt.</p>
+      <p>In <code>BalanceService</code> I kept both sides. Credit increases the pack size. Debt increases the number used. That’s why both versions agree if you set the calculator above to eight lessons taught and seven paid. I already carried debt forward.</p>
+    </>}
+    <pre class="equation"><code>{`carry = paidBefore - usedBefore
+total = latest + max(0, carry)
+used  = since  + max(0, -carry)`}</code></pre>
+    <p>{ru ? 'Теперь можно проверить себя вторым способом. В карточке 12 − 8. По всей истории 15 − 11. Если разница не совпадёт, я опять где-то потерял занятия.' : 'I can now check the answer two ways. The pack says 12 − 8. The full history says 15 − 11. If the answers ever differ, I’ve lost lessons again.'}</p>
+  </div>
+</section>
+
+<figure class="checks">
+  <div>
+    <table>
+      <thead><tr>{(ru ? ['До оплаты', 'Было', 'Списано из пакета', 'Осталось'] : ['Before renewal', 'Balance', 'Used / total', 'Left']).map(name => <th scope="col">{name}</th>)}</tr></thead>
+      <tbody>{cases.map(([name, balance, used, left]) => <tr><th scope="row">{name}</th><td data-label={ru ? 'Было' : 'Balance'}>{balance}</td><td data-label={ru ? 'Списано' : 'Used / total'}>{used}</td><td data-label={ru ? 'Осталось' : 'Left'}>{left}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <figcaption>{ru ? 'Во всех трёх случаях купили ещё восемь занятий. Здесь в день оплаты уроков нет.' : 'Each student buys eight more lessons. No class on the day of the payment in these examples.'}</figcaption>
 </figure>
 
-<section class="chapter">
-  <h2>{ru ? 'Считаю в уроках' : 'I count lessons'}</h2>
+<section class="chapter" id="regression">
+  <h2>{ru ? 'Зачем я проверяю, что очередь Telegram пустая' : 'Why I check for an empty Telegram queue'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>Допустим, ученик оплатил пять занятий, а сходил на шесть. Докупил восемь. В карточке преподаватель увидит «1 из 8». Одно занятие из нового пакета ученик уже использовал. А в примере выше получится «0 из 12». Ученик ещё ни разу не пришёл после оплаты, и четыре старых занятия у него остались.</p>
-      <p>На бэкенде я разделил это на два счётчика. Предоплату прибавляю к размеру нового пакета, долг прибавляю к тому, сколько уже потратили. Разница всегда должна сходиться со всей историей оплат и списаний. Её же видят статистика и бот, когда решает, пора ли напомнить об оплате.</p>
-      <p>И тут ещё нюанс. Провели два урока по часу и один на полтора. При почасовой оплате списать надо 3,5. Поэтому в PostgreSQL я складываю вес занятий, а не считаю строки. Бесплатная отмена и отдельно оплаченный урок из пакета ничего не заберут.</p>
+      <p>Если вернуться на графике к 24 сентября, по старому расчёту осталось два занятия. На этом числе уже срабатывает проверка «пакет заканчивается». А у ученика на самом деле ещё шесть.</p>
+      <p>Поэтому один из тестов у меня вообще не сравнивает числа. Он проводит все одиннадцать уроков, запускает проверку заканчивающихся пакетов и смотрит, что у преподавателя не появилось уведомление и в очередь Telegram ничего не попало.</p>
+      <p>Для статистики я отдельно проверяю последние десять записей. Одна из них бесплатная отмена. На экране видно девять проведённых занятий, в истории их одиннадцать. Если посчитать остаток по тому, что отдали на экран, опять ошибёмся.</p>
     </> : <>
-      <p>Say a student paid for five lessons, took six and bought eight more. The tutor sees “1 of 8 used”. One lesson in the new pack is already spoken for. The earlier example shows “0 of 12 used”. Four old lessons are still there and none have been used since the new payment.</p>
-      <p>I keep two counts. Credit increases the pack size. Debt increases the amount used. The difference has to match the full history of payments and charges. Reports and payment reminders use that same balance.</p>
-      <p>Two one-hour lessons and a 90-minute class cost 3.5 credits at an hourly rate. My PostgreSQL query sums the charge on each lesson. A free cancellation or a class paid for separately costs the pack nothing.</p>
+      <p>Go back to September 24 on the chart. The old calculation says two left. That’s the threshold for a low-balance reminder. The student actually has six left.</p>
+      <p>So one test never checks the balance directly. It records all eleven lessons, runs the reminder job and checks that the tutor gets no notification and the Telegram queue gets no message.</p>
+      <p>There’s a separate test for reports. Of the ten most recent entries, one is a free cancellation. The page shows nine completed lessons. Eleven have actually taken place. Counting just the rows sent to the screen would give the wrong balance again.</p>
     </>}
   </div>
 </section>
-
 <section class="chapter">
-  <h2>{ru ? 'Урок утром, деньги вечером' : 'Class at nine, payment at six'}</h2>
+  <h2>{ru ? 'Через полтора месяца я опять ошибся с остатком' : 'Six weeks later, another wrong balance'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>И вот опять часовые пояса. Преподаватель провёл занятие утром, а оплату внёс вечером. Сравнивать время урока с точным временем платежа нельзя, иначе утренний урок уедет в предыдущий пакет. Поэтому границу в запросе провожу по началу дня оплаты в часовом поясе преподавателя.</p>
-      <p>А если преподаватель только пришёл в TeachTrack посреди абонемента? Восемь уроков оплачены в сентябре, пять уже прошли. В октябре он вносит платёж сентябрьской датой и добавляет в расписание пять прошлых занятий.</p>
-      <p>Теперь ещё до сохранения оплаты в форме видно, сколько уроков останется. В этом примере три. Так проще заметить ошибку, пока всё перед глазами.</p>
-      <a href={help}>Как это работает в TeachTrack ↗</a>
+      <p>23 октября я добавил почасовое списание. Два урока по часу и один на полтора теперь списывают 3,5 занятия. Для этого вместо <code>COUNT(*)</code> считаю <code>SUM(charge)</code> по участникам. Урок, за который заплатили отдельно, исключаю и из расхода пакета, и из его пополнений.</p>
+      <p>16 ноября нашёл ещё один случай. У преподавателя уже есть эти три занятия, а оплату он вносит впервые. Форма обещает, что после покупки пяти уроков останется пять. Нажимаешь «Сохранить», остаётся полтора.</p>
+      <p>Пока нет ни одного платежа, запрос активных пакетов вообще не возвращает этого ученика. В форме я принимал отсутствие пакета за отсутствие занятий. Теперь для таких учеников отдельно запрашиваю сумму списаний и передаю её вместе со списком учеников. Так что свои полтора преподаватель видит ещё до сохранения.</p>
+      <div class="source-links"><a href={help}>Как устроены абонементы ↗</a><a href={diary}>Первая проверка с репетитором ↗</a></div>
     </> : <>
-      <p>Time zones again. A tutor taught a morning class and entered the payment that evening. Comparing the two timestamps would put that class in the old pack. The query uses the start of the payment day in the tutor’s time zone instead.</p>
-      <p>What if a tutor joins TeachTrack halfway through a pack? A student bought eight lessons in September and has already used five. In October the tutor can enter the original payment date and add the five past lessons.</p>
-      <p>The payment form shows how many lessons will be left before the tutor saves it. Three in this example. It’s much easier to spot a mistake while the numbers are right there.</p>
-      <a href={help}>Read the TeachTrack guide (RU) ↗</a>
+      <p>On October 23 I added hourly billing. Two one-hour classes and a 90-minute class can now use 3.5 credits. I replaced <code>COUNT(*)</code> with <code>SUM(charge)</code> per participant. I exclude individually paid lessons from the pack’s charges and their payments from its purchases.</p>
+      <p>On November 16 I found another case. A tutor has already taught those three classes and records the first payment. The form promises five credits after buying five. Hit Save and the student has 1.5.</p>
+      <p>Until there’s a payment, the active pack query returns no row for that student. I’d treated “no pack” as “no lessons” in the preview. I now fetch charges for students without payments separately and send the amount with the student list. The tutor sees 1.5 before saving.</p>
+      <div class="source-links"><a href={help}>Lesson pack guide (RU) ↗</a><a href={diary}>First tutor test (RU) ↗</a></div>
     </>}
   </div>
 </section>

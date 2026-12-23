@@ -1,0 +1,52 @@
+.sections+.chapter{margin-top:52px;border-top:0;padding-top:0}
+.study .chapter[id]{scroll-margin-top:12px}
+.study .article-text :is(.values,.equation,.snippet,.expectation){margin:26px 0;background:var(--panel);border-radius:4px;font-size:16px}
+.study .article-text>:is(.values,.equation,.snippet,.expectation):last-child{margin-bottom:0}
+.values>div{display:grid;grid-template-columns:minmax(13ch,.75fr) 1fr auto;align-items:center;gap:8px 28px;padding:15px 22px}
+.values>div+div{border-top:1px solid #2b4056}
+.values b{font:550 18px var(--mono);color:var(--ink)}
+.values span{color:var(--text)}
+.study .values code{font-size:15px}
+.equation,.expectation{padding:22px 26px}
+.study .equation code,.study .expectation code,.study .snippet code{display:block;font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-.035em}
+.expectation span{display:block;padding-bottom:14px;color:var(--text)}
+.expectation .removed{color:#ffb48d}
+.expectation .added{color:#99eac5}
+.snippet summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:44px;padding:16px 22px}
+.snippet summary:hover{color:var(--ink)}
+.snippet pre{margin:0;padding:4px 22px 20px}
+.snippet p{padding:0 22px 22px;color:var(--text)}
+.checks>div{padding:8px clamp(12px,4vw,48px);background:var(--panel);border-radius:5px}
+.checks table{border-collapse:collapse;width:100%;font-size:clamp(16px,1.65vw,21px);font-variant-numeric:tabular-nums}
+.checks th,.checks td{padding:19px 10px;text-align:right;color:var(--text);font-weight:480}
+.checks th:first-child{text-align:left}
+.checks thead th{font-weight:500;font-size:16px;color:var(--dim);line-height:1.28}
+.checks tbody tr{border-top:1px solid var(--line)}
+.checks td:last-child{color:#9aecbf;font-weight:690}
+.study .source-links a{display:inline-flex;align-items:center;min-height:44px}
+.study .source-links{row-gap:0}
+@media(max-width:860px){
+  .sections+.chapter{margin-top:36px}
+  .values>div{grid-template-columns:1fr auto;padding:12px 18px;gap:1px 12px}
+  .values b{grid-area:1/2/3/3}
+  .values span{font-size:14px}
+  .study .article-text :is(.equation,.expectation){padding:16px}
+  .expectation span{font-size:14px}
+  .study .equation code,.study .snippet code{font-size:clamp(12px,3.35vw,15px)}
+  .study .expectation code{font-size:clamp(11px,2.89vw,15px)}
+  .snippet summary{padding:15px}
+  .snippet pre,.snippet p{padding:0 15px 16px}
+  .checks>div{padding:8px 14px}
+  .checks th,.checks td{padding:14px 4px;font-size:15px}
+  .checks thead th{font-size:14px}
+}
+@media(max-width:560px){
+  .checks table,.checks tbody{display:block}
+  .checks thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .checks tr{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:8px;padding:18px 4px}
+  .checks tbody tr:first-child{border-top:0}
+  .checks tbody th{grid-column:1/-1;color:var(--ink);font-size:17px;font-weight:600}
+  .checks td,.checks tbody th{padding:0;text-align:left}
+  .checks td::before{content:attr(data-label);display:block;color:var(--dim);font-size:13px;font-weight:490;margin-bottom:5px}
+  .checks td:last-child{text-align:right}
+}

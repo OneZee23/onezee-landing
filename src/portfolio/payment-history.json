@@ -1,0 +1,16 @@
+[
+  {"at": "2025-08-24T12:45", "change": 7, "used": 0, "before": 7, "after": 7},
+  {"at": "2025-08-25T19:00", "change": -1, "used": 1, "before": 7, "after": 7},
+  {"at": "2025-08-27T19:00", "change": -1, "used": 2, "before": 7, "after": 7},
+  {"at": "2025-09-01T19:00", "change": -1, "used": 3, "before": 7, "after": 7},
+  {"at": "2025-09-03T19:00", "change": -1, "used": 4, "before": 7, "after": 7},
+  {"at": "2025-09-03T22:11", "change": 8, "used": 1, "before": 8, "after": 12},
+  {"at": "2025-09-08T19:00", "change": -1, "used": 2, "before": 8, "after": 12},
+  {"at": "2025-09-10T19:00", "change": -1, "used": 3, "before": 8, "after": 12},
+  {"at": "2025-09-17T19:00", "change": 0, "used": 3, "before": 8, "after": 12},
+  {"at": "2025-09-18T19:00", "change": -1, "used": 4, "before": 8, "after": 12},
+  {"at": "2025-09-22T19:00", "change": -1, "used": 5, "before": 8, "after": 12},
+  {"at": "2025-09-24T19:00", "change": -1, "used": 6, "before": 8, "after": 12},
+  {"at": "2025-09-29T19:00", "change": -1, "used": 7, "before": 8, "after": 12},
+  {"at": "2025-10-01T19:00", "change": -1, "used": 8, "before": 8, "after": 12}
+]

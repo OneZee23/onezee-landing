@@ -1,6 +1,6 @@
-[![onezee.dev | Seven projects in my inventory and a drive to the Black Sea on the monitor](docs/inventory.svg)](https://onezee.dev/#inventory)
+[![onezee.dev | Eight projects in my inventory and a drive to the Black Sea on the monitor](docs/inventory.svg)](https://onezee.dev/#inventory)
 
-On [onezee.dev](https://onezee.dev/) you can try two problems I ran into while building my apps. [Renew a lesson pack](https://onezee.dev/work/teachtrack/) to see how four prepaid lessons went missing, or [rewind a map](https://onezee.dev/work/triptrack/) to see which roads you knew in April.
+On [onezee.dev](https://onezee.dev/) I tell the stories behind eight projects. Each has an example you can try. [Renew a lesson pack](https://onezee.dev/work/teachtrack/) to see how four prepaid lessons went missing, or [rewind a map](https://onezee.dev/work/triptrack/) to see which roads you knew in April.
 
 I keep my projects in a Steam-style inventory on [onezee.dev](https://onezee.dev/), sorted by rarity. You can download RoadTrack, my driving game, from the App Store. To try WortTrack, my German vocabulary app, you’d have to borrow my phone.
 

@@ -169,7 +169,7 @@ footer a:hover{color:var(--t1)}
 .bgband--short{background:linear-gradient(180deg,#2a475e 0%,var(--page) 320px);padding-top:28px}
 .bgband--short section:first-of-type{padding-top:48px}
 .crumbs--top{margin-bottom:10px}
-.crumbs a{color:var(--t3);padding:12px 0;margin:-12px 0}
+.crumbs a{color:var(--t3);padding:13px 0;margin:-13px 0}
 .crumbs a:hover{color:var(--t1)}
 .thesis{max-width:72ch;margin-bottom:20px}
 .thesis .small{white-space:nowrap}

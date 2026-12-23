@@ -1,0 +1,134 @@
+---
+import type { Locale } from '../steam/copy';
+import type { LibraryProject } from './work';
+import './example.css';
+
+interface Props { lang: Locale; project: LibraryProject }
+const { lang, project } = Astro.props;
+const ru = lang === 'ru';
+const city = ru ? 'Краснодар' : 'Krasnodar';
+const sea = ru ? 'Джубга' : 'Dzhubga';
+const km = ru ? 'км' : 'km';
+
+const options = {
+  roadtrack: {
+    caption: ru ? 'Нажмите «Домой». На каком километре теперь Горячий Ключ?' : 'Choose “Back home”. How far is Goryachy Klyuch from the start now?',
+    states: [
+      [ru ? 'К морю' : 'To the sea', city, sea],
+      [ru ? 'Домой' : 'Back home', sea, city],
+    ],
+  },
+  track: {
+    caption: ru ? 'Я вернул сборку в работу. Попробуйте отправить её на проверку от лица агента.' : 'I moved the card back to work. Try sending it for review as the agent.',
+    states: [
+      [ru ? 'Старая версия' : 'Old revision', 'rejected_revision', ru ? 'Агент читал версию 1. У карточки уже версия 2.' : 'The agent read version 1. The card is already on version 2.'],
+      [ru ? 'Повтор' : 'Retry', 'duplicate', ru ? 'Такой номер операции уже есть в журнале.' : 'This operation ID is already in the log.'],
+      [ru ? 'Закрепил' : 'Locked', 'rejected_locked', ru ? 'Версия совпала, но я вручную закрепил статус.' : 'The version matches, but I locked the status.'],
+    ],
+  },
+  lifetrack: {
+    caption: ru ? 'Условная неделя. Все пять отметок хранятся под одним и тем же ID.' : 'A sample week. All five entries are stored under the same ID.',
+    states: [
+      [ru ? 'До' : 'Before', 'A7', ru ? 'Привычка и отметки связаны.' : 'The habit matches the entries.'],
+      [ru ? 'После сбоя' : 'After update', 'B9', ru ? 'Название то же. У новой привычки другой ID.' : 'Same name. The new habit has a different ID.'],
+      [ru ? 'С защитой' : 'With guard', 'A7', ru ? 'При чтении старой записи сохраняю исходный ID.' : 'Reading an older record keeps its original ID.'],
+    ],
+  },
+  worttrack: {
+    caption: ru ? 'Как бы вы написали «офис» по-немецки? Здесь четыре примера из правил проверки.' : 'How would you write “office” in German? Try four examples of the grading rules.',
+    states: [
+      ['das Büro', 'Good', ru ? 'Всё верно. Есть и артикль, и умлаут.' : 'Correct article and umlaut.'],
+      ['das Buero', 'Good', ru ? 'Замена ü на ue засчитывается полностью.' : 'Writing ue for ü earns full credit.'],
+      ['das Buro', 'Hard', ru ? 'Почти. Пропустил точки над u.' : 'Almost. The dots over the u are missing.'],
+      ['der Büro', 'Again', ru ? 'У Büro артикль das. Слово вернётся в этом занятии.' : 'Büro takes das. The word comes back in this session.'],
+    ],
+  },
+  onezee: {
+    caption: ru ? 'Пример импорта. Сравните правку и новое сообщение с тем же заголовком.' : 'A sample import. Compare an edit with a new post under the same title.',
+    states: [
+      [ru ? 'Пост' : 'First post', '42', 'pro-kartu.md'],
+      [ru ? 'Правка' : 'Edit', '42', 'pro-kartu.md'],
+      [ru ? 'Новый пост' : 'New post', '43', 'pro-kartu-43.md'],
+    ],
+  },
+  fraggram: {
+    caption: ru ? 'Тестовый заказ. Меняется только результат выдачи, платёж уже прошёл.' : 'A test order. Change the delivery status. The payment has already gone through.',
+    states: [
+      [ru ? 'Ждём' : 'Waiting', 'processing', ru ? 'Проверяем, дошли ли звёзды.' : 'Checking the delivery.'],
+      [ru ? 'Дошли' : 'Delivered', 'completed', ru ? 'Покупка завершена.' : 'The purchase is complete.'],
+      [ru ? 'Ошибка' : 'Failed', 'failed', ru ? 'Оплата осталась. Нужно разобраться с заказом.' : 'Still paid. The order needs attention.'],
+    ],
+  },
+};
+const { states, caption } = options[project];
+const days = ru ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] : ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
+const first = project === 'lifetrack' ? 1 : 0;
+const roadLength = 115;
+const townAt = 53;
+---
+<figure class:list={['example', project]}>
+  <fieldset>
+    <legend class="sr">{caption}</legend>
+    <div class="scenarios" style={`--choices:${states.length}`}>
+      {states.map(([label, value, result], i) => (
+        <>
+          <input class="sr" type="radio" name="example" value={i} id={`case-${i}`} checked={i === first} aria-describedby={`outcome-${i}`} />
+          <label for={`case-${i}`}>{label}</label>
+          <div class="scene" id={`outcome-${i}`}>
+            {project === 'roadtrack' && <>
+              <div class="landscape">
+                <div class="sign">{ru ? 'Горячий Ключ' : 'Goryachy Klyuch'}<small>{i ? roadLength - townAt : townAt} {km}</small></div>
+                <img class:list={['car', { returning: i }]} src="/portfolio/sedan.svg" alt="" width="276" height="66" />
+              </div>
+              <div class="endpoints"><span>{value}</span><b>{roadLength} {km}</b><span>{result}</span></div>
+              <div class="milestone" style={`--position:${(i ? roadLength - townAt : townAt) / roadLength * 100}%`}></div>
+            </>}
+            {project === 'track' && <>
+              <div class="board">
+                <span>{ru ? 'В работе' : 'In progress'}</span><span>{ru ? 'На проверке' : 'In review'}</span>
+                <div class="ticket"><small>DEMO-1 · v2</small>{ru ? 'Проверить сборку' : 'Check the build'}</div>
+                <div class="destination" aria-hidden="true">→</div>
+              </div>
+              <div class="explanation"><code>{value}</code><p>{result}</p></div>
+            </>}
+            {project === 'lifetrack' && <>
+              <div class="habit">
+                <div><strong>{ru ? 'Читать' : 'Read'}</strong> <span>ID {value}</span></div>
+                <div class="week">{days.map((day, n) => <div>{day}<b>{i !== 1 && n !== 2 && n !== 5 ? '✓' : ''}</b></div>)}</div>
+                <div><span>{ru ? 'Отметки в памяти' : 'Stored entries'}</span> <b>5 × A7</b></div>
+              </div>
+              <div class="explanation"><p>{result}</p></div>
+            </>}
+            {project === 'worttrack' && <>
+              <div class="flashcard" lang="de">
+                <small>{ru ? 'Офис' : 'Office'}</small>
+                <strong>{label}</strong>
+                <span>Das ist mein Büro.</span>
+              </div>
+              <div class="explanation"><code>{value}</code><p>{result}</p></div>
+            </>}
+            {project === 'onezee' && <>
+              <div class="message">
+                <small>Telegram · #{value}</small>
+                <strong lang="ru">Про карту</strong>
+                <span lang="ru">{['Сделал туман', 'Поправил туман', 'Добавил таймлапс'][i]} <em>#site</em></span>
+              </div>
+              <div class="explanation"><code>{result}</code><p>{(ru
+                ? ['Сохраняю новый файл.', 'ID уже есть. В блоге осталась первая версия.', 'Заголовок занят. Добавляю ID в имя файла.']
+                : ['I save a new file.', 'Known ID. The original text stays on the site.', 'Same title. I add the new ID to the filename.'])[i]}</p></div>
+            </>}
+            {project === 'fraggram' && <>
+              <div class="order">
+                <b><span>★</span> 50 Stars</b>
+                <div>{ru ? 'Платёж' : 'Payment'} <code>succeeded</code></div>
+                <div>{ru ? 'Выдача' : 'Delivery'} <code>{value}</code></div>
+              </div>
+              <div class="explanation"><p>{result}</p></div>
+            </>}
+          </div>
+        </>
+      ))}
+    </div>
+  </fieldset>
+  <figcaption>{caption}</figcaption>
+</figure>

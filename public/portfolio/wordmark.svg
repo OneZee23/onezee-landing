@@ -16,6 +16,6 @@
       <path d="M93 0h3v5h1v2h1V5h1V0h3v5h-1v2h-1v2h-1v1h-3V9h-1V7h-1V5h-1z"/>
     </g>
   </defs>
-  <use href="#onezee" fill="#192038"/>
-  <use href="#dev" fill="#3059df"/>
+  <use href="#onezee" fill="#f5f9fb"/>
+  <use href="#dev" fill="#66c0f4"/>
 </svg>

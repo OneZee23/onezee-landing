@@ -2,6 +2,7 @@
 import { COPY, type Locale } from './copy';
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import Pixel from '../portfolio/Pixel.astro';
+import { casePath } from '../portfolio/work';
 import Work from '../portfolio/Work.astro';
 import Inventory from './Inventory.astro';
 import Experience from '../portfolio/Experience.astro';
@@ -18,9 +19,9 @@ const t = COPY[lang];
       <p class="profession" lang="en">Product <span>&amp;</span> Backend Engineer</p>
       <p class="intro">
         {ru ? (
-          <>Пять лет делал платежи и кошельки в финтехе. А для своей игры <a href="https://apps.apple.com/app/id6826273392">RoadTrack</a> воссоздал дорогу из Краснодара к морю, километр в километр.</>
+          <>Пять лет делал платежи и кошельки в финтехе. Дорогу из Краснодара к морю сначала записал в <a href={casePath(lang, 'triptrack')}>TripTrack</a>, а потом добавил в свою игру <a href={casePath(lang, 'roadtrack')}>RoadTrack</a>.</>
         ) : (
-          <>I spent five years building payment systems and wallets in fintech. For fun, I recreated the road from Krasnodar to the Black Sea in my game <a href="https://apps.apple.com/app/id6826273392">RoadTrack</a>, kilometre for kilometre.</>
+          <>I spent five years building payments and wallets in fintech. I logged the drive from Krasnodar to the Black Sea in <a href={casePath(lang, 'triptrack')}>TripTrack</a>, then put that road in my game <a href={casePath(lang, 'roadtrack')}>RoadTrack</a>.</>
         )}
       </p>
       <div class="profile-links">
@@ -30,8 +31,9 @@ const t = COPY[lang];
       </div>
     </div>
     <div class="desk">
-      <img src="/portfolio/desk.webp" alt={ru ? 'За моим столом. На мониторе оранжевая машина едет к Чёрному морю.' : 'At my desk, with the orange car on its way to the Black Sea on screen.'} width="1536" height="1024" fetchpriority="high" />
-      <a class="drive" href="https://apps.apple.com/app/id6826273392" aria-label={ru ? 'Игра RoadTrack в App Store' : 'RoadTrack on the App Store'}><Pixel icon="star" /></a>
+      <img src="/portfolio/studio.webp" alt={ru ? 'Мой стол. Над монитором висит карта мира, под ним стоят машинка и вязаная лягушка. Справа плюшевый слон.' : 'My desk, with a world map above the monitor, a toy car and a crochet frog below it, and a stuffed elephant to the right.'} width="1536" height="1024" fetchpriority="high" />
+      <a class="map" href={casePath(lang, 'triptrack')} aria-label={ru ? 'Как я сделал Атлас в TripTrack' : 'How I built Atlas in TripTrack'}><Pixel icon="star" /><span>TripTrack <Pixel icon="arrow" /></span></a>
+      <a class="drive" href={casePath(lang, 'roadtrack')} aria-label={ru ? 'Как я сделал дорогу в RoadTrack' : 'How I built the road in RoadTrack'}><Pixel icon="star" /><span>RoadTrack <Pixel icon="arrow" /></span></a>
     </div>
   </div>
   <Work {lang} />

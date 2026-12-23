@@ -1,6 +1,7 @@
 // Build-time view of the public data for the Steam-style pages.
 // Job hunt: src/data/job-hunt.json (generated from the funnel, never by hand).
 // Products: src/data/product-stats.json (scripts/fetch-product-stats.mjs).
+import { productNames, type Project } from '../portfolio/work';
 import type { Locale } from './copy';
 import { jobHunt, type CategoryKey, type CategorySummary, type OfferTimeline, type Platform, type StageKey } from '../content/job-hunt';
 import products from '../data/product-stats.json';
@@ -220,17 +221,18 @@ export type Rarity = 'covert' | 'classified' | 'restricted' | 'milspec' | 'consu
 
 /** Stripe colours are Steam's; text colours are the same hues lifted to 4.5:1 on the panel. */
 export const RARITY: Record<Rarity, { stripe: string; text: string }> = {
-  covert: { stripe: '#eb4b4b', text: '#f07676' },
-  classified: { stripe: '#d32ce6', text: '#de5fec' },
-  restricted: { stripe: '#8847ff', text: '#a573ff' },
-  milspec: { stripe: '#4b69ff', text: '#768dff' },
+  covert: { stripe: '#eb4b4b', text: '#ff908c' },
+  classified: { stripe: '#d32ce6', text: '#f393ff' },
+  restricted: { stripe: '#8847ff', text: '#c69bff' },
+  milspec: { stripe: '#4b69ff', text: '#97aeff' },
   consumer: { stripe: '#b0c3d9', text: '#c3d1e2' },
 };
-export const STATTRAK = '#db8e63';
+export const STATTRAK = '#ffac79';
 /** Steam order, rarest first: the inventory is sorted by it. */
 const RARITY_ORDER: Rarity[] = ['covert', 'classified', 'restricted', 'milspec', 'consumer'];
 
 export interface Item {
+  project: Project;
   name: string;
   rarity: Rarity;
   stattrak?: boolean;
@@ -248,19 +250,19 @@ const ITEM_COPY = {
     none: 'нет',
     triptrack: {
       kind: 'iOS и Android',
-      desc: 'Дневник автопутешествий: сам записывает каждую поездку, маршрут, фото и места. Раньше не писал на Swift, собрал приложение и бэкенд по вечерам.',
+      desc: 'До TripTrack я ни разу не писал на Swift. По вечерам собрал себе дневник поездок. Теперь он сам записывает маршрут и открывает пройденные дороги на карте.',
       live: ['Путешественников', 'Активны за 7 дней', 'Поездок записано', 'Пройдено, км'],
       links: ['App Store', 'Google Play', 'Сайт'],
     },
     teachtrack: {
       kind: 'веб-сервис',
-      desc: 'Кабинет частного репетитора: расписание, пакеты уроков, учёт оплат, напоминания ученикам в Telegram.',
+      desc: 'Моя девушка преподаёт. Сначала я сделал ей бота для напоминаний, потом добавил расписание и учёт оплат. Теперь в TeachTrack работают и другие репетиторы.',
       live: ['Преподавателей', 'Заходили за 7 дней', 'Учеников', 'Уроков проведено'],
       links: ['Сайт'],
     },
     lifetrack: {
       kind: 'iOS и Android',
-      desc: 'Трекер привычек. Нативный SwiftUI на iOS и React Native на Android, работает без интернета и без сервера.',
+      desc: 'Привычки отмечаю прямо на телефоне. Для iPhone написал приложение на SwiftUI, для Android взял React Native. Свой сервер тут не понадобился.',
       live: ['Оценка в App Store', 'Оценок', 'Версия'],
       links: ['App Store', 'Google Play'],
       rating: (r: string) => `${r} из 5`,
@@ -272,31 +274,31 @@ const ITEM_COPY = {
     },
     roadtrack: {
       kind: 'игра для iOS и Android',
-      desc: 'Спокойная бесконечная поездка по настоящим дорогам 36 стран, километр в игре равен километру в жизни. Машина едет сама, а если сесть за руль, заносы и обгоны приносят монеты.',
+      desc: 'В моей игре можно доехать из Краснодара до моря. Если лень рулить, машина поедет сама. Расстояния между городами оставил в масштабе 1 к 1.',
       links: ['App Store'],
     },
     track: {
       kind: 'macOS-приложение, open source',
-      desc: 'Локальный канбан для работы и личных дел на Rust и SQLite, без Electron и облака. Встроенный MCP-сервер позволяет AI-агентам самим вести задачи и обновлять статусы.',
+      desc: 'На этой доске я веду рабочие и личные задачи. Всё лежит у меня на Маке в SQLite. Через MCP агенты могут сами двигать карточки и оставлять комментарии.',
       links: ['Скачать', 'Исходники'],
     },
     onezee: { kind: 'сайт, open source', desc: 'Вы сейчас здесь. Я пишу в Telegram, а посты с меткой #site автоматически попадают в блог.', links: ['Исходники'] },
     fraggram: {
       kind: 'закрыт до запуска',
-      desc: 'Маркетплейс на Telegram Stars. Бэкенд и бот были готовы, но платёжные провайдеры отказали модели, и я закрыл проект до запуска.',
+      desc: 'Сделал магазин Telegram Stars. Успел собрать бота, отправить звёзды тестировщикам и получить три отказа по эквайрингу. На этом и остановился.',
     },
   },
   en: {
     none: 'none',
     triptrack: {
       kind: 'iOS and Android',
-      desc: 'A road trip journal. It records every trip by itself: the route, photos and places. I had never written Swift before; I built the app and its backend in the evenings.',
+      desc: 'TripTrack was my first time writing Swift. I built it in the evenings to record my drives and uncover the roads I’ve taken on a map.',
       live: ['Travellers', 'Active in 7 days', 'Trips recorded', 'Distance, km'],
       links: ['App Store', 'Google Play', 'Website'],
     },
     teachtrack: {
       kind: 'web service',
-      desc: 'A workspace for private tutors: schedule, lesson packages, payments and reminders to students in Telegram.',
+      desc: 'I started with a Telegram bot to remind my girlfriend’s students about lessons. Then I added a timetable and payments. Other tutors use it now too.',
       live: ['Tutors', 'Active in 7 days', 'Students', 'Lessons done'],
       links: ['Website'],
     },
@@ -314,7 +316,7 @@ const ITEM_COPY = {
     },
     roadtrack: {
       kind: 'iOS and Android game',
-      desc: 'A calm, endless drive on real roads through 36 countries, where a kilometre in the game is a kilometre in real life. The car drives itself, and if you take the wheel, slides and overtakes earn coins.',
+      desc: 'Drive from Krasnodar to the Black Sea or let the car drive itself. I kept the distances between towns at full scale.',
       links: ['App Store'],
     },
     track: {
@@ -325,7 +327,7 @@ const ITEM_COPY = {
     onezee: { kind: 'website, open source', desc: 'You’re here. I write in Telegram and tag a post #site to publish it on this blog.', links: ['Source code'] },
     fraggram: {
       kind: 'closed before launch',
-      desc: 'A marketplace on Telegram Stars. The backend and the bot were ready, but payment providers rejected the model, so I closed the project before launch.',
+      desc: 'I built a Telegram Stars shop, sent stars to testers and got turned down by three payment providers. I closed it before launch.',
     },
   },
 } as const;
@@ -336,23 +338,24 @@ export function items(lang: Locale): Item[] {
   const num = (n: number | null | undefined) => (n == null ? c.none : nf.format(n));
   const rows = (names: readonly string[], values: string[]) => names.map((n, i) => [n, values[i]] as [string, string]);
   const { triptrack: tt, teachtrack: te, lifetrack: lt } = products;
+  const identity = (project: Project) => ({ project, name: productNames[project], img: `/icons/${project}.png` });
   const list: Item[] = [
     {
-      name: 'TripTrack', rarity: 'covert', stattrak: true, img: '/icons/triptrack.png', ...c.triptrack,
+      ...identity('triptrack'), rarity: 'covert', stattrak: true, ...c.triptrack,
       tags: ['Swift', 'SwiftUI', 'watchOS', 'Kotlin', 'NestJS', 'PostgreSQL'],
       live: tt ? rows(c.triptrack.live, [num(tt.users), num(tt.activeUsers7d), num(tt.trips), num(tt.distanceKm)]) : null,
       source: tt?.source,
       links: rows(c.triptrack.links, ['https://apps.apple.com/us/app/triptrack-road-journal/id6760650361', 'https://play.google.com/store/apps/details?id=com.onezee.triptrack', 'https://trip-track.app']),
     },
     {
-      name: 'TeachTrack', rarity: 'classified', img: '/icons/teachtrack.png', ...c.teachtrack,
+      ...identity('teachtrack'), rarity: 'classified', ...c.teachtrack,
       tags: ['React', 'TypeScript', 'NestJS', 'PostgreSQL', 'Telegram'],
       live: te ? rows(c.teachtrack.live, [num(te.teachers), num(te.teachersSeen7d), num(te.students), num(te.lessonsCompleted)]) : null,
       source: te?.source,
       links: rows(c.teachtrack.links, ['https://teachtrack.ru']),
     },
     {
-      name: 'LifeTrack', rarity: 'milspec', img: '/icons/lifetrack.png', ...c.lifetrack,
+      ...identity('lifetrack'), rarity: 'milspec', ...c.lifetrack,
       tags: ['SwiftUI', 'React Native', 'Expo', c.lifetrack.offline],
       live: lt
         ? rows(c.lifetrack.live, [
@@ -364,23 +367,23 @@ export function items(lang: Locale): Item[] {
       source: lt?.source,
       links: rows(c.lifetrack.links, ['https://apps.apple.com/app/id6759284836', 'https://play.google.com/store/apps/details?id=co.onezee.lifetrack']),
     },
-    { name: 'WortTrack', rarity: 'milspec', img: '/icons/worttrack.png', ...c.worttrack, tags: ['React', 'TypeScript', 'Capacitor', 'FSRS', 'Claude'], live: null, links: [] },
+    { ...identity('worttrack'), rarity: 'milspec', ...c.worttrack, tags: ['React', 'TypeScript', 'Capacitor', 'FSRS', 'Claude'], live: null, links: [] },
     {
-      name: 'RoadTrack', rarity: 'restricted', img: '/icons/roadtrack.png', ...c.roadtrack,
+      ...identity('roadtrack'), rarity: 'restricted', ...c.roadtrack,
       tags: ['three.js', 'TypeScript', 'Capacitor', 'OpenStreetMap'], live: null,
       links: rows(c.roadtrack.links, ['https://apps.apple.com/app/id6826273392']),
     },
     {
-      name: 'Track', rarity: 'restricted', img: '/icons/track.png', ...c.track,
+      ...identity('track'), rarity: 'restricted', ...c.track,
       tags: ['Rust', 'SQLite', 'MCP', 'macOS'], live: null,
       links: rows(c.track.links, ['https://github.com/OneZee23/track/releases/latest', 'https://github.com/OneZee23/track']),
     },
     {
-      name: 'onezee.dev', rarity: 'milspec', img: '/icons/onezee.png', ...c.onezee,
+      ...identity('onezee'), rarity: 'milspec', ...c.onezee,
       tags: ['Astro', 'React', 'Docker'], live: null,
       links: rows(c.onezee.links, ['https://github.com/OneZee23/onezee-landing']),
     },
-    { name: 'Fraggram', rarity: 'consumer', img: '/icons/fraggram.png', ...c.fraggram, tags: ['NestJS', 'Telegram Stars'], live: null, links: [] },
+    { ...identity('fraggram'), rarity: 'consumer', ...c.fraggram, tags: ['NestJS', 'Telegram Stars'], live: null, links: [] },
   ];
   return list.sort((a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity));
 }

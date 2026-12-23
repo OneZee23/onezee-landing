@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../steam/copy';
+import type { LibraryProject } from './work';
+import { stories } from './stories';
+
+interface Props { lang: Locale; project: LibraryProject }
+const { lang, project } = Astro.props;
+const chapters = stories[project][lang];
+---
+{chapters.map(({ title, text, links, diagram }) => (
+  <>
+    <section class="chapter">
+      <h2>{title}</h2>
+      <div class="article-text">
+        {text.map((paragraph) => <p>{paragraph}</p>)}
+        {links && <div class="source-links">
+          {links.map(([label, href]) => <a href={href}>{label} ↗</a>)}
+        </div>}
+      </div>
+    </section>
+    {diagram && <figure class="trace">
+      <div>
+        {diagram.rows.map(([label, value]) => (
+          <div><span>{label}</span><code>{value}</code></div>
+        ))}
+      </div>
+      <figcaption>{diagram.caption}</figcaption>
+    </figure>}
+  </>
+))}
+<style>
+  .trace>div{display:flex;flex-wrap:wrap;background:var(--panel);padding:clamp(22px,3.4vw,46px);gap:26px 42px;border-radius:3px}
+  .trace>div>div{flex:1 1 200px;min-width:0}
+  .trace span{display:block;color:var(--dim);font-size:16px;margin-bottom:8px}
+  .trace code{display:block;overflow-wrap:anywhere;font-size:clamp(15px,1.46vw,20px);line-height:1.5;letter-spacing:-.035em}
+  .trace>div>div:last-child code{color:#bde58b}
+</style>

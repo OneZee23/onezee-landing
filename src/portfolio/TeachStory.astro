@@ -33,13 +33,13 @@ const help = 'https://teachtrack.ru/docs/abonement-ili-poshtuchno/';
   <h2>{ru ? 'Почему пропал остаток' : 'Renewing early cost four lessons'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>В первом макете под оплату я отвёл одну колонку. А потом выяснилось, что важно даже то, в какой момент ученик покупает следующий абонемент.</p>
-      <p>Вот пример из моего теста. Ученик заплатил за семь уроков, сходил на три и купил ещё восемь. Старый расчёт начинал отсчёт с последней оплаты. Долг переходил в новый пакет, а четыре оплаченных урока сгорали.</p>
-      <p>В истории оба платежа были на месте. Если бы я просто добавил четыре занятия вручную, в следующий раз ошибка повторилась бы у другого человека.</p>
+      <p>В первом макете под оплату я отвёл одну колонку. А 1 октября пришло обращение от преподавателя. Ученик пополнил абонемент заранее, и у него пропали оставшиеся занятия.</p>
+      <p>Я считал занятия с момента последней оплаты. Если к этому моменту ученик уже сходил на один лишний урок, я переносил долг в новый пакет. А что делать с положительным остатком, вообще не учёл. Отсюда и эти четыре урока в примере.</p>
+      <p>В истории оба платежа были на месте. Значит, я могу заново посчитать остаток у всех, кому преподаватель записал следующую оплату раньше времени.</p>
     </> : <>
-      <p>In the first design, a single column was enough for payments. Then it turned out that even the timing of a purchase mattered.</p>
-      <p>Here’s a case from my tests. A student bought seven lessons, used three, then bought eight more. My code counted from the latest payment. It carried debt forward, but dropped the four unused lessons.</p>
-      <p>Both payments were still in the history. Adding four lessons by hand would have left the same bug waiting for the next student.</p>
+      <p>I gave payments a single column in my first design. On 1 October a tutor wrote to me. A student had paid early and lost the lessons left in their previous pack.</p>
+      <p>I counted lessons from the latest payment. If a student had already taken an extra lesson, I carried the debt forward. I’d left out the case where the student still had credit. That explains the four missing lessons in the example.</p>
+      <p>Both payments were still in the history. That gave me enough data to recalculate the balance for everyone who had renewed early.</p>
     </>}
   </div>
 </section>
@@ -56,25 +56,27 @@ const help = 'https://teachtrack.ru/docs/abonement-ili-poshtuchno/';
   <h2>{ru ? 'Считаю в уроках' : 'I count lessons'}</h2>
   <div class="article-text">
     {ru ? <>
-      <p>Репетитору нужно знать, сколько раз ученик ещё может прийти. Цена за это время может поменяться. Поэтому бэкенд берёт число оплаченных занятий и вычитает расход. Бесплатная отмена ничего не списывает. Урок, который оплатили отдельно, второй раз в расход не попадёт.</p>
-      <p>Я исправил расчёт в одном месте и подключил к нему статистику. Карточка и напоминания тоже берут оттуда остаток. Переписывать историю оплат не пришлось.</p>
-      <p>В тестах проверил раннее продление, перенос долга, два пополнения в один момент и бесплатную отмену. Ещё одна проверка следит, чтобы бот не предупреждал о закончившемся пакете, пока есть оплаченные занятия.</p>
+      <p>Допустим, ученик оплатил пять занятий, а сходил на шесть. Докупил восемь. В карточке преподаватель увидит «1 из 8». Одно занятие из нового пакета ученик уже использовал. А в примере выше получится «0 из 12». Ученик ещё ни разу не пришёл после оплаты, и четыре старых занятия у него остались.</p>
+      <p>На бэкенде я разделил это на два счётчика. Предоплату прибавляю к размеру нового пакета, долг прибавляю к тому, сколько уже потратили. Разница всегда должна сходиться со всей историей оплат и списаний. Её же видят статистика и бот, когда решает, пора ли напомнить об оплате.</p>
+      <p>И тут ещё нюанс. Провели два урока по часу и один на полтора. При почасовой оплате списать надо 3,5. Поэтому в PostgreSQL я складываю вес занятий, а не считаю строки. Бесплатная отмена и отдельно оплаченный урок из пакета ничего не заберут.</p>
     </> : <>
-      <p>The tutor needs to know how many times the student can still come to class. Prices can change in the meantime. The backend counts prepaid lessons and subtracts those used. A free cancellation costs nothing. A lesson paid for separately never comes out of the pack again.</p>
-      <p>I fixed the calculation in one place and connected the reports to it. The student record and reminders read that same balance. I didn’t have to rewrite anyone’s payment history.</p>
-      <p>I added tests for early renewal, debt, two payments at the same time and a free cancellation. Another test makes sure the bot won’t send an expiry warning while the student still has credit.</p>
+      <p>Say a student paid for five lessons, took six and bought eight more. The tutor sees “1 of 8 used”. One lesson in the new pack is already spoken for. The earlier example shows “0 of 12 used”. Four old lessons are still there and none have been used since the new payment.</p>
+      <p>I keep two counts. Credit increases the pack size. Debt increases the amount used. The difference has to match the full history of payments and charges. Reports and payment reminders use that same balance.</p>
+      <p>Two one-hour lessons and a 90-minute class cost 3.5 credits at an hourly rate. My PostgreSQL query sums the charge on each lesson. A free cancellation or a class paid for separately costs the pack nothing.</p>
     </>}
   </div>
 </section>
 
 <section class="chapter">
-  <h2>{ru ? 'Что увидит преподаватель' : 'What the tutor sees'}</h2>
+  <h2>{ru ? 'Урок утром, деньги вечером' : 'Class at nine, payment at six'}</h2>
   <div class="article-text">
     {ru ? <>
+      <p>И вот опять часовые пояса. Преподаватель провёл занятие утром, а оплату внёс вечером. Сравнивать время урока с точным временем платежа нельзя, иначе утренний урок уедет в предыдущий пакет. Поэтому границу в запросе провожу по началу дня оплаты в часовом поясе преподавателя.</p>
       <p>А если преподаватель только пришёл в TeachTrack посреди абонемента? Восемь уроков оплачены в сентябре, пять уже прошли. В октябре он вносит платёж сентябрьской датой и добавляет в расписание пять прошлых занятий.</p>
       <p>Теперь ещё до сохранения оплаты в форме видно, сколько уроков останется. В этом примере три. Так проще заметить ошибку, пока всё перед глазами.</p>
       <a href={help}>Как это работает в TeachTrack ↗</a>
     </> : <>
+      <p>Time zones again. A tutor taught a morning class and entered the payment that evening. Comparing the two timestamps would put that class in the old pack. The query uses the start of the payment day in the tutor’s time zone instead.</p>
       <p>What if a tutor joins TeachTrack halfway through a pack? A student bought eight lessons in September and has already used five. In October the tutor can enter the original payment date and add the five past lessons.</p>
       <p>The payment form shows how many lessons will be left before the tutor saves it. Three in this example. It’s much easier to spot a mistake while the numbers are right there.</p>
       <a href={help}>Read the TeachTrack guide (RU) ↗</a>

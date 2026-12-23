@@ -2,6 +2,7 @@
 // Centralised <head> meta: title, description, canonical, Open Graph, Twitter,
 // optional article metadata, and fonts. Canonical/OG URLs derive from Astro.site.
 import { SITE_TITLE, SITE_DESCRIPTION, DEFAULT_OG_IMAGE, AUTHOR } from '../consts';
+import '../styles/mono.css';
 
 interface Props {
   title?: string;
@@ -14,7 +15,6 @@ interface Props {
   lang?: 'ru' | 'en';
   alternates?: { hreflang: string; href: string }[];
   noindex?: boolean;
-  mono?: boolean;
 }
 
 const {
@@ -28,7 +28,6 @@ const {
   lang = 'en',
   alternates = [],
   noindex = false,
-  mono = true,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -79,12 +78,6 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />
-
-{mono && <>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..700&display=swap" />
-</>}
 
 <!-- Analytics: self-hosted Umami (cookieless, GDPR-friendly). Inert unless env set. -->
 {umamiSrc && umamiId && <script is:inline defer src={umamiSrc} data-website-id={umamiId}></script>}

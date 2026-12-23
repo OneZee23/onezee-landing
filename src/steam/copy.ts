@@ -133,7 +133,7 @@ export interface Copy {
 export const COPY: Record<Locale, Copy> = {
   ru: {
     title: 'Никита Шевелев | Product & Backend Engineer',
-    description: 'Как я пишу бэкенд в финтехе и делаю свои продукты. Истории создания TeachTrack и TripTrack с интерактивными примерами, блог и код.',
+    description: 'Я пишу бэкенд и делаю свои приложения. Восемь историй с примерами, от расчёта абонементов в TeachTrack до тумана войны в TripTrack.',
     nav: { profile: 'Профиль', jobs: 'Архив поиска', blog: 'Блог', aria: 'Разделы сайта', lang: 'Язык' },
     city: 'Краснодар',
     name: 'Никита Шевелев',
@@ -287,7 +287,7 @@ export const COPY: Record<Locale, Copy> = {
   },
   en: {
     title: 'Nikita Shevelev | Product & Backend Engineer',
-    description: 'My work on payments and API infrastructure, and how I built TeachTrack and TripTrack. Interactive case studies, code and notes.',
+    description: 'I build backend systems and my own apps. Eight interactive stories, from prepaid lessons in TeachTrack to fog of war in TripTrack.',
     nav: { profile: 'Profile', jobs: 'Job search archive', blog: 'Blog', aria: 'Site sections', lang: 'Language' },
     city: 'Krasnodar',
     name: 'Nikita Shevelev',

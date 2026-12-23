@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1344" height="372" viewBox="0 0 448 124" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">
   <title id="title">onezee.dev</title>
-  <desc id="desc">Seven projects in a game inventory. The cursor is on the website itself. On the desk, a monitor shows an orange car heading for the Black Sea.</desc>
+  <desc id="desc">Eight projects in a game inventory. The cursor is on the website itself. On the desk, a monitor shows an orange car heading for the Black Sea.</desc>
   <defs>
     <linearGradient id="room" x2="1" y2=".25">
       <stop stop-color="#101d30"/>
@@ -175,18 +175,18 @@
     <use xlink:href="#onezee" fill="#eff5ff"/>
     <use xlink:href="#dev" fill="#69c4f6"/>
   </g>
-  <g transform="translate(22 68)">
-    <path fill="#0d172a" d="M-3-3h212v32H-3z"/>
+  <g transform="translate(22 69) scale(.875)">
+    <path fill="#0d172a" d="M-3-3h242v32H-3z"/>
     <use xlink:href="#slot"/><use xlink:href="#slot" x="30"/>
     <use xlink:href="#slot" x="60"/><use xlink:href="#slot" x="90"/>
     <use xlink:href="#slot" x="120"/><use xlink:href="#slot" x="150"/>
-    <use xlink:href="#slot" x="180"/>
+    <use xlink:href="#slot" x="180"/><use xlink:href="#slot" x="210"/>
     <path fill="#eb4b4b" d="M0 24h26v2H0z"/>
     <path fill="#d32ce6" d="M30 24h26v2H30z"/>
-    <path fill="#8847ff" d="M60 24h26v2H60z"/>
-    <path fill="#4b69ff" d="M90 24h26v2H90zm30 0h26v2h-26z"/>
-    <path fill="#75cdff" fill-rule="evenodd" d="M149-1h28v28h-28zM151 1v23h24V1z"/>
-    <path fill="#b0c3d9" d="M180 24h26v2h-26z"/>
+    <path fill="#8847ff" d="M60 24h26v2H60zm30 0h26v2h-26z"/>
+    <path fill="#4b69ff" d="M120 24h26v2h-26zm30 0h26v2h-26z"/>
+    <path fill="#75cdff" fill-rule="evenodd" d="M179-1h28v28h-28zM181 1v23h24V1z"/>
+    <path fill="#b0c3d9" d="M210 24h26v2h-26z"/>
 
     <g transform="translate(5 4)">
       <use xlink:href="#icon" fill="#eedfc0"/>
@@ -209,21 +209,28 @@
       <path fill="#ef5036" d="M5 13h2v1H5zm4 0h2v1H9z"/>
     </g>
     <g transform="translate(95 4)">
+      <use xlink:href="#icon" fill="#32a35e"/>
+      <path fill="#6cc878" d="M2 1h9v1H9v1H7v1H5v1H3v1H1V2h1z"/>
+      <path fill="#1c7142" d="M4 12h8v1h-2v1H6v-1H4z"/>
+      <path fill="#c5e0bb" d="M3 9h3v2h2v-1h1V9h1V8h1V7h1V6h1v2h-1v1h-1v1h-1v1H9v1H8v1H6v-1H5v-1H3z"/>
+      <path fill="#fff8e4" d="M3 8h2V7h1v1h1V7h1V6h1V5h1V4h1V3h2v3h-1v1h-1v1h-1v1H9v1H8v1H6v-1H5V9H3z"/>
+    </g>
+    <g transform="translate(125 4)">
       <use xlink:href="#icon" fill="#f6fcf9"/>
       <path fill="#2bca63" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2z"/>
       <path fill="white" d="M4 8h2v1h1V8h1V7h1V6h1V5h2v2h-1v1h-1v1H9v1H8v1H6v-1H5V9H4z"/>
     </g>
-    <g transform="translate(125 4)">
+    <g transform="translate(155 4)">
       <use xlink:href="#icon" fill="#fff"/>
       <path fill="#ffde3d" d="M1 8h14v3H1z"/>
       <path fill="#16151a" d="M2 5h1v3h1V6h1v2h1V5h1v4H6v2H5V9H4v2H3V9H2zm6 2h2v1H9v1h1v1H8zm3-1h1v1h2v1h-2v2h-1z"/>
     </g>
-    <g transform="translate(155 4)">
+    <g transform="translate(185 4)">
       <use xlink:href="#icon" fill="#0a49b1"/>
       <path fill="#fff" d="M1 6h14v4H1z"/>
       <path fill="#12458d" d="M2 7h1v2H2zm2 0h1v2H4zm2 0h1v2H6zm3 0h1v2H9zm2 0h1v2h-1zm2 0h1v2h-1z"/>
     </g>
-    <g transform="translate(185 4)">
+    <g transform="translate(215 4)">
       <use xlink:href="#icon" fill="#202861"/>
       <path fill="#509fe8" d="M3 5h2V3h6v2h2v5h-2v1h2v2H3v-2h2v-1H3z"/>
       <path fill="#d6edff" d="M4 4h7v1h1v4h-2v1H5V9H3V5h1z"/>
@@ -231,7 +238,7 @@
       <path fill="#8feaff" d="M5 7h1v1H5zm4 0h1v1H9z"/>
       <path fill="#ffbd27" d="M11 9h2v2h2v1h-1v2h-4v-2H9v-1h2zM2 2h2v2H2z"/>
     </g>
-    <g transform="translate(167 18)">
+    <g transform="translate(197 18)">
       <path fill="#0a1021" d="M0 0h2v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2H7v2h1v2H6v1H4v-2H3v-2H2v1H0z"/>
       <path fill="#f8f9fc" d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2h1v1H5v-1H4v-2H3V9H2v1H1z"/>
     </g>

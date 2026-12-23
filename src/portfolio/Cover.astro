@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../steam/copy';
-import type { Project } from './work';
-interface Props { lang: Locale; project: Project }
+import type { featured } from './work';
+interface Props { lang: Locale; project: (typeof featured)[number] }
 const { lang, project } = Astro.props;
 const ru = lang === 'ru';
 const teach = project === 'teachtrack';
@@ -65,7 +65,7 @@ const days = ru ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'] : ['Mo', 'Tu', 'We', 
   .cover-art{position:absolute;inset:0;overflow:hidden}
   .classroom{background:linear-gradient(#648afa,#a0c4ff);color:#18213b}
   .clouds{position:absolute;inset:0}
-  .calendar,.receipt,.device{transition:transform .35s cubic-bezier(.18,.8,.3,1)}
+  .calendar,.receipt,.device{transition:transform .22s ease-out}
   .calendar{position:absolute;left:9%;top:14%;width:79%;border-radius:1.8cqw;background:white;transform:rotate(-4deg);box-shadow:0 1.5cqw 5cqw #113aa244;overflow:hidden}
   .calbar,.calhead{display:flex;gap:3cqw;align-items:center;padding:2.6cqw 3.3cqw;font-size:1.7cqw;color:#57627c;font-weight:550}
   .calbar{border-bottom:1px solid #e8ecf7}
@@ -74,7 +74,7 @@ const days = ru ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'] : ['Mo', 'Tu', 'We', 
   .calhead{color:#202a4a;font-size:2.7cqw;font-weight:700}
   .calhead i{font-weight:500;margin-left:auto;font-style:normal}
   .week{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:5cqw repeat(5,9cqw);padding:0 3cqw 3cqw}
-  .week>div:not(.lesson){text-align:center;font-size:1.8cqw;color:#77839b}
+  .week>div:not(.lesson){text-align:center;font-size:1.8cqw;color:#52627e}
   .week::before{content:'';position:absolute;inset:5cqw 3cqw 0;background:linear-gradient(90deg,#e3e9f5 1px,transparent 1px) left/20% 100%,linear-gradient(#e3e9f5 1px,transparent 1px) 0 0/100% 9cqw}
   .lesson{text-align:left;margin:.4cqw;border-radius:.8cqw;padding:1cqw;color:#206d61;background:#d0f3e3;border-left:.6cqw solid #40b790;font-size:1.9cqw;line-height:1.37}
   .lesson:nth-child(3n){background:#e9e2fe;color:#6250a0;border-color:#9981ee}
@@ -86,20 +86,12 @@ const days = ru ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'] : ['Mo', 'Tu', 'We', 
   .credits{display:flex;gap:.46cqw;margin-top:2cqw}
   .credits i{flex:1;height:2.8cqw;background:#3868ff;border-radius:.35cqw}
   .credits i:nth-child(-n+4){background:#93acfd}
-  .road{background:#ec886b url('/portfolio/black-sea.svg') 53% center/cover no-repeat}
-  .sedan{position:absolute;left:45.95%;top:60%;width:68.45%;max-width:none}
-  @media(prefers-reduced-motion:no-preference){
-    :global(.story:is(:hover,:focus-visible)) .sedan{animation:pass 1.9s both}
-    @keyframes pass{
-      0%{transform:translateX(0)}
-      33%{transform:translateX(83%);animation-timing-function:step-end}
-      34%{transform:translateX(-175%)}
-      100%{transform:translateX(0)}
-    }
-  }
+  .road{background:linear-gradient(to bottom,#2117388a,transparent 42%),#3b375c url('/portfolio/black-sea.svg') 53% center/cover no-repeat}
+  .sedan{position:absolute;left:45.95%;top:60%;width:68.45%;max-width:none;transition:transform .22s ease-out}
+  :global(.story:is(:hover,:focus-visible)) .sedan{transform:translateX(5%)}
   .device{position:absolute;left:8%;top:10%;width:39%;aspect-ratio:.485;border-radius:5.3cqw;overflow:hidden;transform:rotate(-6deg);box-shadow:0 0 0 .45cqw #11162b,0 0 0 .65cqw #d9d6d0,0 2cqw 5cqw #1f133d73;background:#f9f8f6}
   .device img{position:absolute;width:119%;height:auto;max-width:none;left:-9.5%;top:-36%}
-  .roadmark{position:absolute;top:11%;right:7%;color:#fffbea;font-size:6.2cqw;font-weight:800;letter-spacing:-.065em;text-shadow:0 .5cqw 1.5cqw #3c244330}
+  .roadmark{position:absolute;top:9%;right:7%;color:#fffbea;font-size:6.2cqw;font-weight:800;letter-spacing:-.065em;text-shadow:0 .45cqw 0 #392848,0 .65cqw 1.5cqw #25173166}
   .blueprint{color:#9fe9e0;align-items:center;align-content:center;justify-items:center;gap:6cqw;background-color:#1c2942;background-image:radial-gradient(#ffffff28 .8px,transparent 1px);background-size:14px 14px}
   .triptrack .blueprint{color:#ffb274;background-color:#292637}
   .drawing-title{font:500 2.8cqw var(--mono)}
@@ -109,7 +101,7 @@ const days = ru ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'] : ['Mo', 'Tu', 'We', 
   .ledger span{display:block;color:#e2f1ff;font-size:2.5cqw}
   .ledger em{font:500 5cqw var(--mono)}
   .blueprint svg{width:78%}
-  :global(.story:hover) .calendar{transform:rotate(-2deg) translateY(-1.2cqw)}
-  :global(.story:hover) .receipt{transform:rotate(1deg) translateY(-1.5cqw)}
-  :global(.story:hover) .device{transform:rotate(-3deg) translateY(-2cqw)}
+  :global(.story:is(:hover,:focus-visible)) .calendar{transform:rotate(-2deg) translateY(-1.2cqw)}
+  :global(.story:is(:hover,:focus-visible)) .receipt{transform:rotate(1deg) translateY(-1.5cqw)}
+  :global(.story:is(:hover,:focus-visible)) .device{transform:rotate(-3deg) translateY(-2cqw)}
 </style>

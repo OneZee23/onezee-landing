@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../steam/copy';
-import { casePath, projects, work } from './work';
+import { casePath, featured, library, productNames, work } from './work';
 import Pixel from './Pixel.astro';
 import Cover from './Cover.astro';
 interface Props { lang: Locale }
@@ -11,23 +11,39 @@ const ru = lang === 'ru';
   <div class="heading">
     <h2><Pixel icon="grid" />{ru ? 'Истории проектов' : 'Project stories'}</h2>
     <div class="switch" role="group" aria-label={ru ? 'Что показать' : 'Perspective'} hidden>
-      <button type="button" aria-controls="stories" aria-pressed="true">{ru ? 'Продукт' : 'Product'}</button>
-      <button type="button" aria-controls="stories" aria-pressed="false"><Pixel icon="code" />{ru ? 'Под капотом' : 'Under the hood'}</button>
+      <button type="button" aria-controls="stories more-stories" aria-pressed="true">{ru ? 'Продукт' : 'Product'}</button>
+      <button type="button" aria-controls="stories more-stories" aria-pressed="false"><Pixel icon="code" />{ru ? 'Под капотом' : 'Under the hood'}</button>
     </div>
   </div>
   <div class="pair" id="stories">
-    {projects.map((project) => {
+    {featured.map((project) => {
       const item = work[lang][project];
       return (
         <a class="story" href={casePath(lang, project)} id={project}>
           <Cover {lang} {project} />
-          <h3>{item.name} <Pixel icon="arrow" /></h3>
+          <h3>{productNames[project]} <Pixel icon="arrow" /></h3>
           <p class="product">{item.product}</p>
           <p class="engineering">{item.engineering}</p>
         </a>
       );
     })}
   </div>
+  <ul class="shelf" id="more-stories">
+    {library.map((project) => {
+      const item = work[lang][project];
+      return (
+        <li id={project}>
+          <a href={casePath(lang, project)}>
+            <img src={`/icons/${project}.png`} alt="" width="42" height="42" loading="lazy" />
+            <strong>{productNames[project]}</strong>
+            <span class="product">{item.product}</span>
+            <span class="engineering">{item.engineering}</span>
+            <Pixel icon="arrow" />
+          </a>
+        </li>
+      );
+    })}
+  </ul>
 </section>
 
 <script>

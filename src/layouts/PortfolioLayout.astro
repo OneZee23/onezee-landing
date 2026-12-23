@@ -44,25 +44,27 @@ const pages = navigation(lang);
 <!doctype html>
 <html lang={lang}>
   <head>
-    <BaseHead {lang} {title} {description} {alternates} mono={false} type={project ? 'article' : type} image={image ?? `/portfolio/${project ? project + '-' : ''}${lang}.jpg`} {...meta} />
-    <meta name="theme-color" content="#fbfaf6" />
+    <BaseHead {lang} {title} {description} {alternates} type={project ? 'article' : type} image={image ?? `/portfolio/${project ? project + '-' : ''}${lang}.jpg`} {...meta} />
+    <meta name="theme-color" content="#1b2838" />
     <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin />
     {ru && <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />}
   </head>
   <body id="top">
     <a class="skip" href="#main">{ru ? 'К содержанию' : 'Skip to content'}</a>
-    <header class="mast wrap">
-      <a class="brand" href={home} aria-label={ru ? 'На главную onezee.dev' : 'onezee.dev home'}>
-        <img src="/portfolio/wordmark.svg" alt="onezee.dev" width="153" height="21" />
-      </a>
-      <nav aria-label={t.nav.aria}>
-        {pages.map(([url, label]) => <a href={url} aria-current={blog && url === '/blog' ? 'page' : undefined}>{label}</a>)}
-      </nav>
-      {!blog && <div class="languages" role="group" aria-label={t.nav.lang}>
-        {(['en', 'ru'] as const).map((l) => (
-          <a href={links(l)} lang={l} hreflang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>
-        ))}
-      </div>}
+    <header class="topbar">
+      <div class="mast wrap">
+        <a class="brand" href={home} aria-label={ru ? 'На главную onezee.dev' : 'onezee.dev home'}>
+          <img src="/portfolio/wordmark.svg" alt="onezee.dev" width="153" height="21" />
+        </a>
+        <nav aria-label={t.nav.aria}>
+          {pages.map(([url, label]) => <a href={url} aria-current={blog && url === '/blog' ? 'page' : project && url.endsWith('#work') ? 'location' : undefined}>{label}</a>)}
+        </nav>
+        {!blog && <div class="languages" role="group" aria-label={t.nav.lang}>
+          {(['en', 'ru'] as const).map((l) => (
+            <a href={links(l)} lang={l} hreflang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>
+          ))}
+        </div>}
+      </div>
     </header>
     <main id="main" class="wrap"><slot /></main>
     <footer class="colophon wrap">

@@ -2,6 +2,7 @@
 import type { Locale } from './copy';
 import { COPY } from './copy';
 import { RARITY, STATTRAK, items, productsUpdated } from './data';
+import { casePath } from '../portfolio/work';
 import Pixel from '../portfolio/Pixel.astro';
 
 interface Props { lang: Locale }
@@ -47,6 +48,7 @@ const list = items(lang);
             </div>
           </div>
           <p class="description">{it.desc}</p>
+          <a class="read" href={casePath(lang, it.project)}>{lang === 'ru' ? 'Читать разбор' : 'Read the story'} <Pixel icon="arrow" /></a>
           <p class="stack">{it.tags.join(' · ')}</p>
           {it.live && <div class="totals">
             <div><span>{t.live}</span>{it.source && <a href={it.source} target="_blank" rel="noopener">{t.source} ↗</a>}</div>
@@ -81,11 +83,16 @@ const list = items(lang);
     });
     empty.hidden = !!item;
   };
+  let pinned = false;
+  grid.addEventListener('pointerleave', () => { pinned = false; });
   slots.forEach((slot) => {
     slot.addEventListener('pointerenter', (e) => {
-      if (e.pointerType === 'mouse' && !slot.disabled && !grid.querySelector(':focus-visible')) selection(slot);
+      if (!pinned && e.pointerType === 'mouse' && !slot.disabled && !grid.querySelector(':focus-visible')) selection(slot);
     });
-    slot.addEventListener('click', () => selection(slot));
+    slot.addEventListener('click', () => {
+      pinned = true;
+      selection(slot);
+    });
     slot.addEventListener('focus', () => selection(slot));
   });
   grid.addEventListener('keydown', (e) => {
@@ -103,6 +110,7 @@ const list = items(lang);
     }
   });
   input.addEventListener('input', () => {
+    pinned = false;
     const value = input.value.trim().toLowerCase();
     slots.forEach((slot) => { slot.disabled = !slot.dataset.find!.includes(value); });
     const match = slots.find((slot) => !slot.disabled);
@@ -113,35 +121,38 @@ const list = items(lang);
 
 <style>
   .heading span{font-size:15px;color:var(--dim)}
-  .inventory{--pad:clamp(22px,2.9vw,40px);display:grid;grid-template-columns:1.08fr 1fr;background:#172338;border-radius:12px;color:#eef3fa;font-size:16px;overflow:hidden}
+  .inventory{--pad:clamp(22px,2.9vw,40px);display:grid;grid-template-columns:1.08fr 1fr;background:var(--panel);border-radius:3px;box-shadow:var(--lift);color:#eef3fa;font-size:16px;overflow:hidden}
   .collection,.info{padding:var(--pad)}
-  .collection{background:#1e2d43}
+  .collection{background:#213447}
   .tools,.totals>div,.links,.item,.links a{display:flex;align-items:center}
   .tools,.totals>div{justify-content:space-between;gap:12px}
   .tools{margin-bottom:26px;flex-wrap:wrap}
   .tools b{font-weight:580}
   label{position:relative;max-width:100%}
   label svg{position:absolute;left:14px;top:14px;color:#aebdd4}
-  input{background:#142136;border-radius:6px;border:1px solid #405068;width:226px;max-width:100%;height:44px;padding:0 12px 0 38px}
+  input{background:#121a24;border-radius:6px;border:1px solid #405068;width:226px;max-width:100%;height:44px;padding:0 12px 0 38px}
   input::placeholder{color:#c2cce0}
   .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  .grid button{display:grid;place-items:center;aspect-ratio:1;background:#2c3c51;padding:0;border:0;border-radius:5px;position:relative;box-shadow:inset 0 0 0 1px #ffffff10}
+  .grid button{display:grid;place-items:center;aspect-ratio:1;background:#30465b;padding:0;border:0;border-radius:3px;position:relative;box-shadow:inset 0 0 0 1px #ffffff10}
   .grid button::after{content:'';position:absolute;inset:auto 5px 0;height:4px;background:var(--rar)}
-  .grid button:is(:hover,[aria-selected=true]){box-shadow:inset 0 0 0 2px var(--rar);background:#3b4a61}
+  .grid button:hover:not(:disabled){background:#344d63}
+  .grid button[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--rar);background:#3b4a61}
   .grid button:disabled{opacity:.28;cursor:default}
   .grid img{width:59%;aspect-ratio:1;object-fit:contain;border-radius:22%}
-  .info{min-height:433px;overflow-wrap:anywhere}
+  .info{min-height:470px;overflow-wrap:anywhere}
   .item{gap:16px;margin-bottom:20px}
   .item img{border-radius:22%;width:56px;aspect-ratio:1}
   .item h3{font-size:24px;margin-bottom:4px}
   .item p,.stack{font-size:14px;color:#bdc9db}
-  .stack{margin-top:10px}
+  .read{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:5px;font-weight:600}
+  .read svg{width:14px}
+  .stack{margin-top:5px}
   .totals{border-top:1px solid #35435b;margin-top:19px;padding-top:13px;line-height:1.65;font-size:15px;font-variant-numeric:tabular-nums}
   .totals>div:first-child{color:#b5c3db;font-size:14px;margin-bottom:5px}
   a{color:#98d6fc}
   a:hover{color:white;text-decoration:underline}
   .links{gap:8px 22px;flex-wrap:wrap;margin-top:17px}
-  .links a{gap:6px;font-weight:600;min-height:35px}
+  .links a{gap:6px;font-weight:600;min-height:44px}
   .links svg{width:12px;height:12px}
   @media(max-width:860px){
     .inventory{grid-template-columns:1fr}

@@ -1,0 +1,51 @@
+.example{container-type:inline-size}
+.example fieldset{padding:0;margin:0;border:0;min-width:0;background:#101b28;box-shadow:var(--lift);border-radius:4px;overflow:hidden}
+.scenarios{display:grid;grid-template-columns:repeat(var(--choices),minmax(0,1fr));isolation:isolate}
+.scenarios label{display:grid;place-items:center;text-align:center;grid-row:2;min-height:51px;padding:8px 4px;font-size:clamp(13px,3.4cqw,17px);line-height:1.22;font-weight:580;color:#bbd7e9;cursor:pointer;background:#223548;box-shadow:inset 1px 0 #162332}
+.scenarios label:hover{background:#2e4b65}
+.scenarios input:focus-visible+label{outline:3px solid white;outline-offset:-4px}
+.scenarios input:checked+label{background:#365e79;color:white;box-shadow:inset 0 -3px var(--blue)}
+.scene{grid-area:1 / 1 / 2 / -1;min-width:0;visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,5cqw,27px);padding:clamp(16px,6cqw,32px);font-size:clamp(15px,4.25cqw,20px)}
+.scenarios input:checked+label+.scene{visibility:visible}
+.example .scene code{font-size:.94em}
+.explanation{color:var(--text);line-height:1.4;font-size:.94em;text-wrap:pretty}
+.explanation p{margin-top:4px}
+.example.roadtrack .scene{padding:0 0 7cqw;gap:0}
+.landscape{position:relative;aspect-ratio:1.92;background:#ec886b url('/portfolio/black-sea.svg') 52% center/cover no-repeat}
+.sign{position:absolute;left:7%;top:12%;background:#143e74;box-shadow:0 0 0 .4cqw #13365a,inset 0 0 0 .5cqw white;border-radius:1cqw;padding:1.8cqw 3.4cqw;font-size:4.1cqw;font-weight:660;line-height:1.16;letter-spacing:-.03em}
+.sign small{display:block;margin-top:1cqw;font-size:.82em}
+.landscape .car{position:absolute;width:57%;left:29%;top:61%}
+.landscape .returning{transform:scaleX(-1);left:15%}
+.endpoints{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5cqw 6cqw 3.5cqw;font-size:clamp(13px,3.8cqw,18px)}
+.endpoints b{font:500 .85em var(--mono);color:var(--dim)}
+.milestone{position:relative;height:4px;margin:0 6cqw;background:linear-gradient(to right,#ffac79 var(--position),#465567 var(--position))}
+.milestone::after{content:'';position:absolute;left:var(--position);top:50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#ffac79;box-shadow:0 0 0 3px #1a2635}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.85em}
+.board span{font-weight:560;color:var(--text)}
+.board>div{border-radius:5px;padding:clamp(11px,3.4cqw,17px)}
+.destination{display:grid;place-items:center;font-size:1.6em;border:1px dashed var(--line);color:var(--blue)}
+.ticket{background:#284c61;box-shadow:inset 3px 0 #70dacc;font-weight:570;line-height:1.3}
+.ticket small,.habit span,.message small{display:block;font:500 .82em/1.45 var(--mono);color:#bad2e6}
+.ticket small{margin-bottom:10px}
+.habit,.order{display:grid;gap:5cqw;padding:5cqw;background:#203245;border-radius:6px}
+.habit>div,.order div{display:flex;justify-content:space-between;align-items:center;gap:1.4cqw}
+.habit .week>div{flex:1;text-align:center;font-size:.77em;color:var(--text)}
+.habit .week b{display:grid;place-items:center;aspect-ratio:1;margin-top:6px;color:#192a36;background:#9dd7b3;font-size:1.26em;border-radius:3px}
+.habit .week b:empty{background:#354b60}
+.habit b{font-size:.86em}
+.flashcard{display:grid;gap:1cqw;text-align:center;padding:6cqw 4cqw;border-radius:6px;color:#263245;background:#e8e3d9 linear-gradient(174deg,#f7f4ea,#e3ded4)}
+.flashcard small{color:#465974}
+.flashcard strong{font-size:clamp(30px,9cqw,46px);line-height:1.25;letter-spacing:-.035em}
+.flashcard span{font-size:.93em}
+.example.worttrack .scenarios{grid-template-columns:repeat(2,minmax(0,1fr))}
+.example.worttrack label:nth-of-type(n+3){grid-row:3}
+.example.worttrack label{font-size:clamp(15px,4cqw,18px)}
+.worttrack .scene:nth-of-type(1) code,.worttrack .scene:nth-of-type(2) code,.order div:first-of-type code,.fraggram .scene:nth-of-type(2) code{color:#bde58b}
+.worttrack .scene:nth-of-type(3) code,.order div:last-child code{color:#f9c381}
+.worttrack .scene:last-of-type code,.fraggram .scene:last-of-type .order div:last-child code{color:#ff9b88}
+.message{display:grid;justify-self:start;width:fit-content;max-width:100%;min-width:73%;border-radius:14px 14px 14px 1px;padding:4cqw 6cqw;background:#234667;gap:5px}
+.message em{color:#82d2ff;font-style:normal}
+.order b{font-size:1.26em}
+.order b span{color:#ffce4b}
+.order div{font-size:.92em;border-top:1px solid var(--line);padding-top:3cqw}
+@container(max-width:340px){.scenarios label{font-size:12px}.ticket small{font-size:10px}.endpoints{gap:5px}.habit span{font-size:11px}}

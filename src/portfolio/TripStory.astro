@@ -3,6 +3,10 @@ import type { Locale } from '../steam/copy';
 import Chapters from './Chapters.astro';
 import ScreenshotGallery from './ScreenshotGallery.astro';
 import MetalFrames from './MetalFrames.astro';
+import routeRu from './screenshots/triptrack-route-ru.webp';
+import routeEn from './screenshots/triptrack-route-en.webp';
+import atlasRu from './screenshots/triptrack-atlas-ru.webp';
+import atlasEn from './screenshots/triptrack-atlas-en.webp';
 import '../styles/field-notes.css';
 
 interface Props { lang: Locale }
@@ -38,9 +42,9 @@ const metal = map + 'FogMetal/';
 </section>
 <figure class="atlas-views">
   <div>
-    <ScreenshotGallery {lang} shots={[
-      { src: '/portfolio/route.jpg', width: 458, height: 996, alt: ru ? 'Поездка из Павлодара в Омск' : 'A drive from Pavlodar to Omsk' },
-      { src: '/portfolio/atlas.jpg', width: 458, height: 996, alt: ru ? 'Атлас с открытыми дорогами' : 'The Atlas showing uncovered roads' },
+    <ScreenshotGallery {lang} previewWidth={660} shots={[
+      { image: ru ? routeRu : routeEn, alt: ru ? 'Поездка из Павлодара в Омск' : 'A drive from Pavlodar to Omsk' },
+      { image: ru ? atlasRu : atlasEn, alt: ru ? 'Атлас с открытыми дорогами' : 'The Atlas showing uncovered roads' },
     ]} />
     <div class="comparison">
       <p>{ru ? 'Одна поездка' : 'One drive'}</p>

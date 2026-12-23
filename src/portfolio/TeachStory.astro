@@ -3,6 +3,8 @@ import type { Locale } from '../steam/copy';
 import BalanceHistory from './BalanceHistory.astro';
 import Chapters from './Chapters.astro';
 import ScreenshotGallery from './ScreenshotGallery.astro';
+import schedule from './screenshots/teachtrack-schedule.webp';
+import students from './screenshots/teachtrack-students.webp';
 import '../styles/field-notes.css';
 
 interface Props { lang: Locale }
@@ -37,9 +39,9 @@ const cases = [
   </div>
 </section>
 <figure class="screens">
-  <ScreenshotGallery {lang} shots={[
-    { src: '/posts/252/0.jpg', width: 800, height: 481, alt: ru ? 'Первый макет расписания на неделю' : 'The first weekly timetable design' },
-    { src: '/posts/252/1.jpg', width: 800, height: 494, alt: ru ? 'Мои ученики. Колонка оплаты между предметом и ближайшим занятием' : 'Payment status between the subject and the next lesson' },
+  <ScreenshotGallery {lang} previewWidth={1376} shots={[
+    { image: schedule, alt: ru ? 'Первый макет расписания на неделю' : 'The first weekly timetable design' },
+    { image: students, alt: ru ? 'Мои ученики. Колонка оплаты между предметом и ближайшим занятием' : 'Payment status between the subject and the next lesson' },
   ]} />
   <figcaption><a href={prototype}>{ru ? '16 апреля 2026. Первый день разработки TeachTrack.' : 'April 16, 2026. Day one of TeachTrack.'}</a> {ru ? 'Оба макета можно увеличить.' : 'Open either design to zoom in.'}</figcaption>
 </figure>

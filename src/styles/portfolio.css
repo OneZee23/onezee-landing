@@ -66,6 +66,9 @@ h3{font-size:clamp(23px,2.3vw,30px);font-weight:690;letter-spacing:-.04em}
 .desk a{position:absolute;display:grid;place-items:center}
 .desk .map{left:32%;width:40%;top:0;height:29%}
 .desk .drive{left:36%;top:31%;width:39%;height:30%}
+.desk .notebook{left:9%;bottom:5%;width:18%;height:15%;min-height:44px;justify-content:center}
+.desk .notebook>svg{right:32%;bottom:30%}
+.desk .notebook span{pointer-events:none}
 .desk span{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:2px;background:#101d2ceb;color:#fff;font:600 clamp(12px,1.1vw,15px) var(--mono);opacity:0;transform:translateY(4px);transition:transform .16s,opacity .16s}
 .desk svg{width:13px;color:var(--blue)}
 .desk a>svg{position:absolute;right:7%;bottom:10%;width:clamp(11px,1vw,15px);height:auto;color:#fffadc;filter:drop-shadow(0 1px 3px #182435);transition:opacity .16s}

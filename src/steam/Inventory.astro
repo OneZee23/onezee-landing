@@ -39,7 +39,7 @@ const list = items(lang);
     </div>
     <div class="info" aria-live="polite">
       {list.map((it, i) => (
-        <div class="card" hidden={i !== 0}>
+        <div class:list={['card', { active: i === 0 }]}>
           <div class="item">
             <img src={it.img} alt="" width="62" height="62" loading="lazy" />
             <div>
@@ -62,7 +62,11 @@ const list = items(lang);
       <div data-empty hidden><p></p><p>{t.hint}</p></div>
     </div>
     <noscript>
-      <style>.inventory .collection { display: none; } .inventory .card[hidden] { display: block !important; margin-top: 2rem; }</style>
+      <style>
+        .inventory, .inventory .info { display: block; }
+        .inventory .collection { display: none; }
+        .inventory .card:not(.active) { visibility: visible; margin-top: 2rem; }
+      </style>
     </noscript>
   </div>
 </section>
@@ -79,7 +83,7 @@ const list = items(lang);
       const active = slot === item;
       slot.setAttribute('aria-selected', String(active));
       slot.tabIndex = active ? 0 : -1;
-      cards[i].hidden = !active;
+      cards[i].classList.toggle('active', active);
     });
     empty.hidden = !!item;
   };
@@ -139,7 +143,9 @@ const list = items(lang);
   .grid button[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--rar);background:#3b4a61}
   .grid button:disabled{opacity:.28;cursor:default}
   .grid img{width:59%;aspect-ratio:1;object-fit:contain;border-radius:22%}
-  .info{min-height:470px;overflow-wrap:anywhere}
+  .info{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;overflow-wrap:anywhere}
+  .info>*{grid-area:1/1}
+  .card:not(.active){visibility:hidden}
   .item{gap:16px;margin-bottom:20px}
   .item img{border-radius:22%;width:56px;aspect-ratio:1}
   .item h3{font-size:24px;margin-bottom:4px}
@@ -157,7 +163,6 @@ const list = items(lang);
   @media(max-width:860px){
     .inventory{grid-template-columns:1fr}
     .grid{grid-template-columns:repeat(8,minmax(0,1fr))}
-    .info{min-height:340px}
     .tools{margin-bottom:16px}
   }
   @media(max-width:630px){

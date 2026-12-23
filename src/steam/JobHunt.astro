@@ -1,7 +1,5 @@
 ---
 // /ru/job-hunt and /en/job-hunt: the job search as a Community Market item page.
-// The listing is the same as on the homepage; below it come the parts that
-// only the full stats page carries: sources, the visa facts and the method.
 import type { Locale } from './copy';
 import { jobHunt } from '../content/job-hunt';
 import { COPY, LOCALE } from './copy';
@@ -31,7 +29,7 @@ const { visa, method } = jobHunt;
 
 <div class="bgband bgband--short">
   <main class="w">
-    <p class="crumbs crumbs--top"><a href={`${home}#market`}>{t.crumbs[0]}</a><i aria-hidden="true">›</i><span>{t.crumbs[1]}</span><i aria-hidden="true">›</i><span class="cur">Senior Backend / Product Engineer</span></p>
+    <p class="crumbs crumbs--top"><a href={home}>{COPY[lang].nav.profile}</a><i aria-hidden="true">›</i><span>{t.crumbs[1]}</span><i aria-hidden="true">›</i><span class="cur">Senior Backend / Product Engineer</span></p>
     <h1 class="sr">{p.title}</h1>
     <p class="thesis">{p.thesis} <span class="small">{p.updated(date(jobHunt.meta.updated))}</span></p>
     <Market lang={lang} />

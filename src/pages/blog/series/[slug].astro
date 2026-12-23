@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import SteamLayout from '../../../layouts/SteamLayout.astro';
+import '../../../styles/blog.css';
+import PortfolioLayout from '../../../layouts/PortfolioLayout.astro';
 import PostRow from '../../../steam/PostRow.astro';
 import { ruPlural } from '../../../steam/copy';
 import { seriesIcon, seriesSlug } from '../../../consts';
@@ -29,27 +30,25 @@ const total = posts.find((p) => p.data.total != null)?.data.total;
 const icon = seriesIcon(series);
 ---
 
-<SteamLayout
+<PortfolioLayout
   lang="ru"
   section="blog"
   title={`${series}, дневник проекта. Никита Шевелев`}
   description={`Все посты про ${series}: как проект строился с первого дня.`}
 >
-  <div class="bgband bgband--short">
-    <main class="w blog">
-      <p class="crumbs crumbs--top"><a href="/blog">Блог</a><i aria-hidden="true">›</i><span class="cur">{series}</span></p>
-      <div class="hub-head">
-        <img src={icon ?? '/icons/onezee.png'} alt="" width="64" height="64" />
-        <div>
-          <h1>{series}</h1>
-          <p class="small">
-            {posts.length} {ruPlural(posts.length, 'пост', 'поста', 'постов')}{total ? `, ${total}-дневный спринт` : ''}. От первого дня к последнему.
-          </p>
-        </div>
+  <div class="journal">
+    <p class="crumbs crumbs--top"><a href="/blog">Блог</a><i aria-hidden="true">›</i><span class="cur">{series}</span></p>
+    <div class="hub-head">
+      <img src={icon ?? '/icons/onezee.png'} alt="" width="64" height="64" />
+      <div>
+        <h1>{series}</h1>
+        <p class="small">
+          {posts.length} {ruPlural(posts.length, 'пост', 'поста', 'постов')}{total ? `, ${total}-дневный спринт` : ''}. От первого дня к последнему.
+        </p>
       </div>
-      <ul class="panel newslist" role="list">
-        {posts.map((p) => <PostRow post={p} />)}
-      </ul>
-    </main>
+    </div>
+    <ul class="panel newslist" role="list">
+      {posts.map((p) => <PostRow post={p} />)}
+    </ul>
   </div>
-</SteamLayout>
+</PortfolioLayout>

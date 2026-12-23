@@ -1,9 +1,10 @@
 ---
-// Blog index as a Steam news hub: latest posts, then one collapsible group per
+// Blog index: latest posts, then one collapsible group per
 // project (series), ordered by recent activity. Posts come from the Telegram
 // channel (#site) via scripts/ingest-telegram.mjs.
 import { getCollection } from 'astro:content';
-import SteamLayout from '../../layouts/SteamLayout.astro';
+import '../../styles/blog.css';
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import PostRow from '../../steam/PostRow.astro';
 import { ruPlural } from '../../steam/copy';
 import { externalWriting, mentions } from '../../data';
@@ -12,6 +13,16 @@ import { TELEGRAM_CHANNEL_URL, seriesSlug, seriesIcon } from '../../consts';
 const all = (await getCollection('posts', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+
+const picks = [
+  [272, 'TeachTrack', 'Почему Telegram-бот получал сообщения, но не мог ответить'],
+  [202, 'TripTrack', 'Зачем я убрал живые карты из ленты поездок'],
+  [274, 'TeachTrack', 'Что нашёл первый репетитор за полчаса'],
+] as const;
+const selected = picks.flatMap(([id, project, title]) => {
+  const post = all.find(({ data }) => data.telegramId === id);
+  return post ? [{ url: `/blog/${post.id}`, project, title }] : [];
+});
 
 type Post = (typeof all)[number];
 const bySeries = new Map<string, Post[]>();
@@ -37,64 +48,73 @@ if (notes?.length) groups.push({ title: 'Заметки', slug: null, icon: null
 const count = (n: number) => `${n} ${ruPlural(n, 'пост', 'поста', 'постов')}`;
 ---
 
-<SteamLayout
+<PortfolioLayout
   lang="ru"
   section="blog"
   title="Блог. Никита Шевелев"
   description="Заметки о бэкенде, web3 и инди-разработке из моего Telegram-канала."
 >
-  <div class="bgband bgband--short">
-    <main class="w blog">
-      <div class="hub-head">
-        <img src="/icons/onezee.png" alt="" width="64" height="64" />
-        <div>
-          <h1>Блог</h1>
-          <p class="small">
-            Заметки о бэкенде, web3 и инди-разработке. Посты с меткой #site из моего
-            <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noreferrer noopener">Telegram-канала</a> попадают сюда сами.
-          </p>
-        </div>
+  <div class="journal">
+    <div class="hub-head">
+      <img src="/portfolio/desk.webp" alt="" width="150" height="100" />
+      <div>
+        <h1>Дневник разработки</h1>
+        <p class="small">
+          Пишу о работе и своих проектах. Посты с меткой #site из моего
+          <a href={TELEGRAM_CHANNEL_URL} target="_blank" rel="noreferrer noopener">Telegram-канала</a> попадают сюда сами.
+        </p>
       </div>
+    </div>
 
-      {all.length > 0 && (
-        <section>
-          <div class="sh"><h2>Свежее</h2><span>{count(all.length)} всего</span></div>
-          <ul class="panel newslist" role="list">
-            {all.slice(0, 6).map((p) => <PostRow post={p} showSeries />)}
-          </ul>
-        </section>
-      )}
-
+    {selected.length > 0 && (
       <section>
-        <div class="sh"><h2>По проектам</h2></div>
-        <div class="hubs">
-          {groups.map((g) => (
-            <details class="panel hub">
-              <summary>
-                <img src={g.icon ?? '/icons/onezee.png'} alt="" width="32" height="32" loading="lazy" />
-                <span class="hub-name">{g.title}</span>
-                <span class="small">{count(g.posts.length)}</span>
-              </summary>
-              <ul class="newslist" role="list">
-                {(g.slug ? g.posts.slice(0, 5) : g.posts).map((p) => <PostRow post={p} />)}
-              </ul>
-              {g.slug && <a class="hub-all" href={`/blog/series/${g.slug}`}>Все посты {g.title} по порядку →</a>}
-            </details>
+        <div class="sh"><h2>С чего начать</h2></div>
+        <ul class="picks">
+          {selected.map(({ url, project, title }) => (
+            <li><a href={url}><span>{project}</span>{title}<span>→</span></a></li>
           ))}
+        </ul>
+      </section>
+    )}
+
+    <section>
+      <div class="sh"><h2>По проектам</h2></div>
+      <div class="hubs">
+        {groups.map((g) => (
+          <details class="panel hub">
+            <summary>
+              <img src={g.icon ?? '/icons/onezee.png'} alt="" width="32" height="32" loading="lazy" />
+              <span class="hub-name">{g.title}</span>
+              <span class="small">{count(g.posts.length)}</span>
+            </summary>
+            <ul class="newslist" role="list">
+              {(g.slug ? g.posts.slice(0, 5) : g.posts).map((p) => <PostRow post={p} />)}
+            </ul>
+            {g.slug && <a class="hub-all" href={`/blog/series/${g.slug}`}>Все посты {g.title} по порядку →</a>}
+          </details>
+        ))}
+      </div>
+    </section>
+
+    {all.length > 0 && (
+      <section>
+        <div class="sh"><h2>Свежее</h2><span>{count(all.length)} всего</span></div>
+        <ul class="panel newslist" role="list">
+          {all.slice(0, 6).map((p) => <PostRow post={p} showSeries />)}
+        </ul>
+      </section>
+    )}
+
+    {(externalWriting.length > 0 || mentions.length > 0) && (
+      <section>
+        <div class="sh"><h2>Где ещё пишу</h2></div>
+        <div class="panel book book--wide">
+          <ul class="facts">
+            {externalWriting.map((w) => <li><a href={w.url} target="_blank" rel="noreferrer noopener">{w.label}</a></li>)}
+            {mentions.map((m) => <li>{m.outlet}: <a href={m.url} target="_blank" rel="noreferrer noopener">{m.label}</a></li>)}
+          </ul>
         </div>
       </section>
-
-      {(externalWriting.length > 0 || mentions.length > 0) && (
-        <section>
-          <div class="sh"><h2>Где ещё пишу</h2></div>
-          <div class="panel book book--wide">
-            <ul class="facts">
-              {externalWriting.map((w) => <li><a href={w.url} target="_blank" rel="noreferrer noopener">{w.label}</a></li>)}
-              {mentions.map((m) => <li>{m.outlet}: <a href={m.url} target="_blank" rel="noreferrer noopener">{m.label}</a></li>)}
-            </ul>
-          </div>
-        </section>
-      )}
-    </main>
+    )}
   </div>
-</SteamLayout>
+</PortfolioLayout>

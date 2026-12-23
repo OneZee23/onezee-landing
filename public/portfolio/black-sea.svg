@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1248" height="240" viewBox="0 0 416 80" shape-rendering="crispEdges" role="img" aria-labelledby="title">
+  <title id="title">The Black Sea at sunset</title>
+  <defs>
+    <linearGradient id="twilight" x2="0" y2="1">
+      <stop stop-color="#4a467c"/>
+      <stop offset=".33" stop-color="#996698"/>
+      <stop offset=".64" stop-color="#e9878c"/>
+      <stop offset="1" stop-color="#ffc077"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#dc8e98"/>
+      <stop offset=".55" stop-color="#896d98"/>
+      <stop offset="1" stop-color="#444673"/>
+    </linearGradient>
+    <path id="pine" d="M0 0h1v3h1v3h1v2h1v1H3v2h1v1h1v2H3v1h1v2h2v2h1v1H4v1h1v2h2v1h1v2H2v4h-3v-4h-6v-2h1v-1h2v-2h1v-1h-3v-1h1v-2h2v-2h1v-1h-2v-2h1v-1h1V9h-1V8h1V6h1V3h1z"/>
+    <pattern id="rail" patternUnits="userSpaceOnUse" width="24" height="9">
+      <path fill="#252442" d="M5 0h2v9H5z"/>
+      <path fill="#ae7278" d="M7 0h1v9H7z"/>
+    </pattern>
+  </defs>
+
+  <!-- Dusk over the bay. -->
+  <path fill="url(#twilight)" d="M0 0h416v42H0z"/>
+  <path fill="#ffdfb0" d="M23 6h1v1h-1zM72 11h1v1h-1zM108 5h1v1h-1zM136 15h1v1h-1zM169 6h1v1h-1zM195 10h1v1h-1zM234 4h1v1h-1zM303 7h1v1h-1zM329 13h1v1h-1zM394 5h1v1h-1zM126 8h3v1h-3zm1-1h1v3h-1z"/>
+  <path fill="#805986" d="M0 13h14v-2h14V9h6V7h12v2h5v2h10v2h8v1h7v2H0zM338 11h18V9h7V7h12v2h7v2h9v1h25v3h-78z"/>
+  <path fill="#e88791" d="M0 15h56v-1h13v1h9v1H0zm80 0h13v1H80zm272-1h48v1h-48zm-19 2h41v1h-41z"/>
+  <path fill="#f99a90" d="M75 22h17v-2h6v-1h9v1h7v2h12v1H75zm83-2h21v-1h7v-2h10v1h6v2h9v1h-53zm60-5h18v1h-18zm57 4h8v-1h8v1h5v1h-21z"/>
+  <path fill="#ffbb91" d="M143 26h28v-1h8v-1h11v2h12v1h-59zm58-4h16v1h-16zm98 6h19v-2h20v1h9v2h-48zm-64 4h22v1h-22z"/>
+  <path fill="#fff0ae" d="M272 21h8v1h3v2h2v2h2v3h1v8h-1v3h-2v2h-18v-2h-2v-3h-1v-8h1v-3h2v-2h2v-2h3z"/>
+  <path fill="#ffb47d" d="M257 33h16v1h-16zm25 3h22v1h-22zm-21 3h32v1h-32z"/>
+  <path fill="#64517e" d="M0 21h38v-1h14v1h7v2h8v2h10v2h13v2h18v-2h9v-2h8v-2h11v2h9v2h4v2h8v1h8v2h18v2h13v1h14v2h9v2h6v1h12v2H0zM303 42v-2h9v-1h6v-2h9v-2h13v-2h7v-2h7v-2h11v-2h9v-2h9v-1h10v2h23v16z"/>
+  <path fill="#9e6685" d="M163 36h13v-2h9v-2h10v-2h9v2h6v1h8v2h8v2h9v1h9v2h11v2h-92zM293 42v-1h15v-2h6v-1h11v-2h7v-2h13v1h7v2h5v5z"/>
+  <path fill="url(#sea)" d="M0 42h416v17H0z"/>
+  <path fill="#ffbd89" d="M251 42h53v1h-53zm9 2h33v1h-33zm-8 2h29v1h-29zm34 0h11v1h-11zm-24 2h33v1h-33zm-4 2h17v1h-17zm12 2h15v1h-15zm-5 2h24v1h-24z"/>
+  <path fill="#fff1ad" d="M264 42h24v1h-24zm4 2h16v1h-16zm3 2h10v1h-10zm-2 2h18v1h-18zm9 2h4v1h-4zm-5 2h6v1h-6z"/>
+  <path fill="#f3a28a" d="M209 45h12v1h-12zm24 0h11v1h-11zm8 5h10v1h-10zm7 3h9v1h-9zm46-1h17v1h-17zm10-6h17v1h-17zm-78 2h8v1h-8zm92 0h10v1h-10z"/>
+
+  <!-- Headlands, with the first lights on the coast. -->
+  <path fill="#4c4875" d="M0 20h18v-2h14v2h9v2h7v2h12v2h5v2h7v1h11v2h22v-2h10v1h13v2h11v2h8v2h14v2h8v1h11v2h11v2h12v1h9v2H0zM316 45v-1h8v-2h9v-2h11v-2h7v-2h8v-2h7v-2h17v-3h8v-3h12v-1h13v20z"/>
+  <path fill="#32345c" d="M0 17h8v2h9v3h11v3h12v3h8v3h13v2h16v2h9v2h8v2h20v-1h14v-2h9v2h9v2h12v2h8v2h11v2h13v2h9v1h10v2H0zM328 50v-2h8v-2h10v-2h6v-2h6v-1h5v-3h8v-1h8v-3h4v-2h9v-2h13v-5h11v25z"/>
+  <path fill="#ffcc8c" d="M151 40h2v1h-2zm5 1h1v1h-1zm9 1h2v1h-2zm4 1h2v1h-2zm7 0h1v1h-1zm4 1h2v1h-2zm9 1h2v1h-2zm5 0h1v1h-1zm145-3h2v1h-2zm7-1h1v1h-1zm6-1h2v1h-2zm9-2h2v1h-2z"/>
+  <g fill="#252745">
+    <use xlink:href="#pine" transform="translate(13 7) scale(1.8)"/>
+    <use xlink:href="#pine" transform="translate(36 17) scale(1.4)"/>
+    <use xlink:href="#pine" transform="translate(51 26) scale(1.1)"/>
+    <use xlink:href="#pine" x="64" y="28"/>
+    <use xlink:href="#pine" transform="translate(72 35) scale(.8)"/>
+    <use xlink:href="#pine" transform="translate(85 39) scale(.7)"/>
+    <use xlink:href="#pine" transform="translate(102 39) scale(.65)"/>
+    <use xlink:href="#pine" transform="translate(112 44) scale(.5)"/>
+    <use xlink:href="#pine" transform="translate(365 34) scale(.85)"/>
+    <use xlink:href="#pine" transform="translate(376 30)"/>
+    <use xlink:href="#pine" transform="translate(399 16) scale(1.6)"/>
+    <path d="M0 35h47v5h14v3h12v2h7v2h10v1h9v2h11v1h12v2h8v2h7v5H0zM319 60v-5h12v-2h9v-1h10v-2h8v-4h10v-3h21v-4h27v21z"/>
+  </g>
+  <g fill="#161b35">
+    <use xlink:href="#pine" transform="translate(3 -8) scale(2.6)"/>
+    <use xlink:href="#pine" transform="translate(26 18) scale(1.7)"/>
+    <use xlink:href="#pine" transform="translate(46 32) scale(1.2)"/>
+    <use xlink:href="#pine" transform="translate(58 39) scale(.9)"/>
+    <use xlink:href="#pine" transform="translate(383 24) scale(1.5)"/>
+    <use xlink:href="#pine" transform="translate(410 0) scale(2.3)"/>
+    <path d="M0 42h38v5h15v3h10v2h11v2h6v1h8v2h8v3H0zM349 60v-4h8v-2h9v-3h7v-2h7v-4h16v-6h20v21z"/>
+  </g>
+
+  <!-- Guardrail and road. -->
+  <path fill="url(#rail)" d="M0 54h416v6H0z"/>
+  <path fill="#29223c" d="M0 53h416v3H0z"/>
+  <path fill="#bc8686" d="M0 53h416v1H0z"/>
+  <path fill="#ffd59a" d="M188 53h143v1H188z"/>
+  <path fill="#292841" d="M0 59h416v21H0z"/>
+  <path fill="#77627e" d="M0 60h416v1H0z"/>
+  <path fill="#aa8590" d="M0 71h23v1H0zm52 0h35v1H52zm64 0h35v1h-35zm64 0h35v1h-35zm64 0h35v1h-35zm64 0h35v1h-35zm64 0h35v1h-35z"/>
+  <path fill="#171a31" d="M0 76h416v4H0z"/>
+  <path fill="#645473" d="M0 75h68v1H0zm75 0h215v1H75zm231 0h110v1H306z"/>
+  <path fill="#171a31" d="M0 75h15v-1h14v1h10v1h66v-1h34v1h169v-1h16v-1h8v1h9v1h40v-1h15v-1h20v6H0z"/>
+</svg>

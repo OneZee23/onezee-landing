@@ -1,0 +1,9 @@
+---
+import CaseStudy from '../../../portfolio/CaseStudy.astro';
+import { projects } from '../../../portfolio/work';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { project } }));
+}
+---
+<CaseStudy lang="ru" project={Astro.params.project} />

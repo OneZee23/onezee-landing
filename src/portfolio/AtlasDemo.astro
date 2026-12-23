@@ -1,0 +1,90 @@
+---
+import type { Locale } from '../steam/copy';
+interface Props { lang: Locale }
+const ru = Astro.props.lang === 'ru';
+const paths = [
+  'M22 177H83V136H142L170 108H230L259 79H309L348 118H376',
+  'M83 177L129 223H191L223 191H299V152L339 112',
+  'M142 136V71L173 40H218L238 20H325L371 66H406',
+];
+const labels = ru ? ['Апрель', 'Июнь', 'Август'] : ['April', 'June', 'August'];
+---
+<figure class="atlas">
+  <div class="demo">
+    <svg viewBox="0 0 428 263" role="img" aria-label={ru ? 'Схема трёх поездок. Каждая стирает туман вдоль своего маршрута.' : 'Three sample drives. Each clears the fog along its route.'}>
+      <defs>
+        <pattern id="blocks" width="42" height="35" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+          <rect width="42" height="35" fill="#f8efdb" />
+          <path fill="#e9dec4" d="M2 3h18v23H2zM23 3h17v15H23zM23 20h17v8H23zM2 28h18v4H2z"/>
+        </pattern>
+        <pattern id="pixels" width="13" height="13" patternUnits="userSpaceOnUse">
+          <rect width="13" height="13" fill="#233259" /><rect x="1" y="1" width="1" height="1" fill="#566792" />
+        </pattern>
+        <mask id="fog">
+          <rect width="428" height="263" fill="white" />
+          {paths.map((d) => <path class="carve" d={d} fill="none" stroke="black" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/>)}
+        </mask>
+      </defs>
+      <rect width="428" height="263" fill="url(#blocks)"/>
+      <path fill="#b3d8a0" d="M1 113L77 93l16 26-62 34zM226 8l30-9 21 49-41 12zM205 125l57-21 16 40-57 18zM331 222l27-27 44 42-27 25z"/>
+      <path d="M0 33Q110 23 165 128T318 221T428 180" stroke-width="21" stroke="#81c2dd" fill="none"/>
+      {paths.map((d) => <path {d} fill="none" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />)}
+      {paths.map((d) => <path class="track" {d} fill="none" stroke="#e46031" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" />)}
+      <rect width="428" height="263" fill="url(#pixels)" opacity=".97" mask="url(#fog)"/>
+      <g id="car" transform="translate(406 66)" stroke="#192038" stroke-width="2">
+        <path fill="#fe9027" d="M-9 -7h5v-4h9v4h4V7H5v4h-9V7h-5z" transform="rotate(90)"/>
+        <path d="M-3 -5h6v10h-6z" fill="#364872"/>
+        <path d="M8 -5v3m0 4v3" stroke="#fff8b8"/>
+      </g>
+    </svg>
+    <div class="controls" hidden>
+      <input type="range" min="100" max="300" value="300" aria-label={ru ? 'Хронология поездок' : 'Trip timeline'} />
+      <div>{labels.map((label, i) => <button type="button" aria-pressed={i === 2 ? 'true' : 'false'}>{label}</button>)}</div>
+    </div>
+  </div>
+  <figcaption>{ru ? 'Вернитесь в апрель и посмотрите, какие дороги исчезнут. Для примера я придумал три маршрута.' : 'Go back to April and see which roads disappear. I made up these three routes for the demo.'}</figcaption>
+</figure>
+<script>
+  const atlas = document.querySelector<HTMLElement>('.atlas')!;
+  const tracks = [...atlas.querySelectorAll<SVGPathElement>('.track')];
+  const mask = atlas.querySelectorAll<SVGPathElement>('.carve');
+  const car = atlas.querySelector<SVGGElement>('#car')!;
+  const slider = atlas.querySelector('input')!;
+  const months = [...atlas.querySelectorAll('button')];
+  const lengths = tracks.map((track) => track.getTotalLength());
+  const draw = (progress: number) => {
+    const active = Math.max(0, Math.ceil(progress / 100) - 1);
+    tracks.forEach((track, i) => {
+      const amount = Math.min(100, Math.max(0, progress - i * 100));
+      for (const path of [track, mask[i]]) {
+        path.setAttribute('stroke-dashoffset', String(100 - amount));
+        path.setAttribute('opacity', amount > 0 ? '1' : '0');
+      }
+      months[i].setAttribute('aria-pressed', String(i === active));
+    });
+    const distance = (progress / 100 - active) * lengths[active];
+    const path = tracks[active];
+    const { x, y } = path.getPointAtLength(distance);
+    const from = path.getPointAtLength(Math.max(0, distance - 1));
+    const angle = Math.atan2(y - from.y, x - from.x) * 180 / Math.PI;
+    car.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
+    slider.setAttribute('aria-valuetext', `${months[active].textContent}, ${progress - active * 100}%`);
+  };
+  atlas.querySelector<HTMLElement>('.controls')!.hidden = false;
+  slider.addEventListener('input', () => draw(slider.valueAsNumber));
+  months.forEach((button, i) => button.addEventListener('click', () => {
+    slider.valueAsNumber = (i + 1) * 100;
+    draw(slider.valueAsNumber);
+  }));
+  draw(slider.valueAsNumber);
+</script>
+<style>
+  .demo{background:#243359;border-radius:8px;overflow:hidden}
+  svg{display:block;width:100%}
+  .controls{padding:6px 24px 15px}
+  input{display:block;width:100%;margin:0;height:34px;accent-color:#ffa656;cursor:pointer}
+  .controls div{display:flex;justify-content:space-between}
+  button{font-size:16px;min-height:44px;color:#d2defb;border:0;background:transparent;padding:0;font-weight:560}
+  button[aria-pressed=true],button:hover{color:#ffb777}
+  button:focus-visible,input:focus-visible{outline-color:white}
+</style>

@@ -1,0 +1,94 @@
+---
+import type { Locale } from '../steam/copy';
+interface Props { lang: Locale }
+const ru = Astro.props.lang === 'ru';
+const fields = [
+  { label: ru ? 'Купили уроков' : 'Lessons bought', value: 7, min: 1, max: 12 },
+  { label: ru ? 'Провели' : 'Lessons taught', value: 3, min: 0, max: 12 },
+  { label: ru ? 'Купили ещё' : 'New purchase', value: 8, min: 1, max: 12 },
+];
+---
+<figure class="balance">
+  <div class="desk-pad">
+    <div class="slip">
+      <div class="legend">
+        <strong>{ru ? 'Абонемент' : 'Lesson pack'}</strong>
+        <button class="reset" type="button" hidden>{ru ? 'Сбросить' : 'Reset'}</button>
+      </div>
+      {fields.map(({label, min, max, value}) => (
+        <div class="entry">
+          <span>{label}</span>
+          <div>
+            <button type="button" aria-label={`${ru ? 'Уменьшить' : 'Decrease'} · ${label}`} hidden>−</button>
+            <b data-min={min} data-max={max} data-start={value}>{value}</b>
+            <button type="button" aria-label={`${ru ? 'Увеличить' : 'Increase'} · ${label}`} hidden>+</button>
+          </div>
+        </div>
+      ))}
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <div>{ru ? 'Раньше' : 'Before'}<b>8</b></div>
+        <span>→</span>
+        <div>{ru ? 'Теперь' : 'Now'}<b>12</b></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>{ru ? 'Пример из теста. Меняйте числа и сравнивайте остаток в уроках. Минус означает долг.' : 'An example from my tests. Change the numbers to compare balances in lessons. A negative number means lessons are owed.'}</figcaption>
+</figure>
+<script>
+  const receipt = document.querySelector<HTMLElement>('.balance')!;
+  const rows = [...receipt.querySelectorAll('.entry')];
+  const values = rows.map((row) => row.querySelector('b')!);
+  const reset = receipt.querySelector<HTMLButtonElement>('.reset')!;
+  const [before, after] = receipt.querySelectorAll('.results b');
+  const calculate = () => {
+    const [paid, used, more] = values.map((v) => Number(v.textContent));
+    const carry = paid - used;
+    before.textContent = String(more + Math.min(0, carry));
+    after.textContent = String(more + carry);
+    rows.forEach((row, index) => {
+      const number = values[index];
+      const [minus, plus] = row.querySelectorAll('button');
+      minus.disabled = Number(number.textContent) <= Number(number.dataset.min);
+      plus.disabled = Number(number.textContent) >= Number(number.dataset.max);
+    });
+  };
+  rows.forEach((row, index) => {
+    row.querySelectorAll('button').forEach((button, side) => {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const current = values[index];
+        current.textContent = String(Number(current.textContent) + (side ? 1 : -1));
+        calculate();
+      });
+    });
+  });
+  reset.hidden = false;
+  reset.addEventListener('click', () => {
+    values.forEach((v) => { v.textContent = v.dataset.start!; });
+    calculate();
+  });
+  calculate();
+</script>
+
+<style>
+  .desk-pad{display:grid;place-items:center;background:#b5ceff;background-image:linear-gradient(90deg,#97b8fb 1px,transparent 1px),linear-gradient(#97b8fb 1px,transparent 1px);background-size:22px 22px;padding:clamp(22px,3.3vw,46px);border-radius:8px}
+  .slip{background:white;padding:20px 28px 26px;border-radius:12px;box-shadow:0 12px 25px #254b8726;width:100%;max-width:415px;font-size:17px;font-variant-numeric:tabular-nums}
+  .legend,.entry,.entry div,.results{display:flex;align-items:center;justify-content:space-between}
+  .legend{margin-bottom:12px}
+  .legend strong{font-size:22px;letter-spacing:-.04em}
+  button{color:var(--blue);font-weight:600;min-height:44px;border:0;background:transparent}
+  button:disabled{color:#8d95aa;cursor:default}
+  button:not(:disabled):hover{background:#e3ebff}
+  .reset{font-size:14px;border-radius:6px}
+  .entry{padding:7px 0;gap:5px;border-top:1px solid #e9ecf1}
+  .entry div{background:#f3f6fc;border-radius:8px;text-align:center}
+  .entry b{width:34px;font-weight:650}
+  .entry button{width:44px;font-size:21px;border-radius:8px}
+  .results{color:#555c71;background:#f5f7fd;border-radius:8px;margin-top:16px;font-size:15px;padding:16px 14px;text-align:center}
+  .results div{flex:1}
+  .results div:last-child{color:var(--blue)}
+  .results b{font-size:37px;letter-spacing:-.05em;line-height:1.1;display:block;margin-top:5px}
+  .results span{font-size:24px;color:#818ba2}
+  @media(max-width:1030px){.desk-pad{padding:20px}.slip{font-size:15px;padding:12px 18px 20px}.entry button{width:40px}}
+  @media(max-width:390px){.desk-pad{padding:12px}.slip{padding:8px 12px 14px}.entry button{width:37px}.entry b{width:25px}.entry{font-size:14px}}
+</style>

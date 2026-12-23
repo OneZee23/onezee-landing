@@ -1,0 +1,44 @@
+---
+import type { Locale } from '../steam/copy';
+import { casePath, projects, work } from './work';
+import Pixel from './Pixel.astro';
+import Cover from './Cover.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+---
+<section class="stories" id="work">
+  <div class="heading">
+    <h2><Pixel icon="grid" />{ru ? 'Истории проектов' : 'Project stories'}</h2>
+    <div class="switch" role="group" aria-label={ru ? 'Что показать' : 'Perspective'} hidden>
+      <button type="button" aria-controls="stories" aria-pressed="true">{ru ? 'Продукт' : 'Product'}</button>
+      <button type="button" aria-controls="stories" aria-pressed="false"><Pixel icon="code" />{ru ? 'Под капотом' : 'Under the hood'}</button>
+    </div>
+  </div>
+  <div class="pair" id="stories">
+    {projects.map((project) => {
+      const item = work[lang][project];
+      return (
+        <a class="story" href={casePath(lang, project)} id={project}>
+          <Cover {lang} {project} />
+          <h3>{item.name} <Pixel icon="arrow" /></h3>
+          <p class="product">{item.product}</p>
+          <p class="engineering">{item.engineering}</p>
+        </a>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  const stories = document.querySelector<HTMLElement>('.stories')!;
+  const controls = stories.querySelector<HTMLElement>('.switch')!;
+  const buttons = Array.from(controls.querySelectorAll('button'));
+  controls.hidden = false;
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      stories.classList.toggle('inside', index === 1);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    });
+  });
+</script>

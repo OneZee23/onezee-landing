@@ -247,10 +247,10 @@ const ITEM_COPY = {
   ru: {
     none: 'нет',
     triptrack: {
-      kind: 'iOS-приложение',
+      kind: 'iOS и Android',
       desc: 'Дневник автопутешествий: сам записывает каждую поездку, маршрут, фото и места. Раньше не писал на Swift, собрал приложение и бэкенд по вечерам.',
       live: ['Путешественников', 'Активны за 7 дней', 'Поездок записано', 'Пройдено, км'],
-      links: ['App Store', 'Сайт'],
+      links: ['App Store', 'Google Play', 'Сайт'],
     },
     teachtrack: {
       kind: 'веб-сервис',
@@ -280,7 +280,7 @@ const ITEM_COPY = {
       desc: 'Локальный канбан для работы и личных дел на Rust и SQLite, без Electron и облака. Встроенный MCP-сервер позволяет AI-агентам самим вести задачи и обновлять статусы.',
       links: ['Скачать', 'Исходники'],
     },
-    onezee: { kind: 'сайт, open source', desc: 'Этот сайт. Блог из Telegram и открытая статистика поиска работы.', links: ['Исходники'] },
+    onezee: { kind: 'сайт, open source', desc: 'Вы сейчас здесь. Я пишу в Telegram, а посты с меткой #site автоматически попадают в блог.', links: ['Исходники'] },
     fraggram: {
       kind: 'закрыт до запуска',
       desc: 'Маркетплейс на Telegram Stars. Бэкенд и бот были готовы, но платёжные провайдеры отказали модели, и я закрыл проект до запуска.',
@@ -289,10 +289,10 @@ const ITEM_COPY = {
   en: {
     none: 'none',
     triptrack: {
-      kind: 'iOS app',
+      kind: 'iOS and Android',
       desc: 'A road trip journal. It records every trip by itself: the route, photos and places. I had never written Swift before; I built the app and its backend in the evenings.',
       live: ['Travellers', 'Active in 7 days', 'Trips recorded', 'Distance, km'],
-      links: ['App Store', 'Website'],
+      links: ['App Store', 'Google Play', 'Website'],
     },
     teachtrack: {
       kind: 'web service',
@@ -322,7 +322,7 @@ const ITEM_COPY = {
       desc: 'A local Kanban board for work and personal tasks in Rust and SQLite, with no Electron and no cloud. A built-in MCP server lets AI agents keep tasks and statuses up to date.',
       links: ['Download', 'Source code'],
     },
-    onezee: { kind: 'website, open source', desc: 'This website. A blog from Telegram and open job search stats.', links: ['Source code'] },
+    onezee: { kind: 'website, open source', desc: 'You’re here. I write in Telegram and tag a post #site to publish it on this blog.', links: ['Source code'] },
     fraggram: {
       kind: 'closed before launch',
       desc: 'A marketplace on Telegram Stars. The backend and the bot were ready, but payment providers rejected the model, so I closed the project before launch.',
@@ -339,10 +339,10 @@ export function items(lang: Locale): Item[] {
   const list: Item[] = [
     {
       name: 'TripTrack', rarity: 'covert', stattrak: true, img: '/icons/triptrack.png', ...c.triptrack,
-      tags: ['Swift', 'SwiftUI', 'watchOS', 'NestJS', 'PostgreSQL'],
+      tags: ['Swift', 'SwiftUI', 'watchOS', 'Kotlin', 'NestJS', 'PostgreSQL'],
       live: tt ? rows(c.triptrack.live, [num(tt.users), num(tt.activeUsers7d), num(tt.trips), num(tt.distanceKm)]) : null,
       source: tt?.source,
-      links: rows(c.triptrack.links, ['https://apps.apple.com/us/app/triptrack-road-journal/id6760650361', 'https://trip-track.app']),
+      links: rows(c.triptrack.links, ['https://apps.apple.com/us/app/triptrack-road-journal/id6760650361', 'https://play.google.com/store/apps/details?id=com.onezee.triptrack', 'https://trip-track.app']),
     },
     {
       name: 'TeachTrack', rarity: 'classified', img: '/icons/teachtrack.png', ...c.teachtrack,
@@ -386,4 +386,4 @@ export function items(lang: Locale): Item[] {
 }
 
 export const productsUpdated = (lang: Locale): string =>
-  new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'long' }).format(new Date(products.updatedAt));
+  new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(products.updatedAt));

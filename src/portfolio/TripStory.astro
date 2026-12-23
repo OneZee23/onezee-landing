@@ -1,0 +1,90 @@
+---
+import type { Locale } from '../steam/copy';
+interface Props { lang: Locale }
+const ru = Astro.props.lang === 'ru';
+const diary = '/blog/den-2930-nakonets-to-den-kogda-ya-mogu-skazat-tuman-na-karte';
+const testDrive = '/blog/vchera-vyhodnoy-ushel-v-dorogu-i-vpervye-po-nastoyaschemu-pr';
+const source = 'https://github.com/OneZee23/trip-track-ios/blob/master/';
+const folder = source + 'TripTrack/Views/MyMap/';
+---
+<section class="chapter">
+  <h2>{ru ? 'Я часто езжу к морю' : 'The road to the sea'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>В марте я впервые проверил TripTrack на трассе. Между Краснодаром и Геленджиком в одну сторону вышло 183,4 км, в другую 192,9. Приложение записало обе поездки. Я мог открыть каждую и посмотреть, где ехал.</p>
+      <p>Но через год мне захочется вспомнить другое. Когда я впервые свернул с привычной дороги? И сколько побережья я к тому моменту уже видел?</p>
+      <a href={testDrive}>Что показал первый выезд на трассу ↗</a>
+    </> : <>
+      <p>In March I tried TripTrack on a highway for the first time. Between Krasnodar and Gelendzhik I drove 183.4 km one way and 192.9 km the other. The app recorded both drives. I could open either one and see where I’d been.</p>
+      <p>A year later, I’ll have a different question. When did I first turn off my usual road? How much of the coast had I seen by then?</p>
+      <a href={testDrive}>Notes from that first drive (RU) ↗</a>
+    </>}
+  </div>
+</section>
+<figure class="atlas-views">
+  <div>
+    <div class="phones">
+      <img src="/portfolio/route.jpg" alt={ru ? 'Маршрут Павлодар, Омск на экране поездки' : 'The Pavlodar to Omsk trip screen'} width="458" height="996" loading="lazy" />
+      <img src="/portfolio/atlas.jpg" alt={ru ? 'Атлас с открытыми дорогами на карте в тумане' : 'The Atlas with uncovered roads in the fog'} width="458" height="996" loading="lazy" />
+    </div>
+    <div class="comparison">
+      <p>{ru ? 'Одна поездка' : 'One drive'}</p>
+      <b>{ru ? 'Где я был в тот день?' : 'Where did I go that day?'}</b>
+      <p>{ru ? 'Атлас' : 'Atlas'}</p>
+      <b>{ru ? 'Где я успел побывать к тому дню?' : 'Where had I been by then?'}</b>
+    </div>
+  </div>
+  <figcaption>{ru ? 'Экраны из публичного описания TripTrack. Здесь другой маршрут, из Павлодара в Омск.' : 'Screens from the public TripTrack page showing a different drive, from Pavlodar to Omsk.'}</figcaption>
+</figure>
+<section class="chapter">
+  <h2>{ru ? 'Август не должен попасть в апрель' : 'Last week’s map can’t see yesterday'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>Я взял из игр туман войны. Сначала карта закрыта. Когда едешь, вдоль дороги проступают улицы. Если открыть старую поездку и наложить на неё сегодняшний Атлас, получится, что уже в апреле я знал все свои августовские дороги.</p>
+      <p>Поэтому в апреле я привязал туман к истории поездок. А в ноябре сделал таймлапс, в котором всю эту историю можно прокрутить пальцем.</p>
+      <a href={diary}>Как менялась идея тумана ↗</a>
+    </> : <>
+      <p>I borrowed fog of war from games. You start with a covered map. Streets appear along the road as you drive. If I put today’s Atlas over an old drive, I’d have known all my August roads back in April.</p>
+      <p>In April I tied the fog to the history of my drives. In November I built a time-lapse so I could scrub through that history with my thumb.</p>
+      <a href={diary}>My first notes on the fog (RU) ↗</a>
+    </>}
+  </div>
+</section>
+<section class="chapter">
+  <h2>{ru ? 'Короткая поездка должна быть видна' : 'Even a short drive needs time'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>Если отдать каждой поездке время строго по километражу, на фоне пути через всю страну поездку за кофе можно вообще не заметить.</p>
+      <p>Я сортирую завершённые поездки по дате, даю каждой минимальную долю времени, а остаток распределяю по расстоянию. Внутри поездки сохраняю разрывы записи. Иначе, если GPS пропал в одном квартале и вернулся в другом, на карте открылась бы прямая дорога через дома.</p>
+    </> : <>
+      <p>If time on screen follows distance alone, a coffee run all but disappears next to a drive across the country.</p>
+      <p>I sort finished drives by date, reserve a little time for each one, then divide the rest by distance. I keep gaps in the recording. If GPS cuts out on one block and comes back on another, the map shouldn’t open a straight road through the houses.</p>
+    </>}
+    <a href={folder + 'FogMetal/FogTimedMesh.swift'}>FogTimedMesh.swift ↗</a>
+  </div>
+</section>
+<figure class="frame-cost">
+  <div>
+    <div><span>{ru ? 'На телефоне, до оптимизации' : 'On device, before optimisation'}</span><b>{ru ? 'до 75 мс' : 'up to 75 ms'}</b><i/></div>
+    <div><span>{ru ? 'Бюджет кадра при 60 кадрах/с' : 'Budget per frame at 60 fps'}</span><b>{ru ? '16,7 мс' : '16.7 ms'}</b><i/></div>
+  </div>
+  <figcaption>{ru ? '17 ноября 2026. Замер в конце таймлапса и целевое время кадра.' : '17 November 2026. A measurement near the end of playback and the target frame time.'}</figcaption>
+</figure>
+<section class="chapter">
+  <h2>{ru ? 'Сколько раз рисовать один пиксель?' : 'How many times do you draw one pixel?'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>В конце таймлапса видеочип тратил на кадр до 75 мс. Когда на экране весь край, десять метров между соседними точками трека занимают долю пикселя. А полоса, которая стирает туман, шириной как минимум 36 экранных точек. Я десятки раз закрашивал одно и то же место.</p>
+      <p>Теперь у маршрута несколько уровней детализации. На общем плане Metal получает меньше отрезков. При приближении возвращаются детали. Для видео я оставил полную геометрию.</p>
+      <p>Ещё я хотел делиться тем, как открывается конкретный город. Поэтому, если в кадре есть маршрут, таймлапс сохраняет выбранную область. Если увести карту в сторону, камера вернётся к поездкам. Оба случая проверяю тестами.</p>
+    </> : <>
+      <p>Near the end of playback, the GPU took up to 75 ms to render a frame. Zoom out to a whole region and ten metres between two GPS points can take up a fraction of a pixel. The strip that clears the fog is at least 36 screen points wide. I was painting the same spot dozens of times.</p>
+      <p>Now the route has several levels of detail. Metal gets fewer segments when you zoom out. Zoom in and the detail comes back. Video export keeps the full geometry.</p>
+      <p>I also wanted to share how I explored just one city. If the view includes a route, the time-lapse keeps that area in frame. Pan away from the routes and it frames the trips instead. I have tests for both cases.</p>
+    </>}
+    <div class="source-links">
+      <a href={source + 'TripTrackTests/AtlasTimelapseModelTests.swift'}>{ru ? 'Тесты камеры' : 'Camera tests'} ↗</a>
+      <a href={folder + 'AtlasTimelapseExporter.swift'}>{ru ? 'Экспорт видео' : 'Video export'} ↗</a>
+    </div>
+  </div>
+</section>

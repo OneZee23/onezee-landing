@@ -1,137 +1,51 @@
 ---
-// Homepage: Steam profile header, achievement showcase, inventory, the job
-// search listing, about and the trade offer.
-import type { Locale } from './copy';
-import { COPY } from './copy';
+import { COPY, type Locale } from './copy';
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Pixel from '../portfolio/Pixel.astro';
+import Work from '../portfolio/Work.astro';
 import Inventory from './Inventory.astro';
-import Market from './Market.astro';
+import Experience from '../portfolio/Experience.astro';
 
-interface Props {
-  lang: Locale;
-}
+interface Props { lang: Locale }
 const { lang } = Astro.props;
+const ru = lang === 'ru';
 const t = COPY[lang];
-const jobs = lang === 'ru' ? '/ru/job-hunt' : '/en/job-hunt';
-const locale = lang === 'ru' ? 'ru-RU' : 'en-GB';
 ---
-
-<div class="bgband">
-  <div class="w">
-    <div class="ph">
-      <div class="frame"><img src="/me.jpg" alt={t.name} width="158" height="158" /></div>
-      <div class="phead">
-        <h1 class="pname">{t.name}</h1>
-        <p class="pname-sub">{t.place}</p>
+<PortfolioLayout {lang} title={t.title} description={t.description}>
+  <div class="hero" id="about">
+    <div class="bio">
+      <h1>{t.name}</h1>
+      <p class="profession" lang="en">Product <span>&amp;</span> Backend Engineer</p>
+      <p class="intro">
+        {ru ? (
+          <>Пять лет делал платежи и кошельки в финтехе. А для своей игры <a href="https://apps.apple.com/app/id6826273392">RoadTrack</a> воссоздал дорогу из Краснодара к морю, километр в километр.</>
+        ) : (
+          <>I spent five years building payment systems and wallets in fintech. For fun, I recreated the road from Krasnodar to the Black Sea in my game <a href="https://apps.apple.com/app/id6826273392">RoadTrack</a>, kilometre for kilometre.</>
+        )}
+      </p>
+      <div class="profile-links">
+        <a href="https://github.com/OneZee23">GitHub <Pixel icon="outgoing" /></a>
+        <a href="https://t.me/onezee23">Telegram <Pixel icon="outgoing" /></a>
+        <a href="/cv.pdf">{ru ? 'Резюме' : 'CV'} <Pixel icon="outgoing" /></a>
       </div>
-      <div class="psum"><p>{t.sum[0]}</p><p>{t.sum[1]}</p></div>
-      <aside class="side" aria-label={t.side.aria}>
-        <div class="lvl-row"><b>{t.side.level}</b><span class="lvl"><span>5</span></span></div>
-        <p class="cap small">{t.side.levelCap}</p>
-        <div class="badge"><div class="b-ico"><span>3</span></div><div><b>{t.side.badge}</b><span>{t.side.badgeCap}</span></div></div>
-        <div
-          class="status"
-          data-status
-          data-locale={locale}
-          data-online={t.side.online}
-          data-asleep={t.side.asleep}
-          data-until={JSON.stringify(t.side.until)}
-          data-back={JSON.stringify(t.side.back)}
-        >
-          <b>{t.side.online}</b><span>{t.side.open}</span><span data-hours></span>
-        </div>
-        <a class="btn buy" href="#trade"><span>{t.side.offer}</span></a>
-      </aside>
     </div>
-    <nav class="tabs" aria-label={t.tabs.aria}>
-      <a href="#job" class="on">{t.tabs.show}</a>
-      <a href="#inventory">{t.tabs.inv}</a>
-      <a href="#market">{t.tabs.market}</a>
-      <a href="#about">{t.tabs.about}</a>
-      <a href="#trade">{t.tabs.trade}</a>
-    </nav>
+    <div class="desk">
+      <img src="/portfolio/desk.webp" alt={ru ? 'За моим столом. На мониторе оранжевая машина едет к Чёрному морю.' : 'At my desk, with the orange car on its way to the Black Sea on screen.'} width="1536" height="1024" fetchpriority="high" />
+      <a class="drive" href="https://apps.apple.com/app/id6826273392" aria-label={ru ? 'Игра RoadTrack в App Store' : 'RoadTrack on the App Store'}><Pixel icon="star" /></a>
+    </div>
   </div>
-</div>
-
-<main class="w">
-  <section id="job">
-    <div class="sh"><h2>{t.show.title}</h2><span>{t.show.sub}</span></div>
-    <div class="panel">
-      <div class="show">
-        {t.show.items.map(([icon, title, text]) => (
-          <div class="ach"><div class="ico"><span>{icon}</span></div><div><b>{title}</b><p class="small">{text}</p></div></div>
-        ))}
-      </div>
-      <p class="job-note">{t.show.note}</p>
-      <div class="show-foot"><span>{t.show.path}</span><div class="track"><i></i></div><span>2020 → 2023</span></div>
+  <Work {lang} />
+  <Experience {lang} />
+  <Inventory {lang} />
+  <section class="contact" id="trade">
+    <img loading="lazy" src="/me.jpg" alt={t.name} width="96" height="96" />
+    <div>
+      <h2>{ru ? 'Написать мне' : 'Get in touch'} <Pixel icon="mail" /></h2>
+      <p><a href="mailto:onezeecsgo@gmail.com">onezeecsgo@gmail.com</a> <a href="https://t.me/onezee23">@onezee23</a></p>
+    </div>
+    <div class="channels">
+      <a href="https://t.me/onezee_co">{t.foot.tg} <Pixel icon="outgoing" /></a>
+      <a href="https://www.youtube.com/@onezee_dev">YouTube <Pixel icon="outgoing" /></a>
     </div>
   </section>
-
-  <Inventory lang={lang} />
-
-  <section id="market">
-    <p class="crumbs"><span>{t.market.crumbs[0]}</span><i aria-hidden="true">›</i><a href={jobs}>{t.market.crumbs[1]}</a><i aria-hidden="true">›</i><span class="cur">Senior Backend / Product Engineer</span></p>
-    <Market lang={lang} more={jobs} />
-  </section>
-
-  <section id="about">
-    <div class="sh"><h2>{t.about.title}</h2></div>
-    <div class="panel about">
-      <div><h3>{t.about.pace}</h3><p>{t.about.paceText}</p></div>
-      <div><h3>{t.about.langs}</h3><p>{t.about.langsText}</p></div>
-    </div>
-  </section>
-
-  <section id="trade">
-    <div class="sh"><h2>{t.trade.title}</h2></div>
-    <div class="panel">
-      <div class="trade-h"><img src="/me.jpg" alt="" width="36" height="36" /><p><b>{t.name}</b><span>{t.trade.from}</span></p></div>
-      <div class="tcols">
-        <div class="tcol">
-          <h3 class="tlbl">{t.trade.get}</h3>
-          <div class="tgrid">
-            <div style="--rar:#eb4b4b"><img src="/icons/triptrack.png" alt="TripTrack" width="35" height="35" /></div>
-            <div style="--rar:#d32ce6"><img src="/icons/teachtrack.png" alt="TeachTrack" width="35" height="35" /></div>
-            <div style="--rar:#4b69ff"><img src="/icons/lifetrack.png" alt="LifeTrack" width="35" height="35" /></div>
-          </div>
-          <ul>{t.trade.gets.map((g) => <li>{g}</li>)}</ul>
-        </div>
-        <div class="swap" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg>
-        </div>
-        <div class="tcol">
-          <h3 class="tlbl">{t.trade.give}</h3>
-          <div class="tgrid" aria-hidden="true"><div class="q">?</div><div class="q">?</div><div class="q">?</div><div class="q">?</div></div>
-          <ul>{t.trade.gives.map((g) => <li>{g}</li>)}</ul>
-        </div>
-      </div>
-      <div class="tmsg"><p class="small">{t.trade.msgLabel}</p><p>{t.trade.msg}</p></div>
-      <div class="tfoot">
-        <a class="btn buy" href="https://t.me/onezee23"><span>{t.trade.accept}</span></a>
-        <a class="btn dark" href="mailto:onezeecsgo@gmail.com"><span>{t.trade.email}</span></a>
-        <a class="btn dark" href="/cv.pdf"><span>{t.trade.cv}</span></a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<script>
-  // Profile tabs follow the scroll.
-  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a')];
-  const spy = new IntersectionObserver(
-    (entries) =>
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        tabs.forEach((a) => {
-          const on = a.getAttribute('href') === `#${e.target.id}`;
-          a.classList.toggle('on', on);
-          if (on) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      }),
-    { rootMargin: '-35% 0px -60% 0px' },
-  );
-  tabs.forEach((a) => {
-    const target = document.querySelector(a.getAttribute('href')!);
-    if (target) spy.observe(target);
-  });
-</script>
+</PortfolioLayout>

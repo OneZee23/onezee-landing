@@ -1,0 +1,83 @@
+---
+import type { Locale } from '../steam/copy';
+interface Props { lang: Locale }
+const ru = Astro.props.lang === 'ru';
+const diary = '/blog/odin-repetitor-za-polchasa-pokazal-bolshe-dyr-v-teachtrack-c';
+const prototype = '/blog/teachtrack-den-130';
+const help = 'https://teachtrack.ru/docs/abonement-ili-poshtuchno/';
+---
+<section class="chapter">
+  <h2>{ru ? 'Сначала были напоминания' : 'It started with reminders'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>Моя девушка преподаёт. Перед уроками она сама писала ученикам в Telegram. Я сделал бота, который взял это на себя. Чтобы он знал, кому и когда писать, понадобились расписание и список учеников.</p>
+      <p>Через неделю с небольшим я дал первому репетитору попробовать кабинет. В расписании урок стоял на 19:50 по Москве. Бот написал ученику, что ждёт его в 16:50. Я забыл учесть часовой пояс при отправке.</p>
+      <a href={diary}>Что нашёл репетитор за полчаса ↗</a>
+    </> : <>
+      <p>My girlfriend is a tutor. She used to message each student on Telegram before class. I wrote a bot to do it for her. To know who to message and when, the bot needed a timetable and a list of students.</p>
+      <p>Just over a week in, a tutor tried the web app. The calendar said 19:50 Moscow time. The bot told the student to turn up at 16:50. I’d forgotten to apply the time zone when sending the message.</p>
+      <a href={diary}>My notes after the first half hour of testing (RU) ↗</a>
+    </>}
+  </div>
+</section>
+
+<figure class="screens">
+  <div>
+    <a href="/posts/252/0.jpg"><img src="/posts/252/0.jpg" loading="lazy" width="800" height="481" alt={ru ? 'Первый макет недельного расписания' : 'Early weekly timetable design'}/></a>
+    <a href="/posts/252/1.jpg"><img src="/posts/252/1.jpg" loading="lazy" width="800" height="481" alt={ru ? 'Первый макет списка учеников с остатками занятий' : 'Early student list with lesson balances'}/></a>
+  </div>
+  <figcaption><a href={prototype}>{ru ? '16 апреля 2026. Первые макеты кабинета из моего дневника разработки.' : '16 April 2026. The first designs from my build diary (RU).'}</a></figcaption>
+</figure>
+
+<section class="chapter">
+  <h2>{ru ? 'Почему пропал остаток' : 'Renewing early cost four lessons'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>В первом макете под оплату я отвёл одну колонку. А потом выяснилось, что важно даже то, в какой момент ученик покупает следующий абонемент.</p>
+      <p>Вот пример из моего теста. Ученик заплатил за семь уроков, сходил на три и купил ещё восемь. Старый расчёт начинал отсчёт с последней оплаты. Долг переходил в новый пакет, а четыре оплаченных урока сгорали.</p>
+      <p>В истории оба платежа были на месте. Если бы я просто добавил четыре занятия вручную, в следующий раз ошибка повторилась бы у другого человека.</p>
+    </> : <>
+      <p>In the first design, a single column was enough for payments. Then it turned out that even the timing of a purchase mattered.</p>
+      <p>Here’s a case from my tests. A student bought seven lessons, used three, then bought eight more. My code counted from the latest payment. It carried debt forward, but dropped the four unused lessons.</p>
+      <p>Both payments were still in the history. Adding four lessons by hand would have left the same bug waiting for the next student.</p>
+    </>}
+  </div>
+</section>
+
+<figure class="ledger-flow">
+  <div class="sources"><span>{ru ? 'Оплаты' : 'Payments'}</span><span>{ru ? 'Занятия' : 'Lessons'}</span></div>
+  <span class="shaft">↓</span>
+  <strong>{ru ? 'Остаток в занятиях' : 'Balance in lessons'}</strong>
+  <span class="shaft">↓</span>
+  <div class="readers">{(ru ? ['Карточка', 'Статистика', 'Напоминания'] : ['Student record', 'Reports', 'Reminders']).map((name) => <span>{name}</span>)}</div>
+</figure>
+
+<section class="chapter">
+  <h2>{ru ? 'Считаю в уроках' : 'I count lessons'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>Репетитору нужно знать, сколько раз ученик ещё может прийти. Цена за это время может поменяться. Поэтому бэкенд берёт число оплаченных занятий и вычитает расход. Бесплатная отмена ничего не списывает. Урок, который оплатили отдельно, второй раз в расход не попадёт.</p>
+      <p>Я исправил расчёт в одном месте и подключил к нему статистику. Карточка и напоминания тоже берут оттуда остаток. Переписывать историю оплат не пришлось.</p>
+      <p>В тестах проверил раннее продление, перенос долга, два пополнения в один момент и бесплатную отмену. Ещё одна проверка следит, чтобы бот не предупреждал о закончившемся пакете, пока есть оплаченные занятия.</p>
+    </> : <>
+      <p>The tutor needs to know how many times the student can still come to class. Prices can change in the meantime. The backend counts prepaid lessons and subtracts those used. A free cancellation costs nothing. A lesson paid for separately never comes out of the pack again.</p>
+      <p>I fixed the calculation in one place and connected the reports to it. The student record and reminders read that same balance. I didn’t have to rewrite anyone’s payment history.</p>
+      <p>I added tests for early renewal, debt, two payments at the same time and a free cancellation. Another test makes sure the bot won’t send an expiry warning while the student still has credit.</p>
+    </>}
+  </div>
+</section>
+
+<section class="chapter">
+  <h2>{ru ? 'Что увидит преподаватель' : 'What the tutor sees'}</h2>
+  <div class="article-text">
+    {ru ? <>
+      <p>А если преподаватель только пришёл в TeachTrack посреди абонемента? Восемь уроков оплачены в сентябре, пять уже прошли. В октябре он вносит платёж сентябрьской датой и добавляет в расписание пять прошлых занятий.</p>
+      <p>Теперь ещё до сохранения оплаты в форме видно, сколько уроков останется. В этом примере три. Так проще заметить ошибку, пока всё перед глазами.</p>
+      <a href={help}>Как это работает в TeachTrack ↗</a>
+    </> : <>
+      <p>What if a tutor joins TeachTrack halfway through a pack? A student bought eight lessons in September and has already used five. In October the tutor can enter the original payment date and add the five past lessons.</p>
+      <p>The payment form shows how many lessons will be left before the tutor saves it. Three in this example. It’s much easier to spot a mistake while the numbers are right there.</p>
+      <a href={help}>Read the TeachTrack guide (RU) ↗</a>
+    </>}
+  </div>
+</section>

@@ -1,9 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
-import SteamLayout from '../../layouts/SteamLayout.astro';
+import '../../styles/blog.css';
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import LikeButton from '../../components/LikeButton.tsx';
 import ViewCounter from '../../components/ViewCounter.tsx';
-import { Icon } from '../../components/Icon';
 import { AUTHOR } from '../../consts';
 import { seriesIcon, seriesSlug } from '../../consts';
 
@@ -78,7 +78,7 @@ const jsonLd = {
 };
 ---
 
-<SteamLayout
+<PortfolioLayout
   lang={lang}
   section="blog"
   title={`${title}. ${AUTHOR}`}
@@ -89,61 +89,59 @@ const jsonLd = {
   modifiedTime={updated ?? date}
   tags={tags}
 >
-  <div class="bgband bgband--short">
-    <main class="w blog">
-      <p class="crumbs crumbs--top crumbs--post">
-        <a href="/blog">{t.blog}</a>
-        {series && <><i aria-hidden="true">›</i><a href={`/blog/series/${seriesSlug(series)}`}>{series}</a></>}
-      </p>
-      <article class="panel post" lang={lang}>
-        <header class="post-head">
-          {icon && <img src={icon} alt="" width="40" height="40" />}
-          <div>
-            <h1>{title}</h1>
-            <p class="small post-meta">
-              <time datetime={isoDate}>{fmtDate(date)}</time>
-              <span>{t.read}</span>
-              <ViewCounter postId={post.id} lang={lang} client:idle />
-              <span class="lang-chip">{lang.toUpperCase()}</span>
-            </p>
-          </div>
-        </header>
-        {hasProgress && (
-          <div class="pow" title={`Day ${day} of ${total}`}>
-            <span class="small">День {day}/{total}{day > total ? ', сверх плана' : ''}</span>
-            <span class="track"><i style={`width:${progressPct}%`}></i></span>
-          </div>
-        )}
-        {cover && <img class="post-cover" src={cover} alt="" width="800" height="450" />}
-        <div class:list={['prose', { 'skip-first': repeatsTitle }]}>
-          <Content />
+  <div class="journal">
+    <p class="crumbs crumbs--top crumbs--post">
+      <a href="/blog">{t.blog}</a>
+      {series && <><i aria-hidden="true">›</i><a href={`/blog/series/${seriesSlug(series)}`}>{series}</a></>}
+    </p>
+    <article class="panel post" lang={lang}>
+      <header class="post-head">
+        {icon && <img src={icon} alt="" width="40" height="40" />}
+        <div>
+          <h1>{title}</h1>
+          <p class="small post-meta">
+            <time datetime={isoDate}>{fmtDate(date)}</time>
+            <span>{t.read}</span>
+            <ViewCounter postId={post.id} lang={lang} client:idle />
+            <span class="lang-chip">{lang.toUpperCase()}</span>
+          </p>
         </div>
-        <footer class="post-foot">
-          <LikeButton postId={post.id} client:visible />
-          {telegramUrl && (
-            <a class="btn dark" href={telegramUrl} target="_blank" rel="noreferrer noopener"><span>{t.tg}</span></a>
-          )}
-        </footer>
-      </article>
-
-      {(newer || older) && (
-        <nav class="post-nav" aria-label={lang === 'ru' ? 'Другие посты' : 'More posts'}>
-          {older ? (
-            <a class="panel" href={`/blog/${older.id}`}>
-              <span class="small">← {t.older}</span>
-              <span class="post-nav-title">{older.data.title}</span>
-            </a>
-          ) : <span></span>}
-          {newer && (
-            <a class="panel post-nav-next" href={`/blog/${newer.id}`}>
-              <span class="small">{t.newer} →</span>
-              <span class="post-nav-title">{newer.data.title}</span>
-            </a>
-          )}
-        </nav>
+      </header>
+      {hasProgress && (
+        <div class="pow" title={`Day ${day} of ${total}`}>
+          <span class="small">День {day}/{total}{day > total ? ', сверх плана' : ''}</span>
+          <span class="track"><i style={`width:${progressPct}%`}></i></span>
+        </div>
       )}
-    </main>
+      {cover && <img class="post-cover" src={cover} alt="" width="800" height="450" />}
+      <div class:list={['prose', { 'skip-first': repeatsTitle }]}>
+        <Content />
+      </div>
+      <footer class="post-foot">
+        <LikeButton postId={post.id} client:visible />
+        {telegramUrl && (
+          <a class="btn dark" href={telegramUrl} target="_blank" rel="noreferrer noopener"><span>{t.tg}</span></a>
+        )}
+      </footer>
+    </article>
+
+    {(newer || older) && (
+      <nav class="post-nav" aria-label={lang === 'ru' ? 'Другие посты' : 'More posts'}>
+        {older ? (
+          <a class="panel" href={`/blog/${older.id}`}>
+            <span class="small">← {t.older}</span>
+            <span class="post-nav-title">{older.data.title}</span>
+          </a>
+        ) : <span></span>}
+        {newer && (
+          <a class="panel post-nav-next" href={`/blog/${newer.id}`}>
+            <span class="small">{t.newer} →</span>
+            <span class="post-nav-title">{newer.data.title}</span>
+          </a>
+        )}
+      </nav>
+    )}
   </div>
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
-</SteamLayout>
+</PortfolioLayout>

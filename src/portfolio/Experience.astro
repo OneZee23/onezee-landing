@@ -1,0 +1,39 @@
+---
+import type { Locale } from '../steam/copy';
+import Pixel from './Pixel.astro';
+interface Props { lang: Locale }
+const ru = Astro.props.lang === 'ru';
+const jobs = ru ? [
+  ['С сентября 2026', 'Чат с ИИ', 'Отвечаю за расчёт стоимости запросов. Один ответ может потребовать нескольких обращений к модели. В расходах сервиса учитываю каждую попытку. Если ответа нет, возвращаю пользователю токены.'],
+  ['2020 → 2026', 'Финтех в Telegram', 'Пришёл стажёром, через три года стал сеньором. Вместе с коллегами спроектировал подписки. Затем отвечал за продления, возвраты и интеграции с восемью провайдерами, в том числе Stripe, App Store и Google Play.'],
+  ['До 700 запросов/с', 'API-шлюз', 'Сделал общий шлюз для всех клиентов. В пиковые часы часть запросов надолго зависала. Я разделил нагрузку между тремя шардами Redis и настроил лимиты CPU в Kubernetes.'],
+] : [
+  ['Since September 2026', 'AI chat', 'I work on how we bill for a conversation. A single reply can take several calls to a model. I track the cost of each attempt and return the user’s tokens if the answer never comes.'],
+  ['2020 → 2026', 'Fintech on Telegram', 'I joined as an intern and became a senior engineer three years later. I helped design subscriptions, then handled renewals, refunds and eight payment integrations, including Stripe, the App Store and Google Play.'],
+  ['Up to 700 requests/s', 'API gateway', 'I built the gateway for all our clients. At peak times, some requests would stall. I split the load across three Redis shards and tuned the CPU limits in Kubernetes.'],
+];
+---
+<section class="experience" id="job">
+  <div class="heading">
+    <h2><Pixel icon="code" />{ru ? 'Бэкенд в командах' : 'Backend work'}</h2>
+    <a href="/cv.pdf">{ru ? 'Резюме в PDF' : 'CV in PDF'} <Pixel icon="outgoing" /></a>
+  </div>
+  {jobs.map(([label, title, desc]) => (
+    <div class="row"><div><h3>{title}</h3><span>{label}</span></div><p>{desc}</p></div>
+  ))}
+</section>
+<style>
+  .heading a{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:600}
+  .heading a svg{width:13px;color:var(--blue)}
+  .row{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;align-items:baseline;gap:20px;padding:27px 0;border-top:1px solid var(--line)}
+  .row:last-child{padding-bottom:0}
+  h3{font-size:23px}
+  .row span{display:block;color:var(--dim);margin-top:6px;font-size:15px}
+  .row p{color:var(--text);max-width:68ch}
+  @media(max-width:760px){
+    .row{grid-template-columns:1fr;gap:12px;padding:24px 0}
+    .row p{font-size:17px}
+    .row span{font-size:14px}
+    h3{font-size:21px}
+  }
+</style>

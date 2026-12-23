@@ -1,0 +1,64 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import { COPY, LOCALE, counted, type Locale } from '../steam/copy';
+import { productsUpdated } from '../steam/data';
+import stats from '../data/product-stats.json';
+import { casePath, homePath, work, type Project } from './work';
+import TeachStory from './TeachStory.astro';
+import TripStory from './TripStory.astro';
+import BalanceDemo from './BalanceDemo.astro';
+import AtlasDemo from './AtlasDemo.astro';
+import Pixel from './Pixel.astro';
+import '../styles/story.css';
+
+interface Props { lang: Locale; project: Project }
+const { lang, project } = Astro.props;
+const ru = lang === 'ru';
+const teach = project === 'teachtrack';
+const other = teach ? 'triptrack' : 'teachtrack';
+const item = work[lang][project];
+const next = work[lang][other];
+const site = teach ? 'https://teachtrack.ru/' : 'https://trip-track.app/';
+const num = new Intl.NumberFormat(LOCALE[lang]);
+const lessons = stats.teachtrack?.lessonsCompleted;
+const distance = stats.triptrack?.distanceKm;
+const trips = stats.triptrack?.trips;
+const metric = teach
+  ? lessons == null ? null : counted(lang, lessons, ru ? ['проведённый урок', 'проведённых урока', 'проведённых уроков'] : ['completed lesson', 'completed lessons'])
+  : trips == null || distance == null ? null
+    : counted(lang, trips, ru ? ['поездка', 'поездки', 'поездок'] : ['drive', 'drives']) + ` · ${num.format(distance)} ${ru ? 'км' : 'km'}`;
+---
+
+<PortfolioLayout {lang} {project} title={`${item.title} | ${item.name} · ${COPY[lang].name}`} description={item.intro}>
+  <article class="study">
+    <a class="backlink" href={homePath(lang) + '#work'}><Pixel icon="arrow" />{ru ? 'Все проекты' : 'All projects'}</a>
+    <div class="overview">
+      <div class="opening">
+        <a class="product-link" href={site}>
+          <img src={`/icons/${project}.png`} alt="" width="34" height="34"/>{item.name} <Pixel icon="outgoing" />
+        </a>
+        <h1>{item.title}</h1>
+        <p>{item.intro}</p>
+        <div class="contribution">
+          {item.role}
+          <span>{teach ? 'React · NestJS · PostgreSQL' : 'Swift · MapKit · Metal · NestJS'}</span>
+        </div>
+      </div>
+      {teach ? <BalanceDemo {lang} /> : <AtlasDemo {lang} />}
+    </div>
+
+    {teach ? <TeachStory {lang} /> : <TripStory {lang} />}
+
+    {metric && <div class="scale">
+      <div>
+        <p>{item.name} · {productsUpdated(lang)}</p>
+        <b>{metric}</b>
+      </div>
+      <a href={stats[project].source}>{ru ? 'Статистика продукта' : 'Product stats'} <Pixel icon="outgoing" /></a>
+    </div>}
+  </article>
+  <a class="following" href={casePath(lang, other)}>
+    <span>{ru ? 'Следующий проект' : 'Next project'} · {next.name}</span>
+    <strong>{next.title} <Pixel icon="arrow" /></strong>
+  </a>
+</PortfolioLayout>

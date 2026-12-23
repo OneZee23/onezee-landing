@@ -1,10 +1,8 @@
 // Site-wide constants. The canonical origin lives in astro.config.mjs (`site`)
 // and is read at runtime via `Astro.site`.
 
-export const SITE_TITLE = 'Nikita Shevelev — Senior Backend Engineer';
-
-export const SITE_DESCRIPTION =
-  'Senior Backend Engineer — NestJS, TypeScript, Node.js. High-load systems, payments, and blockchain. I build the backend of a crypto/fintech super-app and ship indie apps.';
+export const SITE_TITLE = 'Nikita Shevelev | Product & Backend Engineer';
+export const SITE_DESCRIPTION = 'I build payment services, a workspace for tutors and a road trip journal. Here’s how they work.';
 
 export const AUTHOR = 'Nikita Shevelev';
 

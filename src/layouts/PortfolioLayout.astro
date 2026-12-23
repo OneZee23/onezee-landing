@@ -1,0 +1,99 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { COPY, type Locale } from '../steam/copy';
+import { casePath, homePath, type Project } from '../portfolio/work';
+import Pixel from '../portfolio/Pixel.astro';
+import '../styles/portfolio.css';
+
+interface Props {
+  lang: Locale;
+  project?: Project;
+  section?: 'blog';
+  image?: string;
+  type?: 'article' | 'website';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  tags?: string[];
+  title: string;
+  description: string;
+}
+const { lang, project, section, title, description, image, type, ...meta } = Astro.props;
+const blog = section === 'blog';
+const home = homePath(lang);
+const links = (l: Locale) => project ? casePath(l, project) : homePath(l);
+const alternates = blog ? [] : (['en', 'ru', 'x-default'] as const).map((hreflang) => ({
+  hreflang,
+  href: new URL(links(hreflang === 'ru' ? 'ru' : 'en'), Astro.site).toString(),
+}));
+const ru = lang === 'ru';
+const t = COPY[lang];
+const navigation = (locale: Locale) => {
+  const home = homePath(locale);
+  const ru = locale === 'ru';
+  const t = COPY[locale];
+  return [
+    [home + '#work', ru ? 'Проекты' : 'Work'],
+    [home + '#job', ru ? 'Опыт' : 'Experience'],
+    [home + '#inventory', t.inv.title],
+    ['/blog', t.nav.blog],
+    [home + '#trade', ru ? 'Контакты' : 'Contact'],
+  ];
+};
+const pages = navigation(lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <BaseHead {lang} {title} {description} {alternates} mono={false} type={project ? 'article' : type} image={image ?? `/portfolio/${project ? project + '-' : ''}${lang}.jpg`} {...meta} />
+    <meta name="theme-color" content="#fbfaf6" />
+    <link rel="preload" href="/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {ru && <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin />}
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">{ru ? 'К содержанию' : 'Skip to content'}</a>
+    <header class="mast wrap">
+      <a class="brand" href={home} aria-label={ru ? 'На главную onezee.dev' : 'onezee.dev home'}>
+        <img src="/portfolio/wordmark.svg" alt="onezee.dev" width="153" height="21" />
+      </a>
+      <nav aria-label={t.nav.aria}>
+        {pages.map(([url, label]) => <a href={url} aria-current={blog && url === '/blog' ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      {!blog && <div class="languages" role="group" aria-label={t.nav.lang}>
+        {(['en', 'ru'] as const).map((l) => (
+          <a href={links(l)} lang={l} hreflang={l} aria-current={l === lang ? 'page' : undefined}>{l.toUpperCase()}</a>
+        ))}
+      </div>}
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="colophon wrap">
+      <span>{t.foot.copy}</span>
+      <a href={ru ? '/ru/job-hunt' : '/en/job-hunt'} id="market">{t.nav.jobs}</a>
+      <a href="https://github.com/OneZee23/onezee-landing">{ru ? 'Код сайта' : 'Site source'} <Pixel icon="outgoing" /></a>
+      <a href="#top">{ru ? 'Наверх' : 'Back to top'} ↑</a>
+    </footer>
+    {blog && <script is:inline define:vars={{ menus: { ru: navigation('ru'), en: navigation('en') } }}>
+      // Keep the visitor’s navigation language when a post has no translation.
+      try {
+        const lang = localStorage.getItem('lang');
+        if (lang === 'en' || lang === 'ru') {
+          document.querySelector('.brand').href = lang === 'ru' ? '/ru/' : '/';
+          document.querySelectorAll('.mast nav a').forEach((a, i) => {
+            const [url, label] = menus[lang][i];
+            a.href = url;
+            a.textContent = label;
+            a.lang = lang;
+          });
+        }
+      } catch {}
+    </script>}
+    <script>
+      const languages = document.querySelectorAll<HTMLAnchorElement>('.languages a');
+      if (languages.length) {
+        try { localStorage.setItem('lang', document.documentElement.lang); } catch { /* Storage can be disabled. */ }
+        const preserveAnchor = () => languages.forEach((link) => { link.hash = location.hash; });
+        preserveAnchor();
+        window.addEventListener('hashchange', preserveAnchor);
+      }
+    </script>
+  </body>
+</html>

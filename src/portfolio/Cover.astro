@@ -1,0 +1,115 @@
+---
+import type { Locale } from '../steam/copy';
+import type { Project } from './work';
+interface Props { lang: Locale; project: Project }
+const { lang, project } = Astro.props;
+const ru = lang === 'ru';
+const teach = project === 'teachtrack';
+const names = ru ? ['Лиза', 'Катя', 'Саша', 'Миша', 'Лев', 'Аня'] : ['Liz', 'Kate', 'Sam', 'Mike', 'Leo', 'Anna'];
+const days = ru ? ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'] : ['Mo', 'Tu', 'We', 'Th', 'Fr'];
+---
+<div class:list={['cover', project]} aria-hidden="true">
+  {teach ? (
+    <div class="cover-art product classroom">
+      <svg class="clouds" viewBox="0 0 200 120" shape-rendering="crispEdges">
+        <path fill="#fff" opacity=".7" d="M0 14h9v-4h6V7h13v3h6v5h9v3h8v3H0zm200 17h-13v-5h-9v-3h-11v4h-6v4h-8v4h-8v2h55zM0 87h10v-4h5v-5h9v-3h11v4h6v6h10v6H0zm200 1h-9v-4h-7v-8h-15v6h-9v9h40z"/>
+        <path fill="#fff" d="M164 7h1v3h3v1h-3v3h-1v-3h-3v-1h3zm-7 7h1v2h2v1h-2v2h-1v-2h-2v-1h2zM16 51h1v3h3v1h-3v3h-1v-3h-3v-1h3z"/>
+      </svg>
+      <div class="calendar">
+        <div class="calbar"><b>TeachTrack</b><span>{ru ? 'Расписание' : 'Calendar'}</span><span>{ru ? 'Ученики' : 'Students'}</span><span>{ru ? 'Платежи' : 'Payments'}</span></div>
+        <div class="calhead">{ru ? 'Октябрь' : 'October'} 2026 <i>‹　›</i></div>
+        <div class="week">
+          {days.map((d, i) => <div><b>{d} {5 + i}</b></div>)}
+          {[0, 3, 6, 9, 12, 15, 18, 21].map((slot, i) => (
+            <div class="lesson" style={`grid-column:${slot % 5 + 1};grid-row:${2 + Math.floor(slot / 5)}`}>
+              <b>{names[i % names.length]}</b><br />{9 + Math.floor(slot / 5)}:00
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="receipt">
+        <div class="receipt-label"><i>✓</i>{ru ? 'Оплата записана' : 'Payment recorded'}</div>
+        <b>{ru ? 'Осталось 12 занятий' : '12 lessons left'}</b>
+        <div class="credits">{Array.from({length:12}, () => <i />)}</div>
+      </div>
+    </div>
+  ) : (
+    <div class="cover-art product road">
+      <img class="sedan" src="/portfolio/sedan.svg" alt="" width="276" height="66" />
+      <div class="device"><img src="/portfolio/route.jpg" width="458" height="996" alt="" /></div>
+      <div class="roadmark">TripTrack</div>
+    </div>
+  )}
+  <div class="cover-art engineering blueprint">
+    <div class="drawing-title">{teach ? 'TeachTrack / PostgreSQL' : 'TripTrack / Metal'}</div>
+    {teach ? (
+      <div class="ledger">
+        <div><b>7</b><span>{ru ? 'Оплачено' : 'Paid'}</span></div><em>−</em>
+        <div><b>3</b><span>{ru ? 'Провели' : 'Taught'}</span></div><em>+</em>
+        <div><b>8</b><span>{ru ? 'Купили ещё' : 'Top-up'}</span></div><em>=</em>
+        <div><b>12</b><span>{ru ? 'Осталось' : 'Left'}</span></div>
+      </div>
+    ) : (
+      <svg viewBox="0 0 320 80" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 52h25l15-28h27l24 30 15-9 21 19 19-12 21-24 24-8h38l14 15 25-23 19 12 15-8h11" stroke-width="27" opacity=".12"/>
+        <path d="M4 52h25l15-28h27l24 30 15-9 21 19 19-12 21-24 24-8h38l14 15 25-23 19 12 15-8h11" stroke-linejoin="round"/>
+        <path d="M4 52h25l15-28h27l24 30 15-9 21 19 19-12 21-24 24-8h38l14 15 25-23 19 12 15-8h11" stroke-width="7" stroke-dasharray=".01 9" stroke-linecap="round" />
+      </svg>
+    )}
+    <div class="drawing-caption">{teach ? (ru ? 'Как не потерять остаток при продлении?' : 'What happens to the unused lessons?') : (ru ? 'Как уложить кадр в 16,7 мс?' : 'Can we draw a frame in 16.7 ms?')}</div>
+  </div>
+</div>
+
+<style>
+  .cover{container-type:inline-size;position:relative;isolation:isolate;aspect-ratio:1.68;overflow:hidden;--cut:7px;clip-path:polygon(0 var(--cut),var(--cut) var(--cut),var(--cut) 0,calc(100% - var(--cut)) 0,calc(100% - var(--cut)) var(--cut),100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,var(--cut) calc(100% - var(--cut)),0 calc(100% - var(--cut)))}
+  .cover-art{position:absolute;inset:0;overflow:hidden}
+  .classroom{background:linear-gradient(#648afa,#a0c4ff);color:#18213b}
+  .clouds{position:absolute;inset:0}
+  .calendar,.receipt,.device{transition:transform .35s cubic-bezier(.18,.8,.3,1)}
+  .calendar{position:absolute;left:9%;top:14%;width:79%;border-radius:1.8cqw;background:white;transform:rotate(-4deg);box-shadow:0 1.5cqw 5cqw #113aa244;overflow:hidden}
+  .calbar,.calhead{display:flex;gap:3cqw;align-items:center;padding:2.6cqw 3.3cqw;font-size:1.7cqw;color:#57627c;font-weight:550}
+  .calbar{border-bottom:1px solid #e8ecf7}
+  .calbar b{color:#244de6;font-size:3.3cqw;letter-spacing:-.06em;margin-right:1.5cqw}
+  .calbar span:first-of-type{color:#2459f3}
+  .calhead{color:#202a4a;font-size:2.7cqw;font-weight:700}
+  .calhead i{font-weight:500;margin-left:auto;font-style:normal}
+  .week{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:5cqw repeat(5,9cqw);padding:0 3cqw 3cqw}
+  .week>div:not(.lesson){text-align:center;font-size:1.8cqw;color:#77839b}
+  .week::before{content:'';position:absolute;inset:5cqw 3cqw 0;background:linear-gradient(90deg,#e3e9f5 1px,transparent 1px) left/20% 100%,linear-gradient(#e3e9f5 1px,transparent 1px) 0 0/100% 9cqw}
+  .lesson{text-align:left;margin:.4cqw;border-radius:.8cqw;padding:1cqw;color:#206d61;background:#d0f3e3;border-left:.6cqw solid #40b790;font-size:1.9cqw;line-height:1.37}
+  .lesson:nth-child(3n){background:#e9e2fe;color:#6250a0;border-color:#9981ee}
+  .lesson:nth-child(3n + 1){background:#ffeccf;color:#885517;border-color:#f6b351}
+  .receipt{position:absolute;right:6%;bottom:13%;background:white;transform:rotate(4deg);box-shadow:0 2cqw 6cqw #19326a36,0 0 0 .2cqw #1e3d7420;border-radius:2cqw;padding:3.3cqw;width:45cqw;line-height:1.3}
+  .receipt-label{display:flex;align-items:center;gap:1cqw;font-size:2.3cqw;margin-bottom:1cqw;color:#156448;font-weight:600}
+  .receipt-label i{background:#d3f7e8;width:3.7cqw;line-height:3.7cqw;text-align:center;border-radius:50%;font-style:normal}
+  .receipt b{font-size:3.5cqw;letter-spacing:-.035em}
+  .credits{display:flex;gap:.46cqw;margin-top:2cqw}
+  .credits i{flex:1;height:2.8cqw;background:#3868ff;border-radius:.35cqw}
+  .credits i:nth-child(-n+4){background:#93acfd}
+  .road{background:#ec886b url('/portfolio/black-sea.svg') 53% center/cover no-repeat}
+  .sedan{position:absolute;left:45.95%;top:60%;width:68.45%;max-width:none}
+  @media(prefers-reduced-motion:no-preference){
+    :global(.story:is(:hover,:focus-visible)) .sedan{animation:pass 1.9s both}
+    @keyframes pass{
+      0%{transform:translateX(0)}
+      33%{transform:translateX(83%);animation-timing-function:step-end}
+      34%{transform:translateX(-175%)}
+      100%{transform:translateX(0)}
+    }
+  }
+  .device{position:absolute;left:8%;top:10%;width:39%;aspect-ratio:.485;border-radius:5.3cqw;overflow:hidden;transform:rotate(-6deg);box-shadow:0 0 0 .45cqw #11162b,0 0 0 .65cqw #d9d6d0,0 2cqw 5cqw #1f133d73;background:#f9f8f6}
+  .device img{position:absolute;width:119%;height:auto;max-width:none;left:-9.5%;top:-36%}
+  .roadmark{position:absolute;top:11%;right:7%;color:#fffbea;font-size:6.2cqw;font-weight:800;letter-spacing:-.065em;text-shadow:0 .5cqw 1.5cqw #3c244330}
+  .blueprint{color:#9fe9e0;align-items:center;align-content:center;justify-items:center;gap:6cqw;background-color:#1c2942;background-image:radial-gradient(#ffffff28 .8px,transparent 1px);background-size:14px 14px}
+  .triptrack .blueprint{color:#ffb274;background-color:#292637}
+  .drawing-title{font:500 2.8cqw var(--mono)}
+  .drawing-caption{font-size:3.2cqw;color:#fff;font-weight:600}
+  .ledger{width:86%;display:flex;align-items:center;justify-content:space-between;text-align:center}
+  .ledger b{display:block;font:600 8.5cqw var(--mono)}
+  .ledger span{display:block;color:#e2f1ff;font-size:2.5cqw}
+  .ledger em{font:500 5cqw var(--mono)}
+  .blueprint svg{width:78%}
+  :global(.story:hover) .calendar{transform:rotate(-2deg) translateY(-1.2cqw)}
+  :global(.story:hover) .receipt{transform:rotate(1deg) translateY(-1.5cqw)}
+  :global(.story:hover) .device{transform:rotate(-3deg) translateY(-2cqw)}
+</style>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 102 14" shape-rendering="crispEdges" role="img" aria-label="onezee.dev">
+  <defs>
+    <path id="o" fill-rule="evenodd" d="M2 0h5v1h1v1h1v6H8v1H7v1H2V9H1V8H0V2h1V1h1zM3 2v6h3V2z"/>
+    <path id="e" fill-rule="evenodd" d="M2 0h5v1h1v1h1v4H3v2h5v2H2V9H1V8H0V2h1V1h1zM3 2v2h3V2z"/>
+    <g id="onezee">
+      <use href="#o"/>
+      <path d="M11 0h3v1h1V0h3v1h1v1h1v8h-3V2h-2v1h-1v7h-3z"/>
+      <use href="#e" x="22"/>
+      <path d="M33 0h9v3h-1v1h-1v1h-1v1h-1v1h-1v1h5v2h-9V7h1V6h1V5h1V4h1V3h1V2h-5z"/>
+      <use href="#e" x="44"/>
+      <use href="#e" x="55"/>
+    </g>
+    <g id="dev">
+      <path fill-rule="evenodd" d="M66 7h3v3h-3zM77-4h3v14h-7V9h-1V8h-1V2h1V1h1V0h4zM74 2v6h3V2z"/>
+      <use href="#e" x="82"/>
+      <path d="M93 0h3v5h1v2h1V5h1V0h3v5h-1v2h-1v2h-1v1h-3V9h-1V7h-1V5h-1z"/>
+    </g>
+  </defs>
+  <use href="#onezee" fill="#192038"/>
+  <use href="#dev" fill="#3059df"/>
+</svg>

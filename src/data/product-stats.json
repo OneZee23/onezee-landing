@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-11-03T13:02:30.020Z",
+  "updatedAt": "2026-12-23T14:56:35.229Z",
   "teachtrack": {
-    "teachers": 599,
-    "teachersSeen7d": 160,
-    "students": 2349,
-    "lessonsCompleted": 11069,
+    "teachers": 908,
+    "teachersSeen7d": 221,
+    "students": 4140,
+    "lessonsCompleted": 32267,
     "source": "https://stats.teachtrack.ru/d/public-stats"
   },
   "triptrack": {
-    "users": 171,
-    "activeUsers7d": 47,
-    "trips": 1393,
-    "distanceKm": 83559,
+    "users": 222,
+    "activeUsers7d": 49,
+    "trips": 2331,
+    "distanceKm": 116744,
     "source": "https://stats.trip-track.app/d/triptrack-public-stats"
   },
   "lifetrack": {

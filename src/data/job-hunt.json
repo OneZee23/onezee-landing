@@ -4,7 +4,7 @@
     "role": "Senior Backend Engineer · NestJS / Node / TS",
     "target": "Germany (EU Blue Card) · remote · CIS product teams",
     "startDate": "2026-06-02",
-    "updated": "2026-12-22",
+    "updated": "2026-12-24",
     "thesis": {
       "en": "I am looking for a backend job in Germany and publishing every number as it is. The zeros are real: I have not reached those stages yet.",
       "ru": "Ищу работу бэкенд-инженером в Германии и публикую все цифры как есть. Нули настоящие: до этих стадий я пока не дошёл."
@@ -99,9 +99,9 @@
     "referral": 23
   },
   "outcomes": {
-    "rejected": 219,
+    "rejected": 272,
     "rejectedIsFloor": true,
-    "awaiting": 651
+    "awaiting": 598
   },
   "timeline": [
     {
@@ -419,12 +419,20 @@
     {
       "date": "2026-10-27",
       "msg": 1,
-      "rejected": 5
+      "rejected": 6
     },
     {
       "date": "2026-10-28",
       "applied": 6,
-      "rejected": 2
+      "rejected": 3
+    },
+    {
+      "date": "2026-10-29",
+      "rejected": 1
+    },
+    {
+      "date": "2026-10-30",
+      "rejected": 1
     },
     {
       "date": "2026-11-02",
@@ -435,7 +443,12 @@
     {
       "date": "2026-11-03",
       "applied": 5,
-      "call1": 1
+      "call1": 1,
+      "rejected": 1
+    },
+    {
+      "date": "2026-11-04",
+      "rejected": 2
     },
     {
       "date": "2026-11-05",
@@ -448,7 +461,7 @@
       "dead": 1,
       "msg": 40,
       "ref": 1,
-      "rejected": 3,
+      "rejected": 4,
       "reply": 14
     },
     {
@@ -463,16 +476,26 @@
     {
       "date": "2026-11-09",
       "msg": 1,
-      "rejected": 2
+      "rejected": 3
     },
     {
       "date": "2026-11-10",
+      "rejected": 1,
       "reply": 1
+    },
+    {
+      "date": "2026-11-11",
+      "rejected": 1
     },
     {
       "date": "2026-11-12",
       "applied": 5,
-      "call1": 1
+      "call1": 1,
+      "rejected": 1
+    },
+    {
+      "date": "2026-11-13",
+      "rejected": 2
     },
     {
       "date": "2026-11-16",
@@ -487,7 +510,7 @@
     {
       "date": "2026-11-18",
       "applied": 1,
-      "rejected": 4
+      "rejected": 6
     },
     {
       "date": "2026-11-19",
@@ -502,11 +525,12 @@
     },
     {
       "date": "2026-11-23",
-      "rejected": 1
+      "rejected": 2
     },
     {
       "date": "2026-11-24",
-      "applied": 10
+      "applied": 10,
+      "rejected": 1
     },
     {
       "date": "2026-11-25",
@@ -514,21 +538,36 @@
       "msg": 1
     },
     {
+      "date": "2026-11-26",
+      "rejected": 1
+    },
+    {
+      "date": "2026-11-27",
+      "rejected": 3
+    },
+    {
+      "date": "2026-11-30",
+      "rejected": 1
+    },
+    {
       "date": "2026-12-01",
       "applied": 1
     },
     {
       "date": "2026-12-02",
-      "applied": 4
+      "applied": 4,
+      "rejected": 4
     },
     {
       "date": "2026-12-03",
-      "applied": 1
+      "applied": 1,
+      "rejected": 1
     },
     {
       "date": "2026-12-04",
       "applied": 2,
-      "call1": 1
+      "call1": 1,
+      "rejected": 1
     },
     {
       "date": "2026-12-07",
@@ -543,14 +582,14 @@
       "applied": 1,
       "msg": 16,
       "ref": 3,
-      "rejected": 3,
+      "rejected": 4,
       "reply": 16
     },
     {
       "date": "2026-12-09",
       "applied": 107,
       "msg": 1,
-      "rejected": 20,
+      "rejected": 21,
       "reply": 1
     },
     {
@@ -558,43 +597,66 @@
       "applied": 3,
       "msg": 1,
       "ref": 2,
-      "rejected": 5,
+      "rejected": 10,
       "reply": 3
     },
     {
       "date": "2026-12-11",
       "msg": 1,
+      "rejected": 3
+    },
+    {
+      "date": "2026-12-13",
       "rejected": 1
     },
     {
       "date": "2026-12-14",
-      "applied": 10
+      "applied": 10,
+      "rejected": 3
     },
     {
       "date": "2026-12-15",
       "applied": 1,
-      "rejected": 1
+      "rejected": 3
+    },
+    {
+      "date": "2026-12-16",
+      "rejected": 2
     },
     {
       "date": "2026-12-17",
       "applied": 1,
-      "call1": 2
+      "call1": 2,
+      "rejected": 1
     },
     {
       "date": "2026-12-18",
       "applied": 1
     },
     {
+      "date": "2026-12-19",
+      "rejected": 1
+    },
+    {
+      "date": "2026-12-20",
+      "rejected": 1
+    },
+    {
       "date": "2026-12-21",
       "applied": 6,
-      "rejected": 1
+      "rejected": 2
     },
     {
       "date": "2026-12-22",
       "applied": 2,
       "call2": 1,
       "msg": 2,
+      "rejected": 2,
       "reply": 1
+    },
+    {
+      "date": "2026-12-23",
+      "rejected": 1
     }
   ],
   "method": {
@@ -630,25 +692,25 @@
       "key": "telegram",
       "applied": 152,
       "call1": 7,
-      "rejected": 32
+      "rejected": 46
     },
     {
       "key": "hh",
       "applied": 192,
       "call1": 4,
-      "rejected": 53
+      "rejected": 55
     },
     {
       "key": "hirify",
       "applied": 24,
       "call1": 4,
-      "rejected": 3
+      "rejected": 8
     },
     {
       "key": "referral",
       "applied": 23,
       "call1": 2,
-      "rejected": 10
+      "rejected": 14
     },
     {
       "key": "bamboohr",
@@ -660,37 +722,37 @@
       "key": "ashby",
       "applied": 87,
       "call1": 0,
-      "rejected": 32
+      "rejected": 36
     },
     {
       "key": "direct",
       "applied": 68,
       "call1": 0,
-      "rejected": 18
+      "rejected": 20
     },
     {
       "key": "linkedin",
       "applied": 57,
       "call1": 0,
-      "rejected": 5
+      "rejected": 6
     },
     {
       "key": "xing",
       "applied": 52,
       "call1": 0,
-      "rejected": 19
+      "rejected": 23
     },
     {
       "key": "application",
       "applied": 45,
       "call1": 0,
-      "rejected": 10
+      "rejected": 13
     },
     {
       "key": "email",
       "applied": 34,
       "call1": 0,
-      "rejected": 1
+      "rejected": 2
     },
     {
       "key": "не записано",
@@ -702,7 +764,7 @@
       "key": "greenhouse",
       "applied": 24,
       "call1": 0,
-      "rejected": 8
+      "rejected": 10
     },
     {
       "key": "personio",
@@ -714,19 +776,19 @@
       "key": "recruiter",
       "applied": 10,
       "call1": 0,
-      "rejected": 3
+      "rejected": 4
     },
     {
       "key": "teamtailor",
       "applied": 7,
       "call1": 0,
-      "rejected": 3
+      "rejected": 5
     },
     {
       "key": "lever",
       "applied": 6,
       "call1": 0,
-      "rejected": 2
+      "rejected": 3
     },
     {
       "key": "stepstone",
@@ -744,7 +806,7 @@
       "key": "smartrecruiters",
       "applied": 4,
       "call1": 0,
-      "rejected": 1
+      "rejected": 2
     },
     {
       "key": "hirehi",
@@ -756,13 +818,13 @@
       "key": "join",
       "applied": 3,
       "call1": 0,
-      "rejected": 0
+      "rejected": 2
     },
     {
       "key": "recruitee",
       "applied": 3,
       "call1": 0,
-      "rejected": 1
+      "rejected": 2
     },
     {
       "key": "comeet",
@@ -780,7 +842,7 @@
       "key": "eightfold",
       "applied": 1,
       "call1": 0,
-      "rejected": 0
+      "rejected": 1
     },
     {
       "key": "manatal",
@@ -816,7 +878,7 @@
       "key": "workday",
       "applied": 1,
       "call1": 0,
-      "rejected": 0
+      "rejected": 1
     },
     {
       "key": "hiresome",
@@ -828,7 +890,7 @@
       "key": "jazzhr",
       "applied": 1,
       "call1": 0,
-      "rejected": 0
+      "rejected": 1
     },
     {
       "key": "teambase",
@@ -964,31 +1026,31 @@
       "key": "backend",
       "applied": 257,
       "call1": 6,
-      "rejected": 69
+      "rejected": 90
     },
     {
       "key": "fullstack",
       "applied": 232,
       "call1": 3,
-      "rejected": 55
+      "rejected": 70
     },
     {
       "key": "swe",
       "applied": 125,
       "call1": 1,
-      "rejected": 31
+      "rejected": 36
     },
     {
       "key": "lead",
       "applied": 93,
       "call1": 3,
-      "rejected": 20
+      "rejected": 27
     },
     {
       "key": "ai",
       "applied": 85,
       "call1": 2,
-      "rejected": 23
+      "rejected": 27
     },
     {
       "key": "frontend",
@@ -1000,7 +1062,7 @@
       "key": "other",
       "applied": 22,
       "call1": 0,
-      "rejected": 4
+      "rejected": 5
     }
   ],
   "categoryLog": [

@@ -36,7 +36,7 @@ export const socials: SiteLink[] = [
   { kind: 'telegram', label: 'Telegram', url: 'https://t.me/onezee_co' },
   { kind: 'habr', label: 'Habr', url: 'https://habr.com/ru/users/OneZee/' },
   { kind: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@onezee_dev' },
-  { kind: 'email', label: 'Email', url: 'mailto:onezeecsgo@gmail.com' },
+  { kind: 'email', label: 'Email', url: 'mailto:nikita@onezee.dev' },
 ];
 
 // Downloadable CV (lives at public/cv.pdf → served at /cv.pdf)
